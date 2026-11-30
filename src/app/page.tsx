@@ -1,288 +1,462 @@
-import Link from 'next/link';
-import { CO_FOUNDERS, CO_FOUNDERS_LINE } from '@/lib/company';
+import Image from 'next/image';
+import {
+  CO_FOUNDERS,
+  CO_FOUNDERS_LINE,
+  FLOWER_PLANS,
+  PLAY_STORE_URL,
+  SUPPORT_PHONE_DISPLAY,
+  WHATSAPP_URL,
+} from '@/lib/company';
 import { FoundersPortrait } from '@/components/FoundersPortrait';
+import { SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter } from '@/components/SiteFooter';
+import {
+  AppleIcon,
+  ArrowRightIcon,
+  BookOpenIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  FlameIcon,
+  FlowerIcon,
+  PlayStoreIcon,
+  ShieldCheckIcon,
+  SparkleIcon,
+  WhatsAppIcon,
+} from '@/components/Icons';
 
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.rohan2342.MitSadhana";
-const WHATSAPP_URL = "https://wa.me/919580849709?text=Namaste%20Mits%20Sadhana%20team,%20I%20want%20to%20know%20more%20about%20your%20services";
+const SERVICES = [
+  {
+    title: 'Verified Vedic Pandits',
+    description:
+      'Book background-checked Vedic Acharyas for Satyanarayan Katha, Griha Pravesh, Rudrabhishek, and Havans with transparent Dakshina.',
+    tag: 'PIN-Secured Dakshina',
+    icon: FlameIcon,
+    accentClass: 'bg-orange-50 text-[#D95D00] border-orange-200',
+  },
+  {
+    title: 'Fresh Flowers Before 6:00 AM',
+    description:
+      'Daily marigold, rose, lotus, belpatra, and durva plucked at dawn and delivered straight by your local verified Mali with photo proof.',
+    tag: 'Brahmamuhurta SLA',
+    icon: FlowerIcon,
+    accentClass: 'bg-amber-50 text-[#B45309] border-amber-200',
+  },
+  {
+    title: 'Samagri, Aarti & Gita Wisdom',
+    description:
+      'Consecrated puja kits paired with soothing morning Aarti audio, a tactile 108 Japa counter, Bhagavad Gita study, and eco-waste pickup.',
+    tag: 'All-in-One Sanctuary',
+    icon: BookOpenIcon,
+    accentClass: 'bg-emerald-50 text-[#0F5132] border-emerald-200',
+  },
+] as const;
+
+const WORKFLOW_STEPS = [
+  {
+    step: '01',
+    title: 'Choose Your Puja or Flower Plan',
+    desc: 'Select a monthly morning flower subscription or pick an auspicious Muhurat slot for a Vedic Pandit ceremony.',
+  },
+  {
+    step: '02',
+    title: 'Verified Partner Allotted',
+    desc: 'Our operations team matches your pincode with a background-verified local Mali or Vedic Acharya and confirms transparently.',
+  },
+  {
+    step: '03',
+    title: 'Dawn Delivery & PIN Completion',
+    desc: 'Receive fresh offerings before 6:00 AM with doorstep photo proof, or release Dakshina securely via 4-digit completion PIN.',
+  },
+] as const;
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-orange-50 font-sans text-gray-900">
-      {/* Navbar */}
-      <nav className="flex justify-between items-center px-6 md:px-8 py-4 bg-white shadow-sm sticky top-0 z-50">
-        <Link href="/" className="text-2xl font-bold text-orange-600 tracking-tight flex items-center gap-2">
-          <span>🕉️</span> Mits Sadhana
-        </Link>
-        <div className="hidden md:flex space-x-6 text-sm font-medium">
-          <Link href="#services" className="hover:text-orange-500 transition-colors">Services</Link>
-          <Link href="#plans" className="hover:text-orange-500 transition-colors">Flower Plans</Link>
-          <Link href="#features" className="hover:text-orange-500 transition-colors">Why Mits Sadhana</Link>
-          <Link href="#founders" className="hover:text-orange-500 transition-colors">Co-Founders</Link>
-          <Link href="/contact" className="hover:text-orange-500 transition-colors">Contact</Link>
-        </div>
-        <div className="flex items-center gap-3">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-green-700 bg-green-50 hover:bg-green-100 border border-green-200 px-3 py-2 rounded-full transition-colors"
-          >
-            <span>💬</span> WhatsApp
-          </a>
-          <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 rounded-full font-medium shadow-sm transition-all text-sm inline-flex items-center gap-2"
-          >
-            <span>Get the App</span>
-          </a>
-        </div>
-      </nav>
+    <div className="min-h-screen flex flex-col bg-[#FFFBF5] text-[#1B1612]">
+      <SiteHeader />
 
       {/* Hero Section */}
-      <main className="flex flex-col items-center justify-center text-center px-6 py-20 pb-24 border-b border-orange-100 bg-gradient-to-b from-orange-50 to-white">
-        <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-800 text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
-          <span>🌸</span> 100% Verified Pandits & Fresh Daily Flowers
-        </div>
-        <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 mb-6 drop-shadow-sm">
-          Your Spiritual Journey, <br className="hidden md:block" />
-          <span className="text-orange-600">Simplified.</span>
-        </h1>
-        <p className="max-w-2xl text-lg text-gray-600 mb-10 leading-relaxed font-medium">
-          Mits Sadhana is India&apos;s most trusted spiritual companion — verified Pandit bookings, fresh doorstep Pooja Samagri delivery before 7:30 AM, sacred Aarti player, and daily Gita wisdom.
-        </p>
-        <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-          <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3.5 rounded-full text-lg font-semibold shadow-lg shadow-orange-500/30 transition-transform hover:scale-105 flex items-center justify-center gap-3"
-          >
-            <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-              <path d="M3.609 1.814L13.792 12 3.61 22.186c-.368-.328-.61-.813-.61-1.356V3.17c0-.543.242-1.028.609-1.356zm11.235 11.238l2.673-2.674-12.72-7.23 10.047 9.904zm0 .896l-10.047 9.904 12.72-7.23-2.673-2.674zm1.533-1.533l3.659 2.083c.964.549.964 1.447 0 1.996l-3.659 2.083-2.45-2.45 2.45-2.45z" />
-            </svg>
-            <span>Google Play</span>
-          </a>
-          <div className="relative group">
-            <button
-              type="button"
-              className="w-full sm:w-auto bg-gray-900 text-white px-8 py-3.5 rounded-full text-lg font-semibold shadow-lg flex items-center justify-center gap-3 cursor-default opacity-90"
-            >
-              <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.9.04-2 .6-2.63 1.34-.56.64-1.05 1.71-.92 2.74 1.01.08 2.03-.5 2.63-1.21z" />
-              </svg>
-              <span>App Store</span>
-              <span className="text-[10px] uppercase font-bold tracking-wider bg-orange-500/90 text-white px-2 py-0.5 rounded-full">Coming Soon</span>
-            </button>
+      <main className="relative overflow-hidden border-b border-[#EADBC8] bg-gradient-to-b from-[#FFF7EC] via-[#FFFBF5] to-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-32 right-0 w-[520px] h-[520px] rounded-full bg-gradient-to-br from-[#F48C06]/15 via-[#D4A843]/10 to-transparent blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-24 w-[380px] h-[380px] rounded-full bg-[#091E15]/5 blur-3xl"
+        />
+
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-22 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative">
+          {/* Hero Copy */}
+          <div className="lg:col-span-7 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 bg-[#091E15]/5 border border-[#D4A843]/40 text-[#091E15] text-xs font-bold px-4 py-1.5 rounded-full mb-6">
+              <SparkleIcon className="w-3.5 h-3.5 text-[#D95D00]" />
+              <span>100% Verified Vedic Pandits &amp; Dawn Flower Subscriptions</span>
+            </div>
+
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#091E15] leading-[1.1] mb-6">
+              Your Daily Path{' '}
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#D95D00] via-[#E85D04] to-[#B45309]">
+                to the Divine.
+              </span>
+            </h1>
+
+            <p className="max-w-2xl mx-auto lg:mx-0 text-base sm:text-lg text-[#4B3E33] leading-relaxed mb-8">
+              Mits Sadhana is India&apos;s trusted spiritual companion — verified Vedic Pandit bookings,
+              fresh morning puja flowers delivered before 6:00 AM, consecrated Samagri kits, Aarti audio, and daily Gita wisdom.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#E85D04] to-[#F48C06] hover:from-[#DC2F02] hover:to-[#E85D04] text-white px-7 py-4 rounded-2xl font-bold text-base shadow-lg shadow-orange-500/25 transition-all hover:-translate-y-0.5"
+              >
+                <PlayStoreIcon className="w-5 h-5" />
+                <span>Download on Google Play</span>
+                <ArrowRightIcon className="w-4 h-4" />
+              </a>
+
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white hover:bg-[#091E15] text-[#091E15] hover:text-white border border-[#D4A843]/50 px-6 py-4 rounded-2xl font-semibold text-base shadow-xs transition-all"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-[#16A34A]" />
+                <span>Book via WhatsApp</span>
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-xs font-semibold text-[#5C4C3E]">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheckIcon className="w-4 h-4 text-[#15803D]" />
+                Razorpay Escrow Protected
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <ClockIcon className="w-4 h-4 text-[#D95D00]" />
+                6:00 AM Doorstep Delivery SLA
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#7A6958]">
+                <AppleIcon className="w-3.5 h-3.5" />
+                iOS Coming Soon
+              </span>
+            </div>
+          </div>
+
+          {/* Hero Sanctuary Showcase Card */}
+          <div className="lg:col-span-5">
+            <div className="relative rounded-[2rem] bg-gradient-to-br from-[#091E15] via-[#0E2B1E] to-[#07160F] text-white p-6 sm:p-8 border border-[#D4A843]/40 shadow-2xl shadow-[#091E15]/20">
+              <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-white/10">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-2xl overflow-hidden border border-[#D4A843]/60 bg-[#0A2218]">
+                    <Image src="/icon.png" alt="Mits Sadhana App" width={44} height={44} className="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <p className="font-serif font-bold text-base text-[#F6E3B4]">Mits Sadhana App</p>
+                    <p className="text-xs text-emerald-200/75">Brahmamuhurta Morning Dispatch</p>
+                  </div>
+                </div>
+                <span className="text-[11px] font-bold uppercase tracking-wider bg-emerald-400/15 text-emerald-300 border border-emerald-400/30 px-2.5 py-1 rounded-full">
+                  Live Daily
+                </span>
+              </div>
+
+              <div className="space-y-3.5">
+                <div className="rounded-2xl bg-white/5 border border-white/10 p-4 flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-xl bg-[#D4A843]/15 text-[#F6E3B4] flex items-center justify-center shrink-0">
+                    <FlowerIcon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-semibold text-sm text-white">Morning Flower Subscription</p>
+                      <span className="text-xs font-bold text-[#F6E3B4]">From ₹299/mo</span>
+                    </div>
+                    <p className="text-xs text-emerald-100/70 mt-1">
+                      Fresh Mala, Belpatra, Durva &amp; Lotus before 6:00 AM with live Mali tracking.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-white/5 border border-white/10 p-4 flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-xl bg-[#E85D04]/20 text-orange-300 flex items-center justify-center shrink-0">
+                    <FlameIcon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-semibold text-sm text-white">Vedic Acharya Booking</p>
+                      <span className="text-xs font-bold text-emerald-300">PIN Escrow</span>
+                    </div>
+                    <p className="text-xs text-emerald-100/70 mt-1">
+                      Griha Pravesh, Satyanarayan &amp; Rudrabhishek with optional pure Samagri kit.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-white/5 border border-white/10 p-4 flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-400/15 text-emerald-300 flex items-center justify-center shrink-0">
+                    <BookOpenIcon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-semibold text-sm text-white">Nirmalya Recycle &amp; Gita</p>
+                      <span className="text-xs font-bold text-[#F6E3B4]">Earn Karma</span>
+                    </div>
+                    <p className="text-xs text-emerald-100/70 mt-1">
+                      Schedule sacred flower waste recycling pickups and redeem Karma Points for rewards.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-emerald-100/70">
+                <span>100% Pure Temple-Grade Offerings</span>
+                <span className="text-[#F6E3B4] font-semibold">Zero Cash Hassle</span>
+              </div>
+            </div>
           </div>
         </div>
       </main>
 
-      {/* Services Overview */}
-      <section id="services" className="py-20 px-6 bg-white">
-        <h2 className="text-3xl font-bold text-center mb-4">Everything for your Sacred Journey</h2>
-        <p className="text-center text-gray-500 max-w-xl mx-auto mb-16">Authentic, pure, and punctual spiritual services tailored for modern homes.</p>
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
-          <div className="p-8 rounded-3xl bg-orange-50 border border-orange-100 shadow-sm text-center">
-            <div className="w-16 h-16 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">🕉️</div>
-            <h3 className="text-xl font-bold mb-3">Verified Pandits</h3>
-            <p className="text-gray-600 leading-relaxed">Book qualified Vedic Pandits for Satyanarayan Katha, Griha Pravesh, Rudrabhishek, and Havans with upfront transparent rates.</p>
+      {/* Services Section */}
+      <section id="services" className="py-20 px-5 sm:px-8 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#D95D00]">
+              Sacred Pillars
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#091E15] mt-2 mb-3">
+              Everything for Your Sacred Journey
+            </h2>
+            <p className="text-[#5C4C3E] text-sm sm:text-base">
+              Authentic, pure, and punctual spiritual services thoughtfully designed for modern Indian households.
+            </p>
           </div>
-          <div className="p-8 rounded-3xl bg-yellow-50 border border-yellow-100 shadow-sm text-center">
-            <div className="w-16 h-16 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">🌸</div>
-            <h3 className="text-xl font-bold mb-3">Fresh Flowers Before 7:30 AM</h3>
-            <p className="text-gray-600 leading-relaxed">Subscribe for fresh marigold, rose, and bel patra deliveries straight from local Malis with doorstep delivery proof.</p>
-          </div>
-          <div className="p-8 rounded-3xl bg-red-50 border border-red-100 shadow-sm text-center">
-            <div className="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">📖</div>
-            <h3 className="text-xl font-bold mb-3">Aarti Player & Japa Mala</h3>
-            <p className="text-gray-600 leading-relaxed">Listen to divine morning Aartis with background audio, count your 108 Japa chants, and track your Bhagavad Gita study progress.</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {SERVICES.map((service) => {
+              const Icon = service.icon;
+              return (
+                <article
+                  key={service.title}
+                  className="rounded-3xl p-8 bg-[#FFFBF5] border border-[#EADBC8] hover:border-[#D4A843] shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-6">
+                      <div className={`w-13 h-13 rounded-2xl border flex items-center justify-center ${service.accentClass}`}>
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C6226] bg-[#FBF2E3] border border-[#EADBC8] px-3 py-1 rounded-full">
+                        {service.tag}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-xl font-bold text-[#091E15] mb-3">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-[#5C4C3E] leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Subscription Plans Section (Synced with Mobile App) */}
-      <section id="plans" className="py-20 px-6 bg-gradient-to-b from-orange-50/50 to-white border-t border-orange-100">
-        <div className="max-w-6xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-800 text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
-            <span>🌺</span> Doorstep Puja Flowers Every Morning
+      {/* Subscription Plans Section */}
+      <section id="plans" className="py-20 px-5 sm:px-8 bg-gradient-to-b from-[#FFF7EC]/70 to-[#FFFBF5] border-t border-[#EADBC8]">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#D95D00] bg-orange-100/80 px-3.5 py-1 rounded-full mb-3">
+              Morning Doorstep Puja Flowers
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#091E15] mb-4">
+              Daily Flower Subscription Plans
+            </h2>
+            <p className="text-[#5C4C3E] text-sm sm:text-base leading-relaxed">
+              Fresh, sacred blossoms plucked at dawn and delivered before 6:00 AM by your verified local Mali — pause anytime for travel.
+            </p>
           </div>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">Daily Flower Subscription Plans</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto text-base">
-            Never worry about morning puja flowers again. Fresh, sacred blossoms plucked at dawn and delivered to your doorstep before 6:00 AM by your neighborhood Mali.
-          </p>
-        </div>
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {/* Plan 1 */}
-          <div className="bg-white rounded-3xl p-7 border border-orange-200 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-            <div>
-              <span className="text-[11px] font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full uppercase tracking-wider">Daily Essential</span>
-              <h3 className="text-xl font-bold text-gray-900 mt-4">Daily Puja Basic</h3>
-              <p className="text-xs text-gray-500 mt-1">Perfect for daily home altar rituals</p>
-              <div className="my-6">
-                <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-extrabold text-gray-900">₹299</span>
-                  <span className="text-xs text-gray-500 font-medium">/ month</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+            {FLOWER_PLANS.map((plan) => {
+              const isDark = plan.featured;
+              return (
+                <div
+                  key={plan.id}
+                  className={`relative rounded-3xl p-7 flex flex-col justify-between transition-all ${
+                    isDark
+                      ? 'bg-[#091E15] text-white border-2 border-[#D4A843] shadow-2xl shadow-[#091E15]/20 xl:-translate-y-2'
+                      : plan.accent === 'value'
+                      ? 'bg-white text-[#1B1612] border-2 border-[#D4A843]/70 shadow-sm hover:shadow-md'
+                      : 'bg-white text-[#1B1612] border border-[#EADBC8] shadow-sm hover:shadow-md'
+                  }`}
+                >
+                  {plan.badge && (
+                    <div
+                      className={`absolute -top-3.5 left-1/2 -translate-x-1/2 text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow-sm whitespace-nowrap ${
+                        isDark
+                          ? 'bg-gradient-to-r from-[#D4A843] to-[#F48C06] text-[#091E15]'
+                          : 'bg-[#091E15] text-[#F6E3B4]'
+                      }`}
+                    >
+                      {plan.badge}
+                    </div>
+                  )}
+
+                  <div>
+                    <span
+                      className={`inline-block text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${
+                        isDark
+                          ? 'bg-white/10 text-[#F6E3B4]'
+                          : 'bg-[#FFF5E8] text-[#9A5B13]'
+                      }`}
+                    >
+                      {plan.tag}
+                    </span>
+
+                    <h3 className={`font-serif text-xl font-bold mt-4 ${isDark ? 'text-white' : 'text-[#091E15]'}`}>
+                      {plan.name}
+                    </h3>
+                    <p className={`text-xs mt-1 ${isDark ? 'text-emerald-100/70' : 'text-[#6E5E4F]'}`}>
+                      {plan.subtitle}
+                    </p>
+
+                    <div className="my-6 pb-5 border-b border-current/10">
+                      <div className="flex items-baseline gap-1">
+                        <span className={`text-4xl font-extrabold ${isDark ? 'text-[#F6E3B4]' : 'text-[#091E15]'}`}>
+                          ₹{plan.price}
+                        </span>
+                        <span className={`text-xs font-medium ${isDark ? 'text-emerald-100/65' : 'text-[#6E5E4F]'}`}>
+                          / month
+                        </span>
+                      </div>
+                      <p className={`text-xs font-semibold mt-1.5 ${isDark ? 'text-emerald-300' : 'text-[#D95D00]'}`}>
+                        {plan.highlightNote}
+                      </p>
+                    </div>
+
+                    <ul className={`space-y-3 text-xs mb-8 ${isDark ? 'text-emerald-50/90' : 'text-[#3B3026]'}`}>
+                      {plan.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5">
+                          <CheckCircleIcon
+                            className={`w-4 h-4 shrink-0 mt-0.5 ${isDark ? 'text-[#D4A843]' : 'text-[#15803D]'}`}
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <a
+                    href={PLAY_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-full text-center font-bold py-3.5 rounded-2xl text-sm transition-all ${
+                      isDark
+                        ? 'bg-gradient-to-r from-[#E85D04] to-[#F48C06] hover:from-[#DC2F02] hover:to-[#E85D04] text-white shadow-md shadow-orange-500/20'
+                        : plan.accent === 'value'
+                        ? 'bg-[#091E15] hover:bg-[#0E2B1E] text-[#F6E3B4]'
+                        : 'bg-[#FFF5E8] hover:bg-[#FDE8CA] text-[#9A4208] border border-[#EADBC8]'
+                    }`}
+                  >
+                    {plan.ctaLabel}
+                  </a>
                 </div>
-                <p className="text-[11px] text-orange-600 font-semibold mt-1">Only ₹10 / day • 30 Days</p>
-              </div>
-              <ul className="space-y-3 text-xs text-gray-600 mb-8">
-                <li className="flex items-center gap-2"><span>✅</span> 1 Fresh Flower Mala (Daily Garland)</li>
-                <li className="flex items-center gap-2"><span>✅</span> Sacred Belpatra & Durva Grass</li>
-                <li className="flex items-center gap-2"><span>✅</span> 3-4 Fresh Daily Puja Flowers</li>
-                <li className="flex items-center gap-2"><span>✅</span> Punctual 6:00 AM Doorstep Delivery</li>
-                <li className="flex items-center gap-2"><span>✅</span> Vacation Pause Anytime via App</li>
-              </ul>
-            </div>
-            <a
-              href={PLAY_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full text-center bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold py-3 rounded-2xl text-sm border border-orange-200 transition-colors"
-            >
-              Subscribe on App
-            </a>
+              );
+            })}
           </div>
 
-          {/* Plan 2: Most Popular */}
-          <div className="bg-white rounded-3xl p-7 border-2 border-orange-500 shadow-xl relative flex flex-col justify-between transform md:-translate-y-2">
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
-              🔥 Most Popular
+          <div className="mt-12 text-center">
+            <div className="inline-flex flex-col sm:flex-row items-center gap-3 bg-white border border-[#EADBC8] rounded-2xl px-6 py-4 shadow-xs">
+              <span className="text-sm text-[#4B3E33]">
+                Need a custom temple or residential society flower supply?
+              </span>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#115E3B] hover:text-[#091E15] underline underline-offset-4"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-[#16A34A]" />
+                <span>Chat with our team</span>
+              </a>
             </div>
-            <div>
-              <span className="text-[11px] font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-full uppercase tracking-wider">Home Protection</span>
-              <h3 className="text-xl font-bold text-gray-900 mt-4">Daily + Nimbu Mirchi</h3>
-              <p className="text-xs text-gray-500 mt-1">Daily flowers with Saturday Nazar Suraksha</p>
-              <div className="my-6">
-                <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-extrabold text-orange-600">₹329</span>
-                  <span className="text-xs text-gray-500 font-medium">/ month</span>
-                </div>
-                <p className="text-[11px] text-green-700 font-semibold mt-1">₹11 / day • Saturday Nimbu-Mirchi Included</p>
-              </div>
-              <ul className="space-y-3 text-xs text-gray-700 mb-8 font-medium">
-                <li className="flex items-center gap-2"><span>✅</span> Everything in Daily Puja Basic</li>
-                <li className="flex items-center gap-2"><span>🌶️</span> <strong>Saturday Fresh Nimbu-Mirchi</strong></li>
-                <li className="flex items-center gap-2"><span>✅</span> 1 Fresh Flower Mala + Belpatra + Durva</li>
-                <li className="flex items-center gap-2"><span>✅</span> Punctual 6:00 AM Doorstep Delivery</li>
-                <li className="flex items-center gap-2"><span>✅</span> Dedicated Local Verified Mali</li>
-              </ul>
-            </div>
-            <a
-              href={PLAY_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full text-center bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-2xl text-sm shadow-md transition-colors"
-            >
-              Get Most Popular Plan
-            </a>
           </div>
-
-          {/* Plan 3 */}
-          <div className="bg-white rounded-3xl p-7 border border-orange-200 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-            <div>
-              <span className="text-[11px] font-bold text-purple-700 bg-purple-50 px-3 py-1 rounded-full uppercase tracking-wider">Premium Rituals</span>
-              <h3 className="text-xl font-bold text-gray-900 mt-4">Premium Devotion</h3>
-              <p className="text-xs text-gray-500 mt-1">Opulent fresh flowers for grand Mandirs</p>
-              <div className="my-6">
-                <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-extrabold text-gray-900">₹599</span>
-                  <span className="text-xs text-gray-500 font-medium">/ month</span>
-                </div>
-                <p className="text-[11px] text-purple-700 font-semibold mt-1">Priority 5:30 AM Brahmamuhurta Slot</p>
-              </div>
-              <ul className="space-y-3 text-xs text-gray-600 mb-8">
-                <li className="flex items-center gap-2"><span>✅</span> 8-10 Handpicked Sacred Flowers (Lotus/Rose)</li>
-                <li className="flex items-center gap-2"><span>✅</span> Handcrafted Double-Strand Mala</li>
-                <li className="flex items-center gap-2"><span>✅</span> Generous Belpatra, Durva & Tulsi</li>
-                <li className="flex items-center gap-2"><span>⚡</span> Priority 5:30 AM Morning Slot</li>
-                <li className="flex items-center gap-2"><span>✅</span> Vacation Pause & Flexible Dates</li>
-              </ul>
-            </div>
-            <a
-              href={PLAY_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full text-center bg-orange-50 hover:bg-orange-100 text-orange-700 font-bold py-3 rounded-2xl text-sm border border-orange-200 transition-colors"
-            >
-              Subscribe on App
-            </a>
-          </div>
-
-          {/* Plan 4: Best Value */}
-          <div className="bg-white rounded-3xl p-7 border-2 border-amber-400 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-            <div>
-              <span className="text-[11px] font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full uppercase tracking-wider">Best Value</span>
-              <h3 className="text-xl font-bold text-gray-900 mt-4">Premium + Nimbu</h3>
-              <p className="text-xs text-gray-500 mt-1">Full premium offering + Saturday protection</p>
-              <div className="my-6">
-                <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-extrabold text-gray-900">₹629</span>
-                  <span className="text-xs text-gray-500 font-medium">/ month</span>
-                </div>
-                <p className="text-[11px] text-amber-700 font-semibold mt-1">Complete Devotion & Protection Bundle</p>
-              </div>
-              <ul className="space-y-3 text-xs text-gray-600 mb-8">
-                <li className="flex items-center gap-2"><span>✅</span> Everything in Premium Devotion</li>
-                <li className="flex items-center gap-2"><span>🌶️</span> <strong>Saturday Fresh Nimbu-Mirchi</strong></li>
-                <li className="flex items-center gap-2"><span>⚡</span> Priority 5:30 AM Morning Slot</li>
-                <li className="flex items-center gap-2"><span>✅</span> Handcrafted Double-Strand Mala</li>
-                <li className="flex items-center gap-2"><span>⭐</span> VIP Priority Mali Support</li>
-              </ul>
-            </div>
-            <a
-              href={PLAY_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full text-center bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-2xl text-sm transition-colors shadow-sm"
-            >
-              Get Best Value Plan
-            </a>
-          </div>
-        </div>
-
-        <div className="text-center mt-12">
-          <p className="text-sm text-gray-500">
-            Need a custom temple or commercial society flower supply?{' '}
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-orange-600 font-semibold underline">
-              Chat with our team on WhatsApp
-            </a>
-          </p>
         </div>
       </section>
 
-      {/* Trust & Safety Section */}
-      <section id="features" className="py-16 px-6 bg-gray-900 text-white text-center">
-        <h2 className="text-2xl font-bold mb-4">Secure, Verified & Punctual</h2>
-        <p className="text-gray-400 max-w-2xl mx-auto mb-8">
-          All our Pandits and Malis undergo strict background verification. Transactions are processed via 128-bit SSL encrypted RBI-compliant payment gateways.
-        </p>
-        <div className="flex justify-center flex-wrap gap-6 opacity-85 font-semibold text-xs md:text-sm tracking-wider">
-          <span className="bg-gray-800 px-4 py-2 rounded-lg border border-gray-700">🛡️ RAZORPAY VERIFIED</span>
-          <span className="bg-gray-800 px-4 py-2 rounded-lg border border-gray-700">🔒 128-BIT SSL ENCRYPTION</span>
-          <span className="bg-gray-800 px-4 py-2 rounded-lg border border-gray-700">⚡ 6:00 AM DELIVERY SLA</span>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="bg-green-950 text-green-300 px-4 py-2 rounded-lg border border-green-800 hover:bg-green-900 transition-colors">
-            💬 +91 95808 49709 WHATSAPP
-          </a>
+      {/* How It Works & Trust Sanctuary Banner */}
+      <section id="features" className="py-20 px-5 sm:px-8 bg-[#091E15] text-white border-y border-[#D4A843]/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#D4A843]">
+              Trusted Experience
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">
+              Secure, Verified &amp; Punctual Seva
+            </h2>
+            <p className="text-emerald-100/75 text-sm sm:text-base">
+              Every Pandit and Mali undergoes verification. Payments are protected by 128-bit SSL encrypted RBI-compliant gateways.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            {WORKFLOW_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-3xl p-7 bg-white/5 border border-[#D4A843]/25 hover:border-[#D4A843]/60 transition-colors"
+              >
+                <span className="font-mono text-xs font-bold tracking-widest text-[#D4A843] block mb-3">
+                  STEP {item.step}
+                </span>
+                <h3 className="font-serif text-lg font-bold text-white mb-2">{item.title}</h3>
+                <p className="text-sm text-emerald-100/75 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-semibold">
+            <span className="inline-flex items-center gap-2 bg-white/5 px-4 py-2.5 rounded-xl border border-white/10 text-emerald-100">
+              <ShieldCheckIcon className="w-4 h-4 text-[#D4A843]" />
+              Razorpay Verified Escrow
+            </span>
+            <span className="inline-flex items-center gap-2 bg-white/5 px-4 py-2.5 rounded-xl border border-white/10 text-emerald-100">
+              <ShieldCheckIcon className="w-4 h-4 text-[#D4A843]" />
+              128-Bit SSL Encrypted
+            </span>
+            <span className="inline-flex items-center gap-2 bg-white/5 px-4 py-2.5 rounded-xl border border-white/10 text-emerald-100">
+              <ClockIcon className="w-4 h-4 text-[#D4A843]" />
+              6:00 AM Dawn Delivery SLA
+            </span>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 px-4 py-2.5 rounded-xl border border-emerald-400/30 transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>{SUPPORT_PHONE_DISPLAY} Support</span>
+            </a>
+          </div>
         </div>
       </section>
 
       {/* Co-Founders & Leadership Section */}
-      <section id="founders" aria-labelledby="founders-heading" className="py-20 px-6 bg-orange-50/70 border-t border-orange-100">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-800 text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
-              <span>🙏</span> Leadership &amp; Vision
-            </div>
-            <h2 id="founders-heading" className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+      <section id="founders" aria-labelledby="founders-heading" className="py-20 px-5 sm:px-8 bg-[#FFFBF5]">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#9A5B13] bg-[#FBF2E3] border border-[#EADBC8] px-4 py-1.5 rounded-full mb-4">
+              Leadership &amp; Vision
+            </span>
+            <h2 id="founders-heading" className="font-serif text-3xl sm:text-4xl font-bold text-[#091E15] mb-4">
               Co-Founders of Mits Sadhana
             </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto text-base leading-relaxed">
+            <p className="text-[#4B3E33] text-sm sm:text-base leading-relaxed">
               Mits Sadhana was co-founded by{' '}
-              <strong className="text-gray-900">{CO_FOUNDERS_LINE}</strong>{' '}
-              to make verified Vedic Pandits, fresh morning puja flowers, and authentic spiritual services accessible to every household across India.
+              <strong className="text-[#091E15]">{CO_FOUNDERS_LINE}</strong>{' '}
+              to bring verified Vedic Pandits, fresh morning puja flowers, and authentic spiritual services to households across India.
             </p>
           </div>
 
@@ -290,74 +464,27 @@ export default function Home() {
             <FoundersPortrait priority />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {CO_FOUNDERS.map((founder) => (
               <article
                 key={founder.name}
-                className="bg-white rounded-3xl p-8 border border-orange-200 shadow-sm text-center hover:shadow-md transition-shadow"
+                className="bg-white rounded-3xl p-8 border border-[#EADBC8] hover:border-[#D4A843] shadow-xs hover:shadow-md transition-all text-center"
               >
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-500 to-amber-600 text-white font-bold text-xl flex items-center justify-center mx-auto mb-5 shadow-sm">
+                <div className="w-15 h-15 rounded-2xl bg-gradient-to-br from-[#091E15] to-[#133A29] border border-[#D4A843]/50 text-[#F6E3B4] font-serif font-bold text-lg flex items-center justify-center mx-auto mb-5 shadow-sm">
                   {founder.initials}
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">{founder.name}</h3>
-                <p className="text-sm font-semibold text-orange-600 mt-1 mb-3">{founder.role}</p>
-                <p className="text-sm text-gray-600 leading-relaxed">{founder.summary}</p>
+                <h3 className="font-serif text-xl font-bold text-[#091E15]">{founder.name}</h3>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#D95D00] mt-1.5 mb-3">
+                  {founder.role}
+                </p>
+                <p className="text-sm text-[#5C4C3E] leading-relaxed">{founder.summary}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-white border-t border-gray-100 pt-16 pb-8 px-6 md:px-8">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-          <div>
-            <div className="text-xl font-bold text-orange-600 mb-4 flex items-center gap-2">
-              <span>🕉️</span> Mits Sadhana
-            </div>
-            <p className="text-sm text-gray-500 mb-3 leading-relaxed">
-              Making Vedic traditions accessible, authentic, and seamless for millions of devotees across India.
-            </p>
-            <p className="text-xs text-gray-500 mb-4">
-              Co-founded by <span className="font-semibold text-gray-700">{CO_FOUNDERS_LINE}</span>.
-            </p>
-            <p className="text-sm text-gray-600 font-medium">contact@mitsadhana.com</p>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-green-600 font-semibold block mt-1 hover:underline">
-              WhatsApp: +91 95808 49709
-            </a>
-          </div>
-          <div>
-            <h4 className="font-bold mb-4 text-gray-900">Services</h4>
-            <ul className="space-y-3 text-sm text-gray-600">
-              <li><Link href="#services" className="hover:text-orange-500">Pandit Booking</Link></li>
-              <li><Link href="#plans" className="hover:text-orange-500 font-medium text-orange-600">Daily Flower Plans (From ₹299)</Link></li>
-              <li><Link href="#services" className="hover:text-orange-500">Puja Samagri Kits</Link></li>
-              <li><Link href="#services" className="hover:text-orange-500">Kundli & Astrology</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-bold mb-4 text-gray-900">Company</h4>
-            <ul className="space-y-3 text-sm text-gray-600">
-              <li><Link href="#founders" className="hover:text-orange-500">Co-Founders</Link></li>
-              <li><Link href="/contact" className="hover:text-orange-500">Contact Us</Link></li>
-              <li><a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-orange-500">Google Play Store</a></li>
-              <li><span className="text-gray-400">iOS App Store (Coming Soon)</span></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-bold mb-4 text-gray-900">Compliance & Legal</h4>
-            <ul className="space-y-3 text-sm text-gray-600">
-              <li><Link href="/privacy" className="hover:text-orange-500">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-orange-500">Terms & Conditions</Link></li>
-              <li><Link href="/refund" className="hover:text-orange-500">Refund & Cancellation</Link></li>
-              <li><Link href="/delete-account" className="hover:text-orange-500 font-semibold text-red-500">Delete Account & Data</Link></li>
-            </ul>
-          </div>
-        </div>
-        <div className="text-center text-sm text-gray-400 border-t border-gray-100 pt-8">
-          © {new Date().getFullYear()} Mits Sadhana Services Pvt. Ltd. All rights reserved.
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
