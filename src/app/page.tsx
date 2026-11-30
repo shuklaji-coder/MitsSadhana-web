@@ -102,15 +102,10 @@ export default function Home() {
               <span>ॐ India&apos;s Sacred Devotional Sanctuary • Est. 2026</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-6 drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-8 drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
               <span className="text-white block">Your Daily Path</span>
               <span className="text-saffron-shimmer block mt-1">to the Divine.</span>
             </h1>
-
-            <p className="max-w-2xl mx-auto lg:mx-0 text-base sm:text-lg text-amber-100/85 leading-relaxed mb-8">
-              Experience 100% verified Vedic Pandit bookings, fresh dawn puja flowers delivered before 6:00 AM,
-              consecrated Samagri kits, Aarti audio, and sacred Nirmalya recycling in one seamless platform.
-            </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
               <a
