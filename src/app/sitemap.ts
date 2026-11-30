@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { FOUNDERS_IMAGE, SITE_URL } from '@/lib/company';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const foundersImageUrl = `${SITE_URL}${FOUNDERS_IMAGE.src}`;
   const routes: Array<{

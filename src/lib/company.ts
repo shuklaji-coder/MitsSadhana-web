@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://mitsadhana.com';
+export const SITE_URL = 'https://mitssadhana.in';
 
 export interface CoFounder {
   name: string;
