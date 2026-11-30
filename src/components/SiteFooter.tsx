@@ -59,6 +59,7 @@ export function SiteFooter() {
             <li><Link href="/#services" className="hover:text-[#FFD166] transition-colors">Verified Pandit Booking</Link></li>
             <li><Link href="/#plans" className="text-[#FF8C1A] font-semibold hover:text-[#FFD166] transition-colors">Daily Flower Plans (From ₹299)</Link></li>
             <li><Link href="/#services" className="hover:text-[#FFD166] transition-colors">Consecrated Puja Samagri</Link></li>
+            <li><Link href="/#eco-pickup" className="text-emerald-300 font-semibold hover:text-[#FFD166] transition-colors">Eco Nirmalaya Pickup (Free)</Link></li>
             <li><Link href="/#services" className="hover:text-[#FFD166] transition-colors">Aarti, 108 Japa &amp; Gita Wisdom</Link></li>
           </ul>
         </div>

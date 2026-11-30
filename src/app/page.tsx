@@ -13,6 +13,7 @@ import { SacredCanvas3D } from '@/components/SacredCanvas3D';
 import { TiltCard3D } from '@/components/TiltCard3D';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { ShlokaMarquee } from '@/components/ShlokaMarquee';
+import { EcoNirmalayaSection } from '@/components/EcoNirmalayaSection';
 import {
   AppleIcon,
   ArrowRightIcon,
@@ -334,6 +335,9 @@ export default function Home() {
           </RevealOnScroll>
         </div>
       </section>
+
+      {/* 3D Interactive Pavitra Prawah Eco Nirmalaya Pickup Sanctuary */}
+      <EcoNirmalayaSection />
 
       {/* Sacred Process & Trust Sanctuary (Saffron Garnet Depth Section) */}
       <section id="features" className="relative overflow-hidden py-20 px-5 sm:px-8 bg-gradient-to-br from-[#1D0802] via-[#341003] to-[#240B03] text-white border-y border-[#FFD166]/35">

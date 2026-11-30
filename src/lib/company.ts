@@ -3,8 +3,16 @@ export const SITE_URL = 'https://mitssadhana.in';
 export const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.rohan2342.MitSadhana';
 
-export const WHATSAPP_URL =
-  'https://wa.me/919580849709?text=Namaste%20Mits%20Sadhana%20team,%20I%20want%20to%20know%20more%20about%20your%20services';
+export const SUPPORT_WHATSAPP_NUMBER = '919580849709';
+
+/** Builds a pre-filled WhatsApp click-to-chat URL pointing to official Mits Sadhana support. */
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export const WHATSAPP_URL = buildWhatsAppUrl(
+  'Namaste Mits Sadhana team, I want to know more about your services'
+);
 
 export const SUPPORT_PHONE_DISPLAY = '+91 95808 49709';
 export const SUPPORT_PHONE_TEL = 'tel:+919580849709';
