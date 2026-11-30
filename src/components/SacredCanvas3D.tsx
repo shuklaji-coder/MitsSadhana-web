@@ -2,21 +2,23 @@
 
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { createOmShapes } from './omGeometry';
 
-/** Creates a soft radial glow texture on an offscreen canvas for floating 3D diya embers. */
+/** Creates a soft radial saffron-gold glow texture for aura halos and floating diya embers. */
 function createGlowTexture(): THREE.CanvasTexture | null {
   if (typeof document === 'undefined') return null;
-  const size = 64;
+  const size = 96;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
 
-  const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  gradient.addColorStop(0, 'rgba(255, 248, 220, 1)');
-  gradient.addColorStop(0.28, 'rgba(255, 209, 102, 0.9)');
-  gradient.addColorStop(0.6, 'rgba(255, 107, 0, 0.4)');
+  const half = size / 2;
+  const gradient = ctx.createRadialGradient(half, half, 0, half, half, half);
+  gradient.addColorStop(0, 'rgba(255, 250, 230, 1)');
+  gradient.addColorStop(0.22, 'rgba(255, 209, 102, 0.88)');
+  gradient.addColorStop(0.55, 'rgba(255, 107, 0, 0.35)');
   gradient.addColorStop(1, 'rgba(255, 107, 0, 0)');
 
   ctx.fillStyle = gradient;
@@ -27,7 +29,30 @@ function createGlowTexture(): THREE.CanvasTexture | null {
   return texture;
 }
 
-/** Real-time interactive Three.js 3D Sacred Saffron Mandala, lotus petals & floating diya sparks. */
+/** Places a radial ring of identical oriented meshes onto a parent group. */
+function populateRadialRing(
+  parent: THREE.Group,
+  count: number,
+  radius: number,
+  geometry: THREE.BufferGeometry,
+  pickMaterial: (index: number) => THREE.Material,
+  tiltX: number,
+  zOffset: number
+): THREE.Mesh[] {
+  const created: THREE.Mesh[] = [];
+  for (let i = 0; i < count; i++) {
+    const angle = (i / count) * Math.PI * 2;
+    const mesh = new THREE.Mesh(geometry, pickMaterial(i));
+    mesh.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, zOffset);
+    mesh.rotation.z = angle - Math.PI / 2;
+    mesh.rotation.x = tiltX;
+    parent.add(mesh);
+    created.push(mesh);
+  }
+  return created;
+}
+
+/** Real-time interactive Three.js 3D Golden Om, Naad sound-wave ripples, lotus petals & Sri Chakra rings. */
 export function SacredCanvas3D() {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -55,125 +80,196 @@ export function SacredCanvas3D() {
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.18;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-    camera.position.set(0, 0.15, 7.6);
+    camera.position.set(0, 0.12, 7.6);
 
-    // Warm Temple Lighting Rig
-    const ambient = new THREE.AmbientLight(0xffe6b8, 1.3);
-    scene.add(ambient);
+    // Warm Temple Lighting Rig centered around the 3D Om Sanctuary
+    scene.add(new THREE.AmbientLight(0xffe6b8, 1.35));
 
-    const keyLight = new THREE.DirectionalLight(0xfff1cf, 2.8);
-    keyLight.position.set(4, 5, 6);
+    const keyLight = new THREE.DirectionalLight(0xfff4d6, 3.0);
+    keyLight.position.set(3.8, 4.8, 6.2);
     scene.add(keyLight);
 
-    const saffronRim = new THREE.DirectionalLight(0xff6b00, 2.6);
-    saffronRim.position.set(-5, -3, 3);
+    const saffronRim = new THREE.DirectionalLight(0xff5400, 2.8);
+    saffronRim.position.set(-5.0, -2.8, 3.2);
     scene.add(saffronRim);
 
-    const diyaPointLight = new THREE.PointLight(0xffb703, 5.5, 16);
-    diyaPointLight.position.set(1.8, 0.2, 2.4);
+    const diyaPointLight = new THREE.PointLight(0xffb703, 6.0, 18);
+    diyaPointLight.position.set(2.0, 0.15, 2.6);
     scene.add(diyaPointLight);
 
-    // Shared Materials & Geometries for clean disposal
     const geometries: THREE.BufferGeometry[] = [];
     const materials: THREE.Material[] = [];
 
-    const goldMaterial = new THREE.MeshStandardMaterial({
+    const omFaceMat = new THREE.MeshStandardMaterial({
+      color: 0xffe49e,
+      emissive: 0xc2410c,
+      emissiveIntensity: 0.55,
+      metalness: 0.88,
+      roughness: 0.16,
+    });
+    const omBevelMat = new THREE.MeshStandardMaterial({
+      color: 0xff6b00,
+      emissive: 0xff5400,
+      emissiveIntensity: 0.72,
+      metalness: 0.72,
+      roughness: 0.24,
+    });
+    const goldMat = new THREE.MeshStandardMaterial({
       color: 0xffd166,
       emissive: 0x7c2d12,
-      emissiveIntensity: 0.4,
+      emissiveIntensity: 0.42,
       metalness: 0.88,
       roughness: 0.2,
     });
-    const saffronMaterial = new THREE.MeshStandardMaterial({
+    const saffronMat = new THREE.MeshStandardMaterial({
       color: 0xff6b00,
       emissive: 0x9a3412,
-      emissiveIntensity: 0.35,
-      metalness: 0.72,
-      roughness: 0.28,
+      emissiveIntensity: 0.38,
+      metalness: 0.74,
+      roughness: 0.26,
     });
-    const amberWireMaterial = new THREE.MeshStandardMaterial({
+    const amberWireMat = new THREE.MeshStandardMaterial({
       color: 0xffb703,
       emissive: 0x5c1d05,
-      emissiveIntensity: 0.45,
+      emissiveIntensity: 0.46,
       metalness: 0.85,
-      roughness: 0.24,
+      roughness: 0.22,
     });
-    materials.push(goldMaterial, saffronMaterial, amberWireMaterial);
+    materials.push(omFaceMat, omBevelMat, goldMat, saffronMat, amberWireMat);
 
-    // Sacred Mandala Centerpiece Group
+    // Master Sanctuary Group (right stage on desktop, centered backdrop on mobile)
     const mandalaGroup = new THREE.Group();
-    const isDesktop = width >= 1024;
-    mandalaGroup.position.set(isDesktop ? 2.15 : 0, isDesktop ? 0.05 : 0.55, isDesktop ? 0 : -1.2);
-    mandalaGroup.scale.setScalar(isDesktop ? 1 : 0.78);
+    const applyLayout = (w: number) => {
+      const desktop = w >= 1024;
+      mandalaGroup.position.set(desktop ? 2.15 : 0, desktop ? 0.02 : 0.45, desktop ? 0 : -1.1);
+      mandalaGroup.scale.setScalar(desktop ? 0.96 : 0.72);
+    };
+    applyLayout(width);
     scene.add(mandalaGroup);
 
-    // 1. Central Sacred Torus Knot (Sri Yantra energy core)
-    const knotGeo = new THREE.TorusKnotGeometry(0.86, 0.2, 160, 24, 2, 3);
-    geometries.push(knotGeo);
-    const knotMesh = new THREE.Mesh(knotGeo, goldMaterial);
-    mandalaGroup.add(knotMesh);
+    // 1. Sculpted 3D Beveled Golden "ॐ" Centerpiece (front stays oriented cleanly toward viewer)
+    const omGroup = new THREE.Group();
+    const omGeo = new THREE.ExtrudeGeometry(createOmShapes(), {
+      depth: 0.22,
+      bevelEnabled: true,
+      bevelThickness: 0.055,
+      bevelSize: 0.036,
+      bevelSegments: 3,
+      curveSegments: 10,
+    });
+    omGeo.translate(0, 0, -0.11);
+    geometries.push(omGeo);
 
-    // 2. 12 Radial 3D Lotus Petals circling the core
-    const petalGroup = new THREE.Group();
-    const petalGeo = new THREE.ConeGeometry(0.18, 0.72, 6);
-    petalGeo.scale(1.15, 1, 0.35);
-    geometries.push(petalGeo);
+    const omMesh = new THREE.Mesh(omGeo, [omFaceMat, omBevelMat]);
+    omMesh.scale.setScalar(1.08);
+    omGroup.add(omMesh);
+    mandalaGroup.add(omGroup);
 
-    for (let i = 0; i < 12; i++) {
-      const angle = (i / 12) * Math.PI * 2;
-      const petal = new THREE.Mesh(petalGeo, i % 2 === 0 ? saffronMaterial : goldMaterial);
-      petal.position.set(Math.cos(angle) * 1.62, Math.sin(angle) * 1.62, 0);
-      petal.rotation.z = angle - Math.PI / 2;
-      petal.rotation.x = 0.28;
-      petalGroup.add(petal);
+    // 2. Luminous Surya Prabhavali Halo & 16 Radiant Sunbeams behind ॐ
+    const glowTexture = createGlowTexture();
+    const haloMat = new THREE.SpriteMaterial({
+      map: glowTexture || undefined,
+      color: 0xffb703,
+      transparent: true,
+      opacity: 0.72,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    materials.push(haloMat);
+    const haloSprite = new THREE.Sprite(haloMat);
+    haloSprite.position.set(0, 0, -0.35);
+    haloSprite.scale.set(4.8, 4.8, 1);
+    mandalaGroup.add(haloSprite);
+
+    const coronaGroup = new THREE.Group();
+    const rayGeo = new THREE.ConeGeometry(0.055, 0.85, 4);
+    geometries.push(rayGeo);
+    const rayMat = new THREE.MeshBasicMaterial({
+      color: 0xffd166,
+      transparent: true,
+      opacity: 0.28,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    materials.push(rayMat);
+    populateRadialRing(coronaGroup, 16, 1.48, rayGeo, () => rayMat, 0, -0.45);
+    mandalaGroup.add(coronaGroup);
+
+    // 3. Naad Brahma: 4 Expanding 3D Cosmic Om Sound-Wave Ripples
+    const waveGeo = new THREE.TorusGeometry(1, 0.015, 12, 96);
+    geometries.push(waveGeo);
+    const naadWaves: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial }[] = [];
+    for (let i = 0; i < 4; i++) {
+      const waveMat = new THREE.MeshBasicMaterial({
+        color: i % 2 === 0 ? 0xffd166 : 0xff8c1a,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      materials.push(waveMat);
+      const waveMesh = new THREE.Mesh(waveGeo, waveMat);
+      mandalaGroup.add(waveMesh);
+      naadWaves.push({ mesh: waveMesh, mat: waveMat });
     }
-    mandalaGroup.add(petalGroup);
 
-    // 3. Counter-rotating Sri Chakra Orbital Torus Rings
-    const ringGeo1 = new THREE.TorusGeometry(2.15, 0.032, 16, 110);
-    const ringGeo2 = new THREE.TorusGeometry(2.58, 0.025, 16, 120);
-    const ringGeo3 = new THREE.TorusGeometry(2.95, 0.018, 12, 120);
-    geometries.push(ringGeo1, ringGeo2, ringGeo3);
+    // 4. Dual-Tier Blooming 3D Padma (Inner 8 Gold + Outer 12 Saffron Petals)
+    const innerPetalGroup = new THREE.Group();
+    const outerPetalGroup = new THREE.Group();
+    const innerPetalGeo = new THREE.ConeGeometry(0.14, 0.56, 6);
+    innerPetalGeo.scale(1.1, 1, 0.32);
+    const outerPetalGeo = new THREE.ConeGeometry(0.19, 0.74, 6);
+    outerPetalGeo.scale(1.18, 1, 0.34);
+    geometries.push(innerPetalGeo, outerPetalGeo);
 
-    const ring1 = new THREE.Mesh(ringGeo1, goldMaterial);
-    ring1.rotation.x = 0.45;
-    ring1.rotation.y = 0.25;
-    mandalaGroup.add(ring1);
+    const innerPetals = populateRadialRing(innerPetalGroup, 8, 1.32, innerPetalGeo, () => goldMat, 0.34, -0.42);
+    const outerPetals = populateRadialRing(
+      outerPetalGroup,
+      12,
+      1.78,
+      outerPetalGeo,
+      (i) => (i % 2 === 0 ? saffronMat : goldMat),
+      0.26,
+      -0.55
+    );
+    mandalaGroup.add(innerPetalGroup, outerPetalGroup);
 
-    const ring2 = new THREE.Mesh(ringGeo2, saffronMaterial);
-    ring2.rotation.x = -0.65;
-    ring2.rotation.y = -0.35;
-    mandalaGroup.add(ring2);
+    // 5. Three Counter-Rotating Sri-Chakra Orbital Rings + 10 Glowing Ashta-Siddhi Orbs
+    const ringGeo1 = new THREE.TorusGeometry(2.24, 0.032, 16, 110);
+    const ringGeo2 = new THREE.TorusGeometry(2.66, 0.025, 16, 120);
+    const ringGeo3 = new THREE.TorusGeometry(3.04, 0.018, 12, 120);
+    const orbGeo = new THREE.IcosahedronGeometry(0.095, 1);
+    geometries.push(ringGeo1, ringGeo2, ringGeo3, orbGeo);
 
-    const ring3 = new THREE.Mesh(ringGeo3, amberWireMaterial);
-    ring3.rotation.x = 0.2;
-    ring3.rotation.z = 0.5;
-    mandalaGroup.add(ring3);
+    const ring1 = new THREE.Mesh(ringGeo1, goldMat);
+    ring1.rotation.set(0.45, 0.25, 0);
+    const ring2 = new THREE.Mesh(ringGeo2, saffronMat);
+    ring2.rotation.set(-0.62, -0.35, 0);
+    const ring3 = new THREE.Mesh(ringGeo3, amberWireMat);
+    ring3.rotation.set(0.22, 0, 0.48);
+    mandalaGroup.add(ring1, ring2, ring3);
 
-    // 4. Glowing Sacred Orbs Orbiting Ring 2
-    const orbGeo = new THREE.IcosahedronGeometry(0.1, 1);
-    geometries.push(orbGeo);
-    for (let i = 0; i < 8; i++) {
-      const angle = (i / 8) * Math.PI * 2;
-      const orb = new THREE.Mesh(orbGeo, goldMaterial);
-      orb.position.set(Math.cos(angle) * 2.58, Math.sin(angle) * 2.58, 0);
+    for (let i = 0; i < 10; i++) {
+      const angle = (i / 10) * Math.PI * 2;
+      const orb = new THREE.Mesh(orbGeo, goldMat);
+      orb.position.set(Math.cos(angle) * 2.66, Math.sin(angle) * 2.66, 0);
       ring2.add(orb);
     }
 
-    // 5. 220 Floating 3D Diya Sparks / Saffron Particles
-    const particleCount = 220;
+    // 6. 260 Rising Pradakshina Diya Sparks & Golden Embers
+    const particleCount = 260;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
     const speeds = new Float32Array(particleCount);
     const palette = [
       new THREE.Color(0xffd166),
       new THREE.Color(0xff8c1a),
-      new THREE.Color(0xff6b00),
+      new THREE.Color(0xff5400),
       new THREE.Color(0xfff1cf),
     ];
 
@@ -181,7 +277,7 @@ export function SacredCanvas3D() {
       positions[i * 3] = (Math.random() - 0.5) * 16;
       positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
       positions[i * 3 + 2] = (Math.random() - 0.5) * 7;
-      speeds[i] = 0.25 + Math.random() * 0.55;
+      speeds[i] = 0.25 + Math.random() * 0.6;
       const c = palette[i % palette.length];
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
@@ -193,28 +289,38 @@ export function SacredCanvas3D() {
     particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     geometries.push(particleGeo);
 
-    const glowTexture = createGlowTexture();
     const particleMat = new THREE.PointsMaterial({
-      size: 0.22,
+      size: 0.23,
       map: glowTexture || undefined,
       vertexColors: true,
       transparent: true,
-      opacity: 0.88,
+      opacity: 0.9,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
     materials.push(particleMat);
+    scene.add(new THREE.Points(particleGeo, particleMat));
 
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
-
-    // Interactive Pointer & Scroll Tracking
+    // Interactive Pointer, Scroll & Tap-to-Resonate Burst State
     const pointer = { x: 0, y: 0, smoothX: 0, smoothY: 0 };
+    let pulseBurst = 0;
+
     const handlePointerMove = (e: MouseEvent) => {
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
     };
+
+    const handleClickPulse = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('a, button')) return;
+      const rect = container.getBoundingClientRect();
+      if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+        pulseBurst = 1.0;
+      }
+    };
+
     window.addEventListener('mousemove', handlePointerMove, { passive: true });
+    window.addEventListener('click', handleClickPulse);
 
     const resizeObserver = new ResizeObserver((entries) => {
       if (!renderer || !entries[0]) return;
@@ -223,9 +329,7 @@ export function SacredCanvas3D() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-      const desktop = w >= 1024;
-      mandalaGroup.position.set(desktop ? 2.15 : 0, desktop ? 0.05 : 0.55, desktop ? 0 : -1.2);
-      mandalaGroup.scale.setScalar(desktop ? 1 : 0.78);
+      applyLayout(w);
     });
     resizeObserver.observe(container);
 
@@ -236,33 +340,63 @@ export function SacredCanvas3D() {
       const scrollRatio = Math.min(window.scrollY / 900, 1);
 
       if (!reduceMotion) {
-        pointer.smoothX += (pointer.x - pointer.smoothX) * 0.05;
-        pointer.smoothY += (pointer.y - pointer.smoothY) * 0.05;
+        pulseBurst = Math.max(0, pulseBurst - 0.018);
 
-        camera.position.x = pointer.smoothX * 0.45;
-        camera.position.y = 0.15 + pointer.smoothY * 0.3;
+        pointer.smoothX += (pointer.x - pointer.smoothX) * 0.055;
+        pointer.smoothY += (pointer.y - pointer.smoothY) * 0.055;
+
+        camera.position.x = pointer.smoothX * 0.42;
+        camera.position.y = 0.12 + pointer.smoothY * 0.28;
         camera.lookAt(0, 0, 0);
 
-        knotMesh.rotation.x = elapsed * 0.24 + scrollRatio * 1.1;
-        knotMesh.rotation.y = elapsed * 0.36;
+        // Sacred 3D Om stays front-facing & legible while showcasing depth & saffron bevels
+        omGroup.position.y = Math.sin(elapsed * 1.15) * 0.11;
+        omGroup.rotation.y = Math.sin(elapsed * 0.58) * 0.32 + pointer.smoothX * 0.42;
+        omGroup.rotation.x = Math.cos(elapsed * 0.46) * 0.07 + pointer.smoothY * 0.22;
+        const breathe = 1 + Math.sin(elapsed * 1.4) * 0.03 + pulseBurst * 0.08;
+        omGroup.scale.setScalar(breathe);
 
-        petalGroup.rotation.z = elapsed * 0.14;
+        // Radiant Surya Prabhavali Halo & Flare
+        const haloScale = 4.8 + Math.sin(elapsed * 1.4) * 0.42 + pulseBurst * 1.5;
+        haloSprite.scale.set(haloScale, haloScale, 1);
+        haloMat.opacity = 0.65 + Math.sin(elapsed * 1.4) * 0.12 + pulseBurst * 0.28;
+        coronaGroup.rotation.z = -elapsed * 0.11 - pulseBurst * 0.4;
+
+        // Concentric Expanding Naad Brahma Sound Ripples
+        naadWaves.forEach((wave, idx) => {
+          const phase = (elapsed * 0.28 + idx * 0.25) % 1;
+          const eased = 1 - Math.pow(1 - phase, 2.2);
+          wave.mesh.scale.setScalar(0.72 + eased * 2.55);
+          wave.mesh.position.z = -0.15 + phase * 0.55;
+          wave.mat.opacity = Math.sin(phase * Math.PI) * (0.45 + pulseBurst * 0.42);
+        });
+
+        // Blooming Padma Petals + Sri-Chakra Orbits
+        const petalBreath = Math.sin(elapsed * 1.15) * 0.08;
+        innerPetalGroup.rotation.z = elapsed * 0.18;
+        outerPetalGroup.rotation.z = -elapsed * 0.12;
+        innerPetals.forEach((p) => {
+          p.rotation.x = 0.34 + petalBreath;
+        });
+        outerPetals.forEach((p) => {
+          p.rotation.x = 0.26 - petalBreath * 0.8;
+        });
+
         ring1.rotation.z = elapsed * 0.22;
-        ring1.rotation.y = 0.25 + pointer.smoothX * 0.25;
-
+        ring1.rotation.y = 0.25 + pointer.smoothX * 0.25 + scrollRatio * 0.4;
         ring2.rotation.z = -elapsed * 0.18;
-        ring2.rotation.x = -0.65 + pointer.smoothY * 0.22;
+        ring2.rotation.x = -0.62 + pointer.smoothY * 0.22;
+        ring3.rotation.y = elapsed * 0.14 + scrollRatio * 0.75;
 
-        ring3.rotation.y = elapsed * 0.12 + scrollRatio * 0.7;
+        // Flickering Temple Diya PointLight + Pranava Burst Flare
+        diyaPointLight.intensity =
+          5.6 + Math.sin(elapsed * 5.2) * 0.7 + Math.cos(elapsed * 8.1) * 0.35 + pulseBurst * 6.5;
 
-        // Gentle flickering diya warm light
-        diyaPointLight.intensity = 5.2 + Math.sin(elapsed * 5.5) * 0.65 + Math.cos(elapsed * 8.2) * 0.35;
-
-        // Rising 3D saffron/gold sparks
+        // Rising Saffron Sparks with gentle spiral drift
         const posAttr = particleGeo.getAttribute('position') as THREE.BufferAttribute;
         for (let i = 0; i < particleCount; i++) {
-          let y = posAttr.getY(i) + speeds[i] * 0.012;
-          const x = posAttr.getX(i) + Math.sin(elapsed * 0.7 + i) * 0.0025;
+          let y = posAttr.getY(i) + speeds[i] * (0.012 + pulseBurst * 0.018);
+          const x = posAttr.getX(i) + Math.sin(elapsed * 0.75 + i) * 0.0028;
           if (y > 5.2) y = -5.2;
           posAttr.setXY(i, x, y);
         }
@@ -281,6 +415,7 @@ export function SacredCanvas3D() {
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
       window.removeEventListener('mousemove', handlePointerMove);
+      window.removeEventListener('click', handleClickPulse);
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
       glowTexture?.dispose();

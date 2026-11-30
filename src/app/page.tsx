@@ -97,7 +97,7 @@ export default function Home() {
           <div className="lg:col-span-7 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 bg-[#FF6B00]/20 border border-[#FFD166]/45 text-[#FFD166] text-xs font-bold px-4 py-1.5 rounded-full mb-6 backdrop-blur-sm">
               <SparkleIcon className="w-3.5 h-3.5 text-[#FF8C1A]" />
-              <span>India&apos;s Sacred Devotional Sanctuary • Est. 2026</span>
+              <span>ॐ India&apos;s Sacred Devotional Sanctuary • Est. 2026</span>
             </div>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-6 drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
@@ -148,6 +148,14 @@ export default function Home() {
               </span>
             </div>
           </div>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:inline-flex items-center gap-2 absolute bottom-6 right-8 z-10 rounded-full bg-[#190702]/70 backdrop-blur-md border border-[#FFD166]/35 px-4 py-1.5 text-[11px] font-semibold text-[#FFD166]/90 shadow-lg"
+        >
+          <span className="font-serif text-sm text-[#FF8C1A]">ॐ</span>
+          <span>Pranava Naad 3D • Move cursor or tap hero</span>
         </div>
       </main>
 
