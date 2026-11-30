@@ -1,4 +1,12 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { CO_FOUNDERS, CO_FOUNDERS_LINE } from '@/lib/company';
+import { FoundersPortrait } from '@/components/FoundersPortrait';
+
+export const metadata: Metadata = {
+  title: 'Contact & Leadership | Mits Sadhana',
+  description: `Get in touch with Mits Sadhana (co-founded by ${CO_FOUNDERS_LINE}) in Vasai East, Palghar, Maharashtra.`,
+};
 
 export default function ContactUs() {
   return (
@@ -10,7 +18,7 @@ export default function ContactUs() {
       <main className="max-w-4xl mx-auto py-16 px-6 bg-white my-10 shadow-sm rounded-3xl border border-orange-100 text-center">
         <h1 className="text-4xl font-extrabold mb-4">Contact Us</h1>
         <p className="text-xl text-gray-500 mb-12 max-w-2xl mx-auto">
-          We're here to help you. Have any questions regarding our services or your recent order? Reach out to us through any of the channels below.
+          We&apos;re here to help you. Have any questions regarding our services or your recent order? Reach out to us through any of the channels below.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
@@ -28,6 +36,25 @@ export default function ContactUs() {
             </div>
             <h3 className="text-xl font-bold mb-2">Email Support</h3>
             <p className="text-gray-600 text-lg">support@mitsadhana.com</p>
+          </div>
+        </div>
+
+        <div className="mb-12 p-8 rounded-3xl bg-orange-50/70 border border-orange-100">
+          <h2 className="text-2xl font-bold mb-2">Co-Founders &amp; Leadership</h2>
+          <p className="text-gray-600 text-sm mb-6">
+            Mits Sadhana is co-founded and led by{' '}
+            <strong className="text-gray-900">{CO_FOUNDERS_LINE}</strong>.
+          </p>
+          <div className="max-w-3xl mx-auto mb-6">
+            <FoundersPortrait />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {CO_FOUNDERS.map((founder) => (
+              <div key={founder.name} className="bg-white rounded-2xl p-5 border border-orange-100 shadow-xs">
+                <p className="font-bold text-gray-900 text-lg">{founder.name}</p>
+                <p className="text-xs font-semibold text-orange-600 mt-1">{founder.role}</p>
+              </div>
+            ))}
           </div>
         </div>
 

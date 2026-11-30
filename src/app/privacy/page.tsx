@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
 
         <div className="space-y-8 text-lg text-gray-700 leading-relaxed">
           <p>
-            Mits Sadhana ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how your personal information is collected, used, and disclosed by Mits Sadhana when you use our website and mobile applications.
+            Mits Sadhana (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how your personal information is collected, used, and disclosed by Mits Sadhana when you use our website and mobile applications.
           </p>
 
           <section>
@@ -30,7 +30,7 @@ export default function PrivacyPolicy() {
               <li>Facilitate your bookings for Pandits and pooja materials.</li>
               <li>Process your payments securely via our payment partners (e.g., Razorpay).</li>
               <li>Communicate with you about your orders, subscriptions, and services.</li>
-              <li>Improve, personalize, and expand our platform's functionality.</li>
+              <li>Improve, personalize, and expand our platform&apos;s functionality.</li>
             </ul>
           </section>
 

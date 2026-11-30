@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { CO_FOUNDERS, CO_FOUNDERS_LINE } from '@/lib/company';
+import { FoundersPortrait } from '@/components/FoundersPortrait';
 
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.rohan2342.MitSadhana";
 const WHATSAPP_URL = "https://wa.me/919580849709?text=Namaste%20Mits%20Sadhana%20team,%20I%20want%20to%20know%20more%20about%20your%20services";
@@ -15,6 +17,7 @@ export default function Home() {
           <Link href="#services" className="hover:text-orange-500 transition-colors">Services</Link>
           <Link href="#plans" className="hover:text-orange-500 transition-colors">Flower Plans</Link>
           <Link href="#features" className="hover:text-orange-500 transition-colors">Why Mits Sadhana</Link>
+          <Link href="#founders" className="hover:text-orange-500 transition-colors">Co-Founders</Link>
           <Link href="/contact" className="hover:text-orange-500 transition-colors">Contact</Link>
         </div>
         <div className="flex items-center gap-3">
@@ -26,7 +29,7 @@ export default function Home() {
           >
             <span>💬</span> WhatsApp
           </a>
-          <a 
+          <a
             href={PLAY_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -43,11 +46,11 @@ export default function Home() {
           <span>🌸</span> 100% Verified Pandits & Fresh Daily Flowers
         </div>
         <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 mb-6 drop-shadow-sm">
-          Your Spiritual Journey, <br className="hidden md:block"/>
+          Your Spiritual Journey, <br className="hidden md:block" />
           <span className="text-orange-600">Simplified.</span>
         </h1>
         <p className="max-w-2xl text-lg text-gray-600 mb-10 leading-relaxed font-medium">
-          Mits Sadhana is India's most trusted spiritual companion — verified Pandit bookings, fresh doorstep Pooja Samagri delivery before 7:30 AM, sacred Aarti player, and daily Gita wisdom.
+          Mits Sadhana is India&apos;s most trusted spiritual companion — verified Pandit bookings, fresh doorstep Pooja Samagri delivery before 7:30 AM, sacred Aarti player, and daily Gita wisdom.
         </p>
         <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
           <a
@@ -57,7 +60,7 @@ export default function Home() {
             className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3.5 rounded-full text-lg font-semibold shadow-lg shadow-orange-500/30 transition-transform hover:scale-105 flex items-center justify-center gap-3"
           >
             <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-              <path d="M3.609 1.814L13.792 12 3.61 22.186c-.368-.328-.61-.813-.61-1.356V3.17c0-.543.242-1.028.609-1.356zm11.235 11.238l2.673-2.674-12.72-7.23 10.047 9.904zm0 .896l-10.047 9.904 12.72-7.23-2.673-2.674zm1.533-1.533l3.659 2.083c.964.549.964 1.447 0 1.996l-3.659 2.083-2.45-2.45 2.45-2.45z"/>
+              <path d="M3.609 1.814L13.792 12 3.61 22.186c-.368-.328-.61-.813-.61-1.356V3.17c0-.543.242-1.028.609-1.356zm11.235 11.238l2.673-2.674-12.72-7.23 10.047 9.904zm0 .896l-10.047 9.904 12.72-7.23-2.673-2.674zm1.533-1.533l3.659 2.083c.964.549.964 1.447 0 1.996l-3.659 2.083-2.45-2.45 2.45-2.45z" />
             </svg>
             <span>Google Play</span>
           </a>
@@ -67,7 +70,7 @@ export default function Home() {
               className="w-full sm:w-auto bg-gray-900 text-white px-8 py-3.5 rounded-full text-lg font-semibold shadow-lg flex items-center justify-center gap-3 cursor-default opacity-90"
             >
               <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.9.04-2 .6-2.63 1.34-.56.64-1.05 1.71-.92 2.74 1.01.08 2.03-.5 2.63-1.21z"/>
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.9.04-2 .6-2.63 1.34-.56.64-1.05 1.71-.92 2.74 1.01.08 2.03-.5 2.63-1.21z" />
               </svg>
               <span>App Store</span>
               <span className="text-[10px] uppercase font-bold tracking-wider bg-orange-500/90 text-white px-2 py-0.5 rounded-full">Coming Soon</span>
@@ -266,6 +269,45 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Co-Founders & Leadership Section */}
+      <section id="founders" aria-labelledby="founders-heading" className="py-20 px-6 bg-orange-50/70 border-t border-orange-100">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-14">
+            <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-800 text-xs font-semibold px-4 py-1.5 rounded-full mb-4">
+              <span>🙏</span> Leadership &amp; Vision
+            </div>
+            <h2 id="founders-heading" className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+              Co-Founders of Mits Sadhana
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto text-base leading-relaxed">
+              Mits Sadhana was co-founded by{' '}
+              <strong className="text-gray-900">{CO_FOUNDERS_LINE}</strong>{' '}
+              to make verified Vedic Pandits, fresh morning puja flowers, and authentic spiritual services accessible to every household across India.
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto mb-12">
+            <FoundersPortrait priority />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {CO_FOUNDERS.map((founder) => (
+              <article
+                key={founder.name}
+                className="bg-white rounded-3xl p-8 border border-orange-200 shadow-sm text-center hover:shadow-md transition-shadow"
+              >
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-500 to-amber-600 text-white font-bold text-xl flex items-center justify-center mx-auto mb-5 shadow-sm">
+                  {founder.initials}
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">{founder.name}</h3>
+                <p className="text-sm font-semibold text-orange-600 mt-1 mb-3">{founder.role}</p>
+                <p className="text-sm text-gray-600 leading-relaxed">{founder.summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-white border-t border-gray-100 pt-16 pb-8 px-6 md:px-8">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
@@ -273,8 +315,11 @@ export default function Home() {
             <div className="text-xl font-bold text-orange-600 mb-4 flex items-center gap-2">
               <span>🕉️</span> Mits Sadhana
             </div>
-            <p className="text-sm text-gray-500 mb-4 leading-relaxed">
+            <p className="text-sm text-gray-500 mb-3 leading-relaxed">
               Making Vedic traditions accessible, authentic, and seamless for millions of devotees across India.
+            </p>
+            <p className="text-xs text-gray-500 mb-4">
+              Co-founded by <span className="font-semibold text-gray-700">{CO_FOUNDERS_LINE}</span>.
             </p>
             <p className="text-sm text-gray-600 font-medium">contact@mitsadhana.com</p>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-green-600 font-semibold block mt-1 hover:underline">
@@ -293,6 +338,7 @@ export default function Home() {
           <div>
             <h4 className="font-bold mb-4 text-gray-900">Company</h4>
             <ul className="space-y-3 text-sm text-gray-600">
+              <li><Link href="#founders" className="hover:text-orange-500">Co-Founders</Link></li>
               <li><Link href="/contact" className="hover:text-orange-500">Contact Us</Link></li>
               <li><a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-orange-500">Google Play Store</a></li>
               <li><span className="text-gray-400">iOS App Store (Coming Soon)</span></li>

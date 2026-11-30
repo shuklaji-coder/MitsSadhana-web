@@ -40,7 +40,7 @@ export default function TermsConditions() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900 mb-3">4. Disclaimer of Warranties</h2>
             <p>
-              Our services are provided on an "as is" and "as available" basis. While we strive to ensure timely delivery and spiritual satisfaction, Mits Sadhana does not guarantee that the services will be free of errors or interruptions due to traffic, weather, or other unforeseen circumstances.
+              Our services are provided on an &quot;as is&quot; and &quot;as available&quot; basis. While we strive to ensure timely delivery and spiritual satisfaction, Mits Sadhana does not guarantee that the services will be free of errors or interruptions due to traffic, weather, or other unforeseen circumstances.
             </p>
           </section>
 
