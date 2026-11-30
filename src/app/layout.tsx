@@ -150,7 +150,7 @@ export default function RootLayout({
       lang="en"
       className={`${jakartaSans.variable} ${notoSerif.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FFFBF5] text-[#1B1612] selection:bg-[#E85D04]/20 selection:text-[#7C2D12]">
+      <body className="min-h-full flex flex-col bg-[#FFF8EE] text-[#1F0E04] selection:bg-[#FF6B00]/25 selection:text-[#5E1E04]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

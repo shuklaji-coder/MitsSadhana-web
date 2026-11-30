@@ -8,13 +8,13 @@ export default function RefundPolicy() {
       subtitle="Transparent cancellation rules for express orders, verified Pandit bookings, and monthly flower subscriptions."
       updatedLabel="Last Updated: November 2026"
     >
-      <div className="space-y-8 text-base sm:text-lg text-[#4B3E33] leading-relaxed">
+      <div className="space-y-8 text-base sm:text-lg text-[#4A2511] leading-relaxed">
         <p>
           At Mits Sadhana, we strive to ensure absolute satisfaction with our pooja services, samagri delivery, and subscriptions. Because our items are perishable (like fresh flowers) and services are time-bound, the following policies apply:
         </p>
 
         <section>
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#091E15] mb-3">1. Order Cancellation</h2>
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#240B03] mb-3">1. Order Cancellation</h2>
           <ul className="list-disc pl-6 mt-3 space-y-2">
             <li>
               <strong>Express Delivery Orders:</strong> Can be cancelled before dispatch by our delivery partners.
@@ -26,30 +26,30 @@ export default function RefundPolicy() {
         </section>
 
         <section>
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#091E15] mb-3">2. Refunds for Failed or Missing Items</h2>
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#240B03] mb-3">2. Refunds for Failed or Missing Items</h2>
           <p>
             If an item in your order is missing, damaged upon arrival, or fundamentally incorrect, please report it to our support team within 2 hours of delivery. Authorized refunds are processed back to the original payment method (via Razorpay) within 5–7 business days.
           </p>
         </section>
 
         <section>
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#091E15] mb-3">3. Subscriptions</h2>
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#240B03] mb-3">3. Subscriptions</h2>
           <p>
             Monthly delivery subscriptions can be paused or cancelled from the app at any time. Unused pause days automatically extend your subscription end date.
           </p>
         </section>
 
         <section>
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#091E15] mb-3">4. Non-Refundable Services</h2>
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#240B03] mb-3">4. Non-Refundable Services</h2>
           <p>
             Completed poojas and successfully delivered perishable items (flowers, prasad) are strictly non-refundable.
           </p>
         </section>
 
-        <section className="p-6 rounded-2xl bg-[#FFFBF5] border border-[#EADBC8]">
-          <h2 className="font-serif text-xl font-bold text-[#091E15] mb-2">5. How to Request a Refund</h2>
+        <section className="p-6 rounded-2xl bg-[#FFF8EE] border border-[#F2D3A8]">
+          <h2 className="font-serif text-xl font-bold text-[#240B03] mb-2">5. How to Request a Refund</h2>
           <p className="text-sm sm:text-base">
-            Email us at <strong className="text-[#D95D00]">refunds@mitsadhana.com</strong> with your Order ID, or use the Help &amp; Support section within the mobile app.
+            Email us at <strong className="text-[#E85D04]">refunds@mitsadhana.com</strong> with your Order ID, or use the Help &amp; Support section within the mobile app.
           </p>
         </section>
       </div>
