@@ -15,6 +15,8 @@ import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { ShlokaMarquee } from '@/components/ShlokaMarquee';
 import { EcoNirmalayaSection } from '@/components/EcoNirmalayaSection';
 import { PanditSevaSection } from '@/components/PanditSevaSection';
+import { DigitalSadhanaSection } from '@/components/DigitalSadhanaSection';
+import { SamagriTemplesSection } from '@/components/SamagriTemplesSection';
 import {
   AppleIcon,
   ArrowRightIcon,
@@ -337,6 +339,12 @@ export default function Home() {
 
       {/* 3D Interactive Pavitra Prawah Eco Nirmalaya Pickup Sanctuary */}
       <EcoNirmalayaSection />
+
+      {/* Interactive Digital Sadhana Zone (3D Rudraksha 108 Japa Mala + Panchang / Gita / Aarti) */}
+      <DigitalSadhanaSection />
+
+      {/* Consecrated Puja Samagri & VVIP Temples Showcase */}
+      <SamagriTemplesSection />
 
       {/* Sacred Process & Trust Sanctuary (Saffron Garnet Depth Section) */}
       <section id="features" className="relative overflow-hidden py-20 px-5 sm:px-8 bg-gradient-to-br from-[#1D0802] via-[#341003] to-[#240B03] text-white border-y border-[#FFD166]/35">

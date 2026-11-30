@@ -11,6 +11,8 @@ const NAV_LINKS = [
   { href: '/#pandits', label: 'Pandit Ji' },
   { href: '/#plans', label: 'Flower Plans' },
   { href: '/#eco-pickup', label: 'Eco Pickup' },
+  { href: '/#sadhana', label: 'Japa Mala' },
+  { href: '/#samagri-temples', label: 'Samagri & Temples' },
   { href: '/#founders', label: 'Co-Founders' },
   { href: '/contact', label: 'Contact' },
 ] as const;
