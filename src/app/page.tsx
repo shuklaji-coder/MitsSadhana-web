@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import {
   CO_FOUNDERS,
   CO_FOUNDERS_LINE,
@@ -79,7 +78,7 @@ export default function Home() {
       <SiteHeader />
 
       {/* 3D Interactive WebGL Saffron Hero Sanctuary */}
-      <main className="relative min-h-[640px] lg:min-h-[700px] overflow-hidden bg-gradient-to-br from-[#190702] via-[#341003] to-[#5E1D05] text-white border-b border-[#FFD166]/35">
+      <main className="relative min-h-[600px] lg:min-h-[680px] flex items-center overflow-hidden bg-gradient-to-br from-[#190702] via-[#341003] to-[#5E1D05] text-white border-b border-[#FFD166]/35">
         {/* Ambient 3D WebGL Scene (Three.js Mandala, Lotus Petals, Sri Chakra Rings, Diya Sparks) */}
         <SacredCanvas3D />
 
@@ -93,7 +92,7 @@ export default function Home() {
           className="pointer-events-none animate-diya-pulse absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-[#FF6B00]/20 blur-3xl z-[1]"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Hero Editorial Copy */}
           <div className="lg:col-span-7 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 bg-[#FF6B00]/20 border border-[#FFD166]/45 text-[#FFD166] text-xs font-bold px-4 py-1.5 rounded-full mb-6 backdrop-blur-sm">
@@ -148,87 +147,6 @@ export default function Home() {
                 iOS Coming Soon
               </span>
             </div>
-          </div>
-
-          {/* Floating Interactive 3D Portal Preview Card */}
-          <div className="lg:col-span-5">
-            <TiltCard3D glowVariant="dark" maxTilt={10} className="animate-float-3d rounded-[2rem]">
-              <div className="relative rounded-[2rem] bg-gradient-to-br from-[#2B0E03]/85 via-[#1C0802]/90 to-[#3D1405]/85 backdrop-blur-xl text-white p-6 sm:p-8 border border-[#FFD166]/45 shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
-                <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-[#FFD166]/20">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl overflow-hidden border border-[#FFD166]/70 bg-[#240B03] shadow-sm">
-                      <Image
-                        src="/icon.png"
-                        alt="Mits Sadhana App"
-                        width={44}
-                        height={44}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div>
-                      <p className="font-serif font-bold text-base text-[#FFD166]">Mits Sadhana Portal</p>
-                      <p className="text-xs text-amber-100/75">Brahmamuhurta Dispatch</p>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-[#FF6B00]/25 text-[#FFD166] border border-[#FF8C1A]/50 px-3 py-1 rounded-full">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FFB703] animate-pulse" />
-                    Live
-                  </span>
-                </div>
-
-                <div className="space-y-3.5">
-                  <div className="rounded-2xl bg-white/5 border border-[#FFD166]/20 p-4 flex items-start gap-3.5 hover:bg-white/10 transition-colors">
-                    <div className="w-9 h-9 rounded-xl bg-[#FF6B00]/25 text-[#FFD166] flex items-center justify-center shrink-0">
-                      <FlowerIcon className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="font-semibold text-sm text-white">Daily Puja Flowers</p>
-                        <span className="text-xs font-bold text-[#FFD166]">₹299/mo</span>
-                      </div>
-                      <p className="text-xs text-amber-100/70 mt-1">
-                        Mala, Belpatra, Durva &amp; Lotus delivered fresh before 6:00 AM.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl bg-white/5 border border-[#FFD166]/20 p-4 flex items-start gap-3.5 hover:bg-white/10 transition-colors">
-                    <div className="w-9 h-9 rounded-xl bg-[#FFB703]/20 text-[#FFB703] flex items-center justify-center shrink-0">
-                      <FlameIcon className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="font-semibold text-sm text-white">Vedic Acharya Seva</p>
-                        <span className="text-xs font-bold text-[#FF8C1A]">PIN Safe</span>
-                      </div>
-                      <p className="text-xs text-amber-100/70 mt-1">
-                        Griha Pravesh, Satyanarayan &amp; Rudrabhishek with pure Samagri.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl bg-white/5 border border-[#FFD166]/20 p-4 flex items-start gap-3.5 hover:bg-white/10 transition-colors">
-                    <div className="w-9 h-9 rounded-xl bg-[#FFD166]/20 text-[#FFD166] flex items-center justify-center shrink-0">
-                      <BookOpenIcon className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="font-semibold text-sm text-white">Nirmalya Recycle &amp; Gita</p>
-                        <span className="text-xs font-bold text-[#FFD166]">Karma +50</span>
-                      </div>
-                      <p className="text-xs text-amber-100/70 mt-1">
-                        Schedule eco-waste flower pickups and earn Karma coupon rewards.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-[#FFD166]/20 flex items-center justify-between text-[11px] text-amber-100/75">
-                  <span>Doorstep Photo Verification</span>
-                  <span className="text-[#FFD166] font-bold">100% Pure Vedic Seva</span>
-                </div>
-              </div>
-            </TiltCard3D>
           </div>
         </div>
       </main>
@@ -309,21 +227,19 @@ export default function Home() {
                     className={`w-full rounded-3xl flex ${isFeatured ? 'xl:-translate-y-2' : ''}`}
                   >
                     <div
-                      className={`relative w-full rounded-3xl p-7 flex flex-col justify-between transition-all ${
-                        isFeatured
+                      className={`relative w-full rounded-3xl p-7 flex flex-col justify-between transition-all ${isFeatured
                           ? 'bg-gradient-to-b from-[#2B0E03] via-[#3A1204] to-[#1D0802] text-white border-2 border-[#FFD166] shadow-2xl shadow-[#FF6B00]/25'
                           : plan.accent === 'value'
-                          ? 'bg-white text-[#1F0E04] border-2 border-[#FF8C1A]/75 shadow-sm'
-                          : 'bg-white text-[#1F0E04] border border-[#F2D3A8] shadow-sm'
-                      }`}
+                            ? 'bg-white text-[#1F0E04] border-2 border-[#FF8C1A]/75 shadow-sm'
+                            : 'bg-white text-[#1F0E04] border border-[#F2D3A8] shadow-sm'
+                        }`}
                     >
                       {plan.badge && (
                         <div
-                          className={`absolute -top-3.5 left-1/2 -translate-x-1/2 text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow-sm whitespace-nowrap ${
-                            isFeatured
+                          className={`absolute -top-3.5 left-1/2 -translate-x-1/2 text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow-sm whitespace-nowrap ${isFeatured
                               ? 'bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFD166] text-[#1A0702]'
                               : 'bg-[#240B03] text-[#FFD166]'
-                          }`}
+                            }`}
                         >
                           {plan.badge}
                         </div>
@@ -331,11 +247,10 @@ export default function Home() {
 
                       <div>
                         <span
-                          className={`inline-block text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${
-                            isFeatured
+                          className={`inline-block text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${isFeatured
                               ? 'bg-[#FF6B00]/25 text-[#FFD166] border border-[#FFD166]/30'
                               : 'bg-[#FFF4E0] text-[#9A4208]'
-                          }`}
+                            }`}
                         >
                           {plan.tag}
                         </span>
@@ -377,13 +292,12 @@ export default function Home() {
                         href={PLAY_STORE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`w-full text-center font-bold py-3.5 rounded-2xl text-sm transition-all ${
-                          isFeatured
+                        className={`w-full text-center font-bold py-3.5 rounded-2xl text-sm transition-all ${isFeatured
                             ? 'bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] hover:from-[#DC2F02] hover:to-[#FF6B00] text-[#1A0702] shadow-lg shadow-orange-500/25'
                             : plan.accent === 'value'
-                            ? 'bg-[#240B03] hover:bg-[#3A1204] text-[#FFD166]'
-                            : 'bg-[#FFF4E0] hover:bg-[#FFE4BD] text-[#9A3412] border border-[#F2D3A8]'
-                        }`}
+                              ? 'bg-[#240B03] hover:bg-[#3A1204] text-[#FFD166]'
+                              : 'bg-[#FFF4E0] hover:bg-[#FFE4BD] text-[#9A3412] border border-[#F2D3A8]'
+                          }`}
                       >
                         {plan.ctaLabel}
                       </a>
