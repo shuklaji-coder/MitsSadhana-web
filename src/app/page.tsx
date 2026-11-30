@@ -14,6 +14,7 @@ import { TiltCard3D } from '@/components/TiltCard3D';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { ShlokaMarquee } from '@/components/ShlokaMarquee';
 import { EcoNirmalayaSection } from '@/components/EcoNirmalayaSection';
+import { PanditSevaSection } from '@/components/PanditSevaSection';
 import {
   AppleIcon,
   ArrowRightIcon,
@@ -209,6 +210,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Verified Vedic Pandits & Interactive Dakshina Configurator */}
+      <PanditSevaSection />
 
       {/* 3D Daily Flower Subscription Plans */}
       <section id="plans" className="py-20 px-5 sm:px-8 bg-gradient-to-b from-[#FFF1DC]/70 via-[#FFF8EE] to-white border-t border-[#F2D3A8]">

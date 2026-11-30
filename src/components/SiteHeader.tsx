@@ -8,9 +8,9 @@ import { PlayStoreIcon, WhatsAppIcon } from '@/components/Icons';
 
 const NAV_LINKS = [
   { href: '/#services', label: 'Services' },
+  { href: '/#pandits', label: 'Pandit Ji' },
   { href: '/#plans', label: 'Flower Plans' },
   { href: '/#eco-pickup', label: 'Eco Pickup' },
-  { href: '/#features', label: '3D Experience' },
   { href: '/#founders', label: 'Co-Founders' },
   { href: '/contact', label: 'Contact' },
 ] as const;

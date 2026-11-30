@@ -56,7 +56,7 @@ export function SiteFooter() {
         <div>
           <h4 className="font-serif text-base font-bold text-[#FFD166] mb-4">Sacred Services</h4>
           <ul className="space-y-3 text-sm text-amber-100/75">
-            <li><Link href="/#services" className="hover:text-[#FFD166] transition-colors">Verified Pandit Booking</Link></li>
+            <li><Link href="/#pandits" className="hover:text-[#FFD166] transition-colors">Verified Pandit Booking</Link></li>
             <li><Link href="/#plans" className="text-[#FF8C1A] font-semibold hover:text-[#FFD166] transition-colors">Daily Flower Plans (From ₹299)</Link></li>
             <li><Link href="/#services" className="hover:text-[#FFD166] transition-colors">Consecrated Puja Samagri</Link></li>
             <li><Link href="/#eco-pickup" className="text-emerald-300 font-semibold hover:text-[#FFD166] transition-colors">Eco Nirmalaya Pickup (Free)</Link></li>

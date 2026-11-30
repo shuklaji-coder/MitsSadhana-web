@@ -1,0 +1,562 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { buildWhatsAppUrl, PLAY_STORE_URL } from '@/lib/company';
+import { PanditHavanCanvas3D } from '@/components/PanditHavanCanvas3D';
+import { TiltCard3D } from '@/components/TiltCard3D';
+import { RevealOnScroll } from '@/components/RevealOnScroll';
+import {
+  ArrowRightIcon,
+  AwardIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  FlameIcon,
+  LockKeyIcon,
+  PlayStoreIcon,
+  ShieldCheckIcon,
+  WhatsAppIcon,
+} from '@/components/Icons';
+
+type RitualCategory = 'all' | 'griha' | 'shiva' | 'katha' | 'havan';
+
+interface AcharyaLineage {
+  id: string;
+  badge: string;
+  title: string;
+  tradition: string;
+  specialties: string;
+  languages: string;
+  experience: string;
+  image: string;
+  alt: string;
+}
+
+interface PujaPackage {
+  id: string;
+  category: Exclude<RitualCategory, 'all'>;
+  categoryLabel: string;
+  title: string;
+  sanskritSub: string;
+  duration: string;
+  dakshina: number;
+  samagriAddOn: number;
+  description: string;
+  featured?: boolean;
+}
+
+const ACHARYA_LINEAGES: readonly AcharyaLineage[] = [
+  {
+    id: 'kashi',
+    badge: 'Vedic Karmakand',
+    title: 'Kashi Vidwat Lineage',
+    tradition: 'Gurukul Certified Acharyas',
+    specialties: 'Griha Pravesh, Vastu Shanti & Sankalp Vidhi',
+    languages: 'Hindi • Sanskrit',
+    experience: '15+ Yrs Tradition',
+    image: '/images/pandits/pandit-1.png',
+    alt: 'Verified Kashi Vidwat Vedic Acharya in saffron angavastram',
+  },
+  {
+    id: 'ujjain',
+    badge: 'Shaiva Agam',
+    title: 'Ujjain & Haridwar Lineage',
+    tradition: 'Rudra & Shiv Pujan Scholars',
+    specialties: 'Maha Rudrabhishek & Mahamrityunjaya Jaap',
+    languages: 'Hindi • Sanskrit • Marathi',
+    experience: '15+ Yrs Tradition',
+    image: '/images/pandits/pandit-2.png',
+    alt: 'Verified Ujjain and Haridwar Rudrabhishek Acharya',
+  },
+  {
+    id: 'ayodhya',
+    badge: 'Katha & Sanskar',
+    title: 'Ayodhya Dham Lineage',
+    tradition: 'Shastri & Purohit Mandali',
+    specialties: 'Satyanarayan Katha, Ganesh & Sanskar',
+    languages: 'Hindi • Sanskrit • Gujarati',
+    experience: '10+ Yrs Tradition',
+    image: '/images/pandits/pandit-3.png',
+    alt: 'Verified Ayodhya Dham Katha and Puja Purohit',
+  },
+];
+
+const CATEGORY_TABS: readonly { id: RitualCategory; label: string }[] = [
+  { id: 'all', label: 'All Pujas' },
+  { id: 'griha', label: 'Griha & Vastu' },
+  { id: 'shiva', label: 'Shiva & Rudra' },
+  { id: 'katha', label: 'Katha & Ganesh' },
+  { id: 'havan', label: 'Havan & Jaap' },
+];
+
+const LANGUAGES = ['Hindi', 'Sanskrit', 'Marathi', 'Gujarati'] as const;
+
+const PUJA_PACKAGES: readonly PujaPackage[] = [
+  {
+    id: 'griha-pravesh',
+    category: 'griha',
+    categoryLabel: 'New Home',
+    title: 'Vedic Griha Pravesh',
+    sanskritSub: 'गृह प्रवेश एवं वास्तु पूजा',
+    duration: '2–3 Hours',
+    dakshina: 3101,
+    samagriAddOn: 1101,
+    description:
+      'Complete housewarming ritual with Kalash Sthapana, Dwara Puja, Vastu Shanti Homam, and Navgrah peace.',
+    featured: true,
+  },
+  {
+    id: 'satyanarayan',
+    category: 'katha',
+    categoryLabel: 'Family Peace',
+    title: 'Satyanarayan Katha',
+    sanskritSub: 'श्री सत्यनारायण व्रत कथा',
+    duration: '1.5 Hours',
+    dakshina: 1101,
+    samagriAddOn: 501,
+    description:
+      'Auspicious full 5-Adhyaya Katha path, Panchamrit abhishek, and Aarti for family harmony and prosperity.',
+  },
+  {
+    id: 'rudrabhishek',
+    category: 'shiva',
+    categoryLabel: 'Shiv Sadhana',
+    title: 'Maha Rudrabhishek',
+    sanskritSub: 'रुद्राष्टाध्यायी महाभिषेक',
+    duration: '1.5 Hours',
+    dakshina: 2101,
+    samagriAddOn: 701,
+    description:
+      'Powerful Vedic Shiva Lingam abhishek performed with milk, bilvapatra, honey, and Yajurveda mantras.',
+  },
+  {
+    id: 'maha-homam',
+    category: 'havan',
+    categoryLabel: 'Sacred Yagya',
+    title: 'Maha Homam & Havan',
+    sanskritSub: 'महाहवन एवं पूर्णाहुति',
+    duration: '3 Hours',
+    dakshina: 5101,
+    samagriAddOn: 1501,
+    description:
+      'Grand Vedic fire ritual with 108/1008 pure ahutis for home protection, health, and auspicious beginnings.',
+  },
+  {
+    id: 'navgrah-shanti',
+    category: 'havan',
+    categoryLabel: 'Planetary Peace',
+    title: 'Navgrah Shanti Puja',
+    sanskritSub: 'नवग्रह शांति अनुष्ठान',
+    duration: '2 Hours',
+    dakshina: 2100,
+    samagriAddOn: 701,
+    description:
+      'Targeted mantra jaap, Samidha ahutis, and Havan to harmonize all nine planetary influences.',
+  },
+  {
+    id: 'ganesh-puja',
+    category: 'katha',
+    categoryLabel: 'Auspicious Start',
+    title: 'Ganesh & Bhumi Pujan',
+    sanskritSub: 'श्री गणेश एवं भूमि पूजन',
+    duration: '1.5 Hours',
+    dakshina: 1101,
+    samagriAddOn: 450,
+    description:
+      'Invoke Pratham Poojya Lord Ganesha before new business launches, office openings, or property milestones.',
+  },
+];
+
+const VERIFICATION_PILLARS = [
+  {
+    icon: AwardIcon,
+    title: 'Gurukul & ID Vetted',
+    detail: 'Manual credential check from recognized Vedic institutes',
+  },
+  {
+    icon: LockKeyIcon,
+    title: '4-Digit PIN Escrow',
+    detail: 'Dakshina releases only after you share completion PIN',
+  },
+  {
+    icon: FlameIcon,
+    title: 'Pure Samagri Option',
+    detail: 'Add temple-grade samagri & fresh flowers in one tap',
+  },
+  {
+    icon: ClockIcon,
+    title: 'Muhurat Punctuality',
+    detail: 'Confirmed slot tracking & instant direct coordination',
+  },
+] as const;
+
+export function PanditSevaSection() {
+  const [activeCategory, setActiveCategory] = useState<RitualCategory>('all');
+  const [selectedLang, setSelectedLang] = useState<string>('Hindi');
+  const [includeSamagri, setIncludeSamagri] = useState<boolean>(true);
+
+  const visiblePujas =
+    activeCategory === 'all'
+      ? PUJA_PACKAGES
+      : PUJA_PACKAGES.filter((item) => item.category === activeCategory);
+
+  return (
+    <section
+      id="pandits"
+      aria-labelledby="pandits-heading"
+      className="relative overflow-hidden py-20 px-5 sm:px-8 bg-[#FFF8EE] border-t border-[#F2D3A8]"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Editorial Section Heading */}
+        <RevealOnScroll className="text-center max-w-3xl mx-auto mb-14">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#9A3412] bg-orange-100 border border-orange-200 px-4 py-1.5 rounded-full mb-4">
+            <ShieldCheckIcon className="w-3.5 h-3.5 text-[#E85D04]" />
+            <span>Verified Vedic Pandits Available • Vasai &amp; Mumbai Societies</span>
+          </span>
+
+          <h2 id="pandits-heading" className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-[#240B03] leading-tight mb-4">
+            Book Background-Verified{' '}
+            <span className="text-[#D9480F]">Vedic Acharyas</span> for Sacred Rituals
+          </h2>
+
+          <p className="text-[#5E3A22] text-sm sm:text-base leading-relaxed">
+            Every Purohit on Mits Sadhana undergoes strict credential and identity verification. Compare transparent
+            Dakshina, include pure consecrated Samagri in one toggle, and enjoy{' '}
+            <strong className="text-[#240B03]">PIN-Escrow payment safety</strong>.
+          </p>
+        </RevealOnScroll>
+
+        {/* Upper Sanctuary Bento: 3D Agni Havan Canvas + Verified Acharya Lineages */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch mb-14">
+          {/* Left: 3D Havan Kund & Living Agni Stage */}
+          <RevealOnScroll className="lg:col-span-5 flex">
+            <div className="relative w-full rounded-[2rem] bg-gradient-to-br from-[#190702] via-[#341003] to-[#240B03] text-white border border-[#FFD166]/40 shadow-[0_24px_65px_rgba(36,11,3,0.28)] overflow-hidden p-6 flex flex-col justify-between">
+              <div className="flex items-center justify-between gap-2 relative z-10">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-[#FF6B00]/25 text-[#FFD166] border border-[#FFD166]/40 px-3 py-1 rounded-full">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Acharyas Available
+                </span>
+                <span className="text-[11px] font-semibold text-amber-100/80">
+                  Interactive 3D Havan
+                </span>
+              </div>
+
+              <div className="relative flex-1 min-h-[290px] sm:min-h-[340px] my-1">
+                <PanditHavanCanvas3D />
+              </div>
+
+              <div className="relative z-10 pt-4 border-t border-[#FFD166]/20 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div>
+                  <p className="font-serif font-bold text-[#FFD166]">Sanatan Vidwat Sampradaya</p>
+                  <p className="text-amber-100/70 text-[11px]">Shukla Yajurveda &amp; Karmakand Vidhi</p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 bg-white/10 border border-[#FFD166]/30 px-3 py-1.5 rounded-xl text-[11px] font-semibold text-[#FFD166]">
+                  <LockKeyIcon className="w-3.5 h-3.5 text-[#FF8C1A]" />
+                  PIN Escrow Safe
+                </span>
+              </div>
+            </div>
+          </RevealOnScroll>
+
+          {/* Right: 3 Verified Lineage Portrait Cards + 4-Pillar Security Bar */}
+          <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
+              {ACHARYA_LINEAGES.map((acharya, idx) => (
+                <RevealOnScroll key={acharya.id} delayMs={idx * 80} className="flex">
+                  <TiltCard3D glowVariant="dark" maxTilt={7} className="w-full rounded-3xl flex">
+                    <article className="w-full rounded-3xl bg-[#240B03] border border-[#FFD166]/35 overflow-hidden shadow-lg flex flex-col justify-between group">
+                      <div className="relative aspect-[4/3.6] overflow-hidden bg-[#1A0702]">
+                        <Image
+                          src={acharya.image}
+                          alt={acharya.alt}
+                          fill
+                          sizes="(max-width: 640px) 100vw, 240px"
+                          className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-t from-[#240B03] via-transparent to-[#160602]/40"
+                        />
+                        <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-emerald-950/85 backdrop-blur-sm text-emerald-300 border border-emerald-400/40 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                          <CheckCircleIcon className="w-3 h-3 text-emerald-400" />
+                          Verified
+                        </span>
+                      </div>
+
+                      <div className="p-4 text-white flex-1 flex flex-col justify-between">
+                        <div>
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-[#FF8C1A]">
+                            {acharya.badge}
+                          </span>
+                          <h3 className="font-serif text-base font-bold text-[#FFD166] mt-0.5 leading-snug">
+                            {acharya.title}
+                          </h3>
+                          <p className="text-[11px] text-amber-100/80 mt-1.5 leading-relaxed">
+                            {acharya.specialties}
+                          </p>
+                        </div>
+
+                        <div className="mt-3 pt-2.5 border-t border-[#FFD166]/15 flex items-center justify-between gap-2 text-[10px] text-amber-100/70">
+                          <span>{acharya.languages}</span>
+                          <span className="font-semibold text-[#FFD166]">{acharya.experience}</span>
+                        </div>
+                      </div>
+                    </article>
+                  </TiltCard3D>
+                </RevealOnScroll>
+              ))}
+            </div>
+
+            {/* 4-Pillar Trust Architecture */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {VERIFICATION_PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="rounded-2xl bg-white border border-[#F2D3A8] p-4 shadow-xs flex items-start gap-3"
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-[#FFF3DE] border border-[#FFD166]/60 text-[#D9480F] flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="font-serif text-xs font-bold text-[#240B03]">{pillar.title}</p>
+                      <p className="text-[11px] text-[#6E492D] mt-0.5 leading-snug">{pillar.detail}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Pro Puja Configurator & Transparent Dakshina Explorer */}
+        <RevealOnScroll className="rounded-[2rem] bg-white border border-[#F2D3A8] shadow-xl shadow-orange-950/5 p-6 sm:p-8">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5 pb-6 mb-7 border-b border-[#F2D3A8]">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E85D04]">
+                Transparent Dakshina Estimator
+              </span>
+              <h3 className="font-serif text-2xl font-bold text-[#240B03] mt-1">
+                Explore Available Pujas &amp; Muhurat Slots
+              </h3>
+            </div>
+
+            {/* Controls: Language Pills + Samagri Toggle */}
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-1.5 bg-[#FFF8EE] border border-[#F2D3A8] rounded-xl p-1">
+                {LANGUAGES.map((lang) => (
+                  <button
+                    key={lang}
+                    type="button"
+                    onClick={() => setSelectedLang(lang)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                      selectedLang === lang
+                        ? 'bg-[#240B03] text-[#FFD166] shadow-xs'
+                        : 'text-[#5E3A22] hover:text-[#240B03]'
+                    }`}
+                  >
+                    {lang}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={includeSamagri}
+                onClick={() => setIncludeSamagri((prev) => !prev)}
+                className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                  includeSamagri
+                    ? 'bg-[#FFF3DE] border-[#FF6B00] text-[#9A3412]'
+                    : 'bg-white border-[#E5D3BC] text-[#5E3A22]'
+                }`}
+              >
+                <span
+                  className={`relative inline-flex w-9 h-5 rounded-full transition-colors ${
+                    includeSamagri ? 'bg-[#FF6B00]' : 'bg-[#D6C2AA]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block w-3.5 h-3.5 rounded-full bg-white shadow-xs transform transition-transform mt-[3px] ${
+                      includeSamagri ? 'translate-x-[18px]' : 'translate-x-[3px]'
+                    }`}
+                  />
+                </span>
+                <span>Include Pure Puja Samagri</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Category Filter Tabs */}
+          <div className="flex flex-wrap gap-2 mb-7">
+            {CATEGORY_TABS.map((tab) => {
+              const active = activeCategory === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveCategory(tab.id)}
+                  className={`px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                    active
+                      ? 'bg-gradient-to-r from-[#FF6B00] to-[#E85D04] text-white border-[#E85D04] shadow-sm shadow-orange-500/20'
+                      : 'bg-[#FFFBF4] text-[#5E3A22] border-[#F2D3A8] hover:border-[#FF8C1A]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* 3D Interactive Ritual Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visiblePujas.map((puja, idx) => {
+              const total = includeSamagri ? puja.dakshina + puja.samagriAddOn : puja.dakshina;
+              const muhuratHref = buildWhatsAppUrl(
+                `Namaste Mits Sadhana! I want to book ${puja.title} in ${selectedLang} language (${
+                  includeSamagri ? 'with Samagri' : 'Dakshina only'
+                } — est. ₹${total.toLocaleString('en-IN')}). Please share available Muhurat slots & verified Pandit.`
+              );
+
+              return (
+                <RevealOnScroll key={puja.id} delayMs={idx * 65} className="flex">
+                  <TiltCard3D glowVariant={puja.featured ? 'dark' : 'light'} maxTilt={6} className="w-full rounded-3xl flex">
+                    <article
+                      className={`w-full rounded-3xl p-6 flex flex-col justify-between transition-all ${
+                        puja.featured
+                          ? 'bg-gradient-to-b from-[#2B0E03] via-[#3A1204] to-[#1D0802] text-white border-2 border-[#FFD166] shadow-xl shadow-orange-950/20'
+                          : 'bg-[#FFFDF9] text-[#1F0E04] border border-[#F2D3A8] shadow-xs'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span
+                            className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
+                              puja.featured
+                                ? 'bg-[#FF6B00]/25 text-[#FFD166] border border-[#FFD166]/35'
+                                : 'bg-[#FFF3DE] text-[#9A3412]'
+                            }`}
+                          >
+                            {puja.categoryLabel}
+                          </span>
+                          <span
+                            className={`inline-flex items-center gap-1 text-[11px] font-semibold ${
+                              puja.featured ? 'text-amber-100/80' : 'text-[#7C5638]'
+                            }`}
+                          >
+                            <ClockIcon className="w-3.5 h-3.5 text-[#FF8C1A]" />
+                            {puja.duration}
+                          </span>
+                        </div>
+
+                        <h4 className={`font-serif text-xl font-bold ${puja.featured ? 'text-white' : 'text-[#240B03]'}`}>
+                          {puja.title}
+                        </h4>
+                        <p className={`text-xs font-medium mt-0.5 ${puja.featured ? 'text-[#FFD166]/90' : 'text-[#C2410C]'}`}>
+                          {puja.sanskritSub}
+                        </p>
+
+                        <p className={`text-xs leading-relaxed mt-3 ${puja.featured ? 'text-amber-100/80' : 'text-[#5E3A22]'}`}>
+                          {puja.description}
+                        </p>
+                      </div>
+
+                      <div className="mt-5 pt-4 border-t border-current/15">
+                        <div className="flex items-baseline justify-between gap-2 mb-4">
+                          <div>
+                            <span className={`text-2xl font-extrabold ${puja.featured ? 'text-[#FFD166]' : 'text-[#240B03]'}`}>
+                              ₹{total.toLocaleString('en-IN')}
+                            </span>
+                            <span className={`text-[11px] ml-1.5 ${puja.featured ? 'text-amber-100/70' : 'text-[#6E492D]'}`}>
+                              {includeSamagri ? 'w/ Samagri' : 'Dakshina only'}
+                            </span>
+                          </div>
+                          <span className={`text-[10px] font-semibold ${puja.featured ? 'text-amber-200/75' : 'text-[#8B5E3C]'}`}>
+                            {includeSamagri
+                              ? `₹${puja.dakshina.toLocaleString('en-IN')} + ₹${puja.samagriAddOn} Kit`
+                              : 'Samagri optional'}
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2.5">
+                          <a
+                            href={PLAY_STORE_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all ${
+                              puja.featured
+                                ? 'bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] text-[#1A0702] hover:opacity-95'
+                                : 'bg-[#240B03] text-[#FFD166] hover:bg-[#3A1204]'
+                            }`}
+                          >
+                            <PlayStoreIcon className="w-3.5 h-3.5" />
+                            <span>Book in App</span>
+                          </a>
+
+                          <a
+                            href={muhuratHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all ${
+                              puja.featured
+                                ? 'bg-white/10 text-white border-[#FFD166]/40 hover:bg-white/20'
+                                : 'bg-[#FFF8EE] text-[#9A3412] border-[#F2D3A8] hover:border-[#FF6B00]'
+                            }`}
+                          >
+                            <WhatsAppIcon className="w-3.5 h-3.5 text-[#16A34A]" />
+                            <span>Muhurat</span>
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  </TiltCard3D>
+                </RevealOnScroll>
+              );
+            })}
+          </div>
+        </RevealOnScroll>
+
+        {/* Pandit Partner Onboarding Banner */}
+        <RevealOnScroll delayMs={120} className="mt-8">
+          <div className="rounded-3xl bg-gradient-to-r from-[#240B03] via-[#3D1405] to-[#240B03] border border-[#FFD166]/35 p-6 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-6 text-white shadow-lg">
+            <div className="flex items-center gap-4 text-center md:text-left">
+              <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-[#FFD166]/60 shrink-0 hidden sm:block">
+                <Image
+                  src="/images/pandits/acharya-ghat.jpg"
+                  alt="Vedic Acharya performing sandhya ritual"
+                  fill
+                  sizes="56px"
+                  className="object-cover"
+                />
+              </div>
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#FF8C1A]">
+                  Pandit Ji Partner Portal
+                </span>
+                <h4 className="font-serif text-lg sm:text-xl font-bold text-[#FFD166]">
+                  Are you a Vedic Scholar or Karmakand Purohit?
+                </h4>
+                <p className="text-xs text-amber-100/80 mt-0.5">
+                  Set your own Puja Dakshina, manage your Muhurat calendar, and receive direct Razorpay escrow payouts.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={buildWhatsAppUrl(
+                'Namaste Mits Sadhana! I am a Vedic Pandit and would like to apply for Verified Acharya Onboarding.'
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#FF6B00] to-[#FFB703] hover:from-[#E85D04] hover:to-[#FF6B00] text-[#1A0702] px-6 py-3 rounded-2xl font-extrabold text-sm shrink-0 shadow-md transition-all hover:-translate-y-0.5"
+            >
+              <span>Join as Verified Pandit</span>
+              <ArrowRightIcon className="w-4 h-4" />
+            </a>
+          </div>
+        </RevealOnScroll>
+      </div>
+    </section>
+  );
+}
