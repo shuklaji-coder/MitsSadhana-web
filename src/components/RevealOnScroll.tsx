@@ -2,16 +2,30 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
+type RevealDirection = 'up' | 'down' | 'left' | 'right' | 'scale';
+
 interface RevealOnScrollProps {
   children: React.ReactNode;
   delayMs?: number;
+  durationMs?: number;
+  direction?: RevealDirection;
   className?: string;
 }
 
-/** Choreographed 3D entrance transition triggered once as each section enters the viewport. */
+const HIDDEN_TRANSFORMS: Record<RevealDirection, string> = {
+  up: 'perspective(1100px) translate3d(0, 28px, -24px) rotateX(4deg) scale(0.985)',
+  down: 'perspective(1100px) translate3d(0, -24px, -20px) rotateX(-3deg) scale(0.985)',
+  left: 'perspective(1100px) translate3d(-28px, 12px, -20px) rotateY(4deg) scale(0.985)',
+  right: 'perspective(1100px) translate3d(28px, 12px, -20px) rotateY(-4deg) scale(0.985)',
+  scale: 'perspective(1100px) translate3d(0, 14px, -30px) scale(0.94)',
+};
+
+/** Choreographed 3D entrance transition triggered once as each element enters the viewport. */
 export function RevealOnScroll({
   children,
   delayMs = 0,
+  durationMs = 750,
+  direction = 'up',
   className = '',
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -29,6 +43,12 @@ export function RevealOnScroll({
       return () => cancelAnimationFrame(id);
     }
 
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+      const id = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(id);
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -36,7 +56,7 @@ export function RevealOnScroll({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -16px 0px' }
     );
 
     observer.observe(el);
@@ -49,11 +69,12 @@ export function RevealOnScroll({
       style={{
         transitionDelay: `${delayMs}ms`,
         transform: visible
-          ? 'perspective(1000px) translate3d(0, 0, 0) rotateX(0deg)'
-          : 'perspective(1000px) translate3d(0, 26px, -24px) rotateX(4deg)',
+          ? 'perspective(1100px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1)'
+          : HIDDEN_TRANSFORMS[direction],
         opacity: visible ? 1 : 0,
-        transitionProperty: 'transform, opacity',
-        transitionDuration: '700ms',
+        filter: visible ? 'blur(0px)' : 'blur(2px)',
+        transitionProperty: 'transform, opacity, filter',
+        transitionDuration: `${durationMs}ms`,
         transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
       }}
       className={className}

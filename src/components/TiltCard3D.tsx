@@ -70,7 +70,7 @@ export function TiltCard3D({
           : 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1)',
         transformStyle: 'preserve-3d',
       }}
-      className={`relative will-change-transform ${className}`.trim()}
+      className={`relative will-change-transform transition-shadow duration-300 hover:shadow-[0_20px_50px_rgba(255,107,0,0.14)] ${className}`.trim()}
     >
       <div
         aria-hidden="true"

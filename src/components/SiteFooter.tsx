@@ -9,14 +9,15 @@ import {
   WHATSAPP_URL,
 } from '@/lib/company';
 import { MailIcon, MapPinIcon, WhatsAppIcon } from '@/components/Icons';
+import { RevealOnScroll } from '@/components/RevealOnScroll';
 
 export function SiteFooter() {
   return (
     <footer className="bg-gradient-to-b from-[#240B03] via-[#1A0702] to-[#110401] text-white border-t border-[#FFD166]/35 pt-16 pb-10 px-6 md:px-8">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#FFD166]/15">
-        <div>
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#FFD166]/55 bg-[#3B1304] shrink-0">
+        <RevealOnScroll delayMs={0}>
+          <div className="flex items-center gap-3 mb-4 group">
+            <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#FFD166]/55 bg-[#3B1304] shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
               <Image src="/icon.png" alt="Mits Sadhana" width={40} height={40} className="w-full h-full object-cover" />
             </div>
             <div>
@@ -37,7 +38,7 @@ export function SiteFooter() {
           </p>
 
           <div className="space-y-2 text-sm">
-            <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-2 text-amber-100/80 hover:text-[#FFD166] transition-colors">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-2 text-amber-100/80 hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">
               <MailIcon className="w-4 h-4 text-[#FF8C1A]" />
               <span>{CONTACT_EMAIL}</span>
             </a>
@@ -45,52 +46,52 @@ export function SiteFooter() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-amber-200 hover:text-[#FFD166] font-medium transition-colors"
+              className="flex items-center gap-2 text-amber-200 hover:text-[#FFD166] hover:translate-x-1 font-medium transition-all duration-200"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
               <span>WhatsApp: {SUPPORT_PHONE_DISPLAY}</span>
             </a>
           </div>
-        </div>
+        </RevealOnScroll>
 
-        <div>
+        <RevealOnScroll delayMs={80}>
           <h4 className="font-serif text-base font-bold text-[#FFD166] mb-4">Sacred Services</h4>
           <ul className="space-y-3 text-sm text-amber-100/75">
-            <li><Link href="/#pandits" className="hover:text-[#FFD166] transition-colors">Verified Pandit Booking</Link></li>
-            <li><Link href="/#plans" className="text-[#FF8C1A] font-semibold hover:text-[#FFD166] transition-colors">Daily Flower Plans (From ₹299)</Link></li>
-            <li><Link href="/#services" className="hover:text-[#FFD166] transition-colors">Consecrated Puja Samagri</Link></li>
-            <li><Link href="/#eco-pickup" className="text-emerald-300 font-semibold hover:text-[#FFD166] transition-colors">Eco Nirmalaya Pickup (Free)</Link></li>
-            <li><Link href="/#sadhana" className="text-amber-300 font-medium hover:text-[#FFD166] transition-colors">3D 108 Japa Mala &amp; Panchang</Link></li>
+            <li><Link href="/#pandits" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Verified Pandit Booking</Link></li>
+            <li><Link href="/#plans" className="inline-block text-[#FF8C1A] font-semibold hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Daily Flower Plans (From ₹299)</Link></li>
+            <li><Link href="/#services" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Consecrated Puja Samagri</Link></li>
+            <li><Link href="/#eco-pickup" className="inline-block text-emerald-300 font-semibold hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Eco Nirmalaya Pickup (Free)</Link></li>
+            <li><Link href="/#services" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Aarti, Panchang &amp; Gita Wisdom</Link></li>
           </ul>
-        </div>
+        </RevealOnScroll>
 
-        <div>
+        <RevealOnScroll delayMs={160}>
           <h4 className="font-serif text-base font-bold text-[#FFD166] mb-4">Company &amp; App</h4>
           <ul className="space-y-3 text-sm text-amber-100/75">
-            <li><Link href="/#founders" className="hover:text-[#FFD166] transition-colors">Co-Founders &amp; Leadership</Link></li>
-            <li><Link href="/contact" className="hover:text-[#FFD166] transition-colors">Contact Us</Link></li>
+            <li><Link href="/#founders" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Co-Founders &amp; Leadership</Link></li>
+            <li><Link href="/contact" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Contact Us</Link></li>
             <li>
-              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#FFD166] transition-colors">
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">
                 Google Play Store
               </a>
             </li>
             <li><span className="text-amber-100/40">iOS App Store (Coming Soon)</span></li>
           </ul>
-        </div>
+        </RevealOnScroll>
 
-        <div>
+        <RevealOnScroll delayMs={240}>
           <h4 className="font-serif text-base font-bold text-[#FFD166] mb-4">Compliance &amp; Legal</h4>
           <ul className="space-y-3 text-sm text-amber-100/75 mb-5">
-            <li><Link href="/privacy" className="hover:text-[#FFD166] transition-colors">Privacy Policy</Link></li>
-            <li><Link href="/terms" className="hover:text-[#FFD166] transition-colors">Terms &amp; Conditions</Link></li>
-            <li><Link href="/refund" className="hover:text-[#FFD166] transition-colors">Refund &amp; Cancellation</Link></li>
-            <li><Link href="/delete-account" className="text-orange-300 font-semibold hover:text-[#FFD166] transition-colors">Delete Account &amp; Data</Link></li>
+            <li><Link href="/privacy" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Terms &amp; Conditions</Link></li>
+            <li><Link href="/refund" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Refund &amp; Cancellation</Link></li>
+            <li><Link href="/delete-account" className="inline-block text-orange-300 font-semibold hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Delete Account &amp; Data</Link></li>
           </ul>
           <p className="text-xs text-amber-100/60 flex items-start gap-2 leading-relaxed">
             <MapPinIcon className="w-4 h-4 text-[#FF8C1A] shrink-0 mt-0.5" />
             <span>{REGISTERED_OFFICE}</span>
           </p>
-        </div>
+        </RevealOnScroll>
       </div>
 
       <div className="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-amber-100/55">

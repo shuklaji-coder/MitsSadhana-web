@@ -15,7 +15,7 @@ import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { ShlokaMarquee } from '@/components/ShlokaMarquee';
 import { EcoNirmalayaSection } from '@/components/EcoNirmalayaSection';
 import { PanditSevaSection } from '@/components/PanditSevaSection';
-import { DigitalSadhanaSection } from '@/components/DigitalSadhanaSection';
+import { SacredEmbers } from '@/components/SacredEmbers';
 import {
   AppleIcon,
   ArrowRightIcon,
@@ -98,40 +98,40 @@ export default function Home() {
         <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Hero Editorial Copy */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 bg-[#FF6B00]/20 border border-[#FFD166]/45 text-[#FFD166] text-xs font-bold px-4 py-1.5 rounded-full mb-6 backdrop-blur-sm">
-              <SparkleIcon className="w-3.5 h-3.5 text-[#FF8C1A]" />
+            <div className="animate-hero-enter inline-flex items-center gap-2 bg-[#FF6B00]/20 border border-[#FFD166]/45 text-[#FFD166] text-xs font-bold px-4 py-1.5 rounded-full mb-6 backdrop-blur-sm shadow-[0_0_24px_rgba(255,107,0,0.2)]">
+              <SparkleIcon className="w-3.5 h-3.5 text-[#FF8C1A] animate-pulse" />
               <span>ॐ India&apos;s Sacred Devotional Sanctuary • Est. 2026</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-8 drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
+            <h1 className="animate-hero-enter animate-hero-delay-1 font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-8 drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
               <span className="text-white block">Your Daily Path</span>
               <span className="text-saffron-shimmer block mt-1">to the Divine.</span>
             </h1>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
+            <div className="animate-hero-enter animate-hero-delay-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
               <a
                 href={PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] hover:from-[#E85D04] hover:to-[#FF6B00] text-[#1A0702] px-7 py-4 rounded-2xl font-extrabold text-base shadow-[0_12px_36px_rgba(255,107,0,0.42)] transition-all hover:-translate-y-0.5"
+                className="btn-saffron-shine group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] hover:from-[#E85D04] hover:to-[#FF6B00] text-[#1A0702] px-7 py-4 rounded-2xl font-extrabold text-base shadow-[0_12px_36px_rgba(255,107,0,0.42)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_42px_rgba(255,107,0,0.55)]"
               >
-                <PlayStoreIcon className="w-5 h-5" />
+                <PlayStoreIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
                 <span>Download on Google Play</span>
-                <ArrowRightIcon className="w-4 h-4" />
+                <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
 
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-[#FFD166]/45 px-6 py-4 rounded-2xl font-semibold text-base transition-all"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-[#FFD166]/45 hover:border-[#FFD166] px-6 py-4 rounded-2xl font-semibold text-base transition-all duration-300 hover:-translate-y-0.5"
               >
-                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366] transition-transform duration-300 group-hover:scale-110" />
                 <span>WhatsApp Instant Seva</span>
               </a>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-xs font-semibold text-[#FFD166]/90">
+            <div className="animate-hero-enter animate-hero-delay-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-xs font-semibold text-[#FFD166]/90">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheckIcon className="w-4 h-4 text-[#FF8C1A]" />
                 Razorpay PIN Escrow
@@ -148,11 +148,22 @@ export default function Home() {
           </div>
         </div>
 
+        <a
+          href="#services"
+          aria-label="Scroll to Sacred Services"
+          className="animate-scroll-cue hidden sm:inline-flex items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 z-10 rounded-full bg-[#190702]/65 hover:bg-[#190702]/90 backdrop-blur-md border border-[#FFD166]/35 px-4 py-1.5 text-[11px] font-semibold text-[#FFD166] transition-colors"
+        >
+          <span>Explore Sacred Services</span>
+          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </a>
+
         <div
           aria-hidden="true"
           className="pointer-events-none hidden lg:inline-flex items-center gap-2 absolute bottom-6 right-8 z-10 rounded-full bg-[#190702]/70 backdrop-blur-md border border-[#FFD166]/35 px-4 py-1.5 text-[11px] font-semibold text-[#FFD166]/90 shadow-lg"
         >
-          <span className="font-serif text-sm text-[#FF8C1A]">ॐ</span>
+          <span className="font-serif text-sm text-[#FF8C1A] animate-pulse">ॐ</span>
           <span>Pranava Naad 3D • Move cursor or tap hero</span>
         </div>
       </main>
@@ -178,26 +189,31 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
             {SERVICES.map((service, idx) => {
               const Icon = service.icon;
+              const direction = idx === 0 ? 'left' : idx === 2 ? 'right' : 'up';
               return (
-                <RevealOnScroll key={service.title} delayMs={idx * 90}>
+                <RevealOnScroll key={service.title} delayMs={idx * 100} direction={direction}>
                   <TiltCard3D glowVariant="light" maxTilt={8} className="h-full rounded-3xl">
-                    <article className="h-full rounded-3xl p-8 bg-white border border-[#F2D3A8] shadow-sm shadow-orange-950/5 flex flex-col justify-between">
+                    <article className="group h-full rounded-3xl p-8 bg-white border border-[#F2D3A8] hover:border-[#FF8C1A]/60 shadow-sm shadow-orange-950/5 flex flex-col justify-between transition-colors duration-300 relative overflow-hidden">
                       <div>
                         <div className="flex items-center justify-between gap-3 mb-6">
-                          <div className={`w-13 h-13 rounded-2xl border flex items-center justify-center ${service.accentClass}`}>
+                          <div className={`w-13 h-13 rounded-2xl border flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-md ${service.accentClass}`}>
                             <Icon className="w-6 h-6" />
                           </div>
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#9A4208] bg-[#FFF4E0] border border-[#F2D3A8] px-3 py-1 rounded-full">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#9A4208] bg-[#FFF4E0] border border-[#F2D3A8] px-3 py-1 rounded-full transition-colors group-hover:border-[#FF8C1A]">
                             {service.tag}
                           </span>
                         </div>
-                        <h3 className="font-serif text-xl font-bold text-[#240B03] mb-3">
+                        <h3 className="font-serif text-xl font-bold text-[#240B03] mb-3 group-hover:text-[#C2410C] transition-colors">
                           {service.title}
                         </h3>
                         <p className="text-sm text-[#5E3A22] leading-relaxed">
                           {service.description}
                         </p>
                       </div>
+                      <div
+                        aria-hidden="true"
+                        className="mt-6 h-1 w-0 group-hover:w-full rounded-full bg-gradient-to-r from-[#FF6B00] via-[#FFB703] to-[#FFD166] transition-all duration-500 ease-out"
+                      />
                     </article>
                   </TiltCard3D>
                 </RevealOnScroll>
@@ -229,23 +245,23 @@ export default function Home() {
             {FLOWER_PLANS.map((plan, idx) => {
               const isFeatured = plan.featured;
               return (
-                <RevealOnScroll key={plan.id} delayMs={idx * 80} className="flex">
+                <RevealOnScroll key={plan.id} delayMs={idx * 90} direction="scale" className="flex">
                   <TiltCard3D
                     glowVariant={isFeatured ? 'dark' : 'light'}
                     maxTilt={7}
                     className={`w-full rounded-3xl flex ${isFeatured ? 'xl:-translate-y-2' : ''}`}
                   >
                     <div
-                      className={`relative w-full rounded-3xl p-7 flex flex-col justify-between transition-all ${isFeatured
-                          ? 'bg-gradient-to-b from-[#2B0E03] via-[#3A1204] to-[#1D0802] text-white border-2 border-[#FFD166] shadow-2xl shadow-[#FF6B00]/25'
+                      className={`group relative w-full rounded-3xl p-7 flex flex-col justify-between transition-all duration-300 ${isFeatured
+                          ? 'animate-temple-glow bg-gradient-to-b from-[#2B0E03] via-[#3A1204] to-[#1D0802] text-white border-2 border-[#FFD166]'
                           : plan.accent === 'value'
-                            ? 'bg-white text-[#1F0E04] border-2 border-[#FF8C1A]/75 shadow-sm'
-                            : 'bg-white text-[#1F0E04] border border-[#F2D3A8] shadow-sm'
+                            ? 'bg-white text-[#1F0E04] border-2 border-[#FF8C1A]/75 hover:border-[#FF6B00] shadow-sm'
+                            : 'bg-white text-[#1F0E04] border border-[#F2D3A8] hover:border-[#FF8C1A]/70 shadow-sm'
                         }`}
                     >
                       {plan.badge && (
                         <div
-                          className={`absolute -top-3.5 left-1/2 -translate-x-1/2 text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow-sm whitespace-nowrap ${isFeatured
+                          className={`animate-float-3d absolute -top-3.5 left-1/2 -translate-x-1/2 text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow-md whitespace-nowrap ${isFeatured
                               ? 'bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFD166] text-[#1A0702]'
                               : 'bg-[#240B03] text-[#FFD166]'
                             }`}
@@ -273,7 +289,7 @@ export default function Home() {
 
                         <div className="my-6 pb-5 border-b border-current/15">
                           <div className="flex items-baseline gap-1">
-                            <span className={`text-4xl font-extrabold ${isFeatured ? 'text-[#FFD166]' : 'text-[#240B03]'}`}>
+                            <span className={`text-4xl font-extrabold transition-transform duration-300 group-hover:scale-105 inline-block origin-left ${isFeatured ? 'text-[#FFD166]' : 'text-[#240B03]'}`}>
                               ₹{plan.price}
                             </span>
                             <span className={`text-xs font-medium ${isFeatured ? 'text-amber-100/65' : 'text-[#6E492D]'}`}>
@@ -287,7 +303,7 @@ export default function Home() {
 
                         <ul className={`space-y-3 text-xs mb-8 ${isFeatured ? 'text-amber-50/90' : 'text-[#3D2210]'}`}>
                           {plan.features.map((feat) => (
-                            <li key={feat} className="flex items-start gap-2.5">
+                            <li key={feat} className="flex items-start gap-2.5 transition-transform duration-200 group-hover:translate-x-0.5">
                               <CheckCircleIcon
                                 className={`w-4 h-4 shrink-0 mt-0.5 ${isFeatured ? 'text-[#FFD166]' : 'text-[#E85D04]'}`}
                               />
@@ -301,8 +317,8 @@ export default function Home() {
                         href={PLAY_STORE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`w-full text-center font-bold py-3.5 rounded-2xl text-sm transition-all ${isFeatured
-                            ? 'bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] hover:from-[#DC2F02] hover:to-[#FF6B00] text-[#1A0702] shadow-lg shadow-orange-500/25'
+                        className={`w-full text-center font-bold py-3.5 rounded-2xl text-sm transition-all duration-300 hover:-translate-y-0.5 ${isFeatured
+                            ? 'btn-saffron-shine bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] hover:from-[#DC2F02] hover:to-[#FF6B00] text-[#1A0702] shadow-lg shadow-orange-500/25'
                             : plan.accent === 'value'
                               ? 'bg-[#240B03] hover:bg-[#3A1204] text-[#FFD166]'
                               : 'bg-[#FFF4E0] hover:bg-[#FFE4BD] text-[#9A3412] border border-[#F2D3A8]'
@@ -339,18 +355,20 @@ export default function Home() {
       {/* 3D Interactive Pavitra Prawah Eco Nirmalaya Pickup Sanctuary */}
       <EcoNirmalayaSection />
 
-      {/* Interactive Digital Sadhana Zone (3D Rudraksha 108 Japa Mala + Panchang / Gita / Aarti) */}
-      <DigitalSadhanaSection />
-
       {/* Sacred Process & Trust Sanctuary (Saffron Garnet Depth Section) */}
       <section id="features" className="relative overflow-hidden py-20 px-5 sm:px-8 bg-gradient-to-br from-[#1D0802] via-[#341003] to-[#240B03] text-white border-y border-[#FFD166]/35">
+        <SacredEmbers />
         <div
           aria-hidden="true"
           className="pointer-events-none animate-orbit-slow absolute -right-40 -top-40 w-[440px] h-[440px] rounded-full border border-dashed border-[#FFD166]/20"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-24 bottom-0 w-80 h-80 rounded-full bg-[#FF6B00]/15 blur-3xl"
+          className="pointer-events-none animate-orbit-reverse absolute -right-28 -top-28 w-[340px] h-[340px] rounded-full border border-[#FF8C1A]/20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none animate-diya-pulse absolute -left-24 bottom-0 w-80 h-80 rounded-full bg-[#FF6B00]/15 blur-3xl"
         />
 
         <div className="relative z-10 max-w-7xl mx-auto">
@@ -366,15 +384,24 @@ export default function Home() {
             </p>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div
+              aria-hidden="true"
+              className="hidden md:block pointer-events-none absolute top-11 left-[16%] right-[16%] h-[2px] animate-dash-flow bg-gradient-to-r from-[#FF6B00]/20 via-[#FFD166]/70 to-[#FF6B00]/20"
+            />
             {WORKFLOW_STEPS.map((item, idx) => (
-              <RevealOnScroll key={item.step} delayMs={idx * 90}>
+              <RevealOnScroll
+                key={item.step}
+                delayMs={idx * 110}
+                direction={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
+              >
                 <TiltCard3D glowVariant="dark" maxTilt={7} className="h-full rounded-3xl">
-                  <div className="h-full rounded-3xl p-7 bg-white/5 backdrop-blur-md border border-[#FFD166]/25 hover:border-[#FFD166]/60 transition-colors">
-                    <span className="font-mono text-xs font-bold tracking-widest text-[#FF8C1A] block mb-3">
+                  <div className="group h-full rounded-3xl p-7 bg-[#1F0903]/80 backdrop-blur-md border border-[#FFD166]/25 hover:border-[#FFD166]/70 transition-all duration-300 relative z-10">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-[#FF8C1A] bg-[#FF6B00]/15 border border-[#FFD166]/30 px-3 py-1 rounded-full mb-4 transition-transform duration-300 group-hover:scale-105">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFD166] animate-pulse" />
                       STEP {item.step}
                     </span>
-                    <h3 className="font-serif text-lg font-bold text-[#FFD166] mb-2">{item.title}</h3>
+                    <h3 className="font-serif text-lg font-bold text-[#FFD166] mb-2 group-hover:text-white transition-colors">{item.title}</h3>
                     <p className="text-sm text-amber-100/80 leading-relaxed">{item.desc}</p>
                   </div>
                 </TiltCard3D>
@@ -382,16 +409,16 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-semibold">
-            <span className="inline-flex items-center gap-2 bg-white/5 px-4 py-2.5 rounded-xl border border-[#FFD166]/20 text-amber-100">
+          <RevealOnScroll delayMs={160} direction="scale" className="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-semibold">
+            <span className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 px-4 py-2.5 rounded-xl border border-[#FFD166]/20 hover:border-[#FFD166]/45 text-amber-100 transition-all duration-200 hover:-translate-y-0.5">
               <ShieldCheckIcon className="w-4 h-4 text-[#FFD166]" />
               Razorpay Verified Escrow
             </span>
-            <span className="inline-flex items-center gap-2 bg-white/5 px-4 py-2.5 rounded-xl border border-[#FFD166]/20 text-amber-100">
+            <span className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 px-4 py-2.5 rounded-xl border border-[#FFD166]/20 hover:border-[#FFD166]/45 text-amber-100 transition-all duration-200 hover:-translate-y-0.5">
               <ShieldCheckIcon className="w-4 h-4 text-[#FFD166]" />
               128-Bit SSL Encrypted
             </span>
-            <span className="inline-flex items-center gap-2 bg-white/5 px-4 py-2.5 rounded-xl border border-[#FFD166]/20 text-amber-100">
+            <span className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 px-4 py-2.5 rounded-xl border border-[#FFD166]/20 hover:border-[#FFD166]/45 text-amber-100 transition-all duration-200 hover:-translate-y-0.5">
               <ClockIcon className="w-4 h-4 text-[#FF8C1A]" />
               6:00 AM Dawn Delivery SLA
             </span>
@@ -399,12 +426,12 @@ export default function Home() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#FF6B00]/20 hover:bg-[#FF6B00]/35 text-[#FFD166] px-4 py-2.5 rounded-xl border border-[#FF8C1A]/50 transition-colors"
+              className="btn-saffron-shine inline-flex items-center gap-2 bg-[#FF6B00]/20 hover:bg-[#FF6B00]/35 text-[#FFD166] px-4 py-2.5 rounded-xl border border-[#FF8C1A]/50 transition-all duration-200 hover:-translate-y-0.5"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
               <span>{SUPPORT_PHONE_DISPLAY} Support</span>
             </a>
-          </div>
+          </RevealOnScroll>
         </div>
       </section>
 
@@ -425,23 +452,31 @@ export default function Home() {
             </p>
           </RevealOnScroll>
 
-          <RevealOnScroll className="max-w-4xl mx-auto mb-12">
+          <RevealOnScroll direction="scale" className="max-w-4xl mx-auto mb-12">
             <FoundersPortrait priority />
           </RevealOnScroll>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {CO_FOUNDERS.map((founder, idx) => (
-              <RevealOnScroll key={founder.name} delayMs={idx * 90}>
+              <RevealOnScroll
+                key={founder.name}
+                delayMs={idx * 100}
+                direction={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
+              >
                 <TiltCard3D glowVariant="light" maxTilt={8} className="h-full rounded-3xl">
-                  <article className="h-full bg-white rounded-3xl p-8 border border-[#F2D3A8] shadow-xs text-center">
-                    <div className="w-15 h-15 rounded-2xl bg-gradient-to-br from-[#FF6B00] to-[#B45309] border border-[#FFD166]/60 text-white font-serif font-bold text-lg flex items-center justify-center mx-auto mb-5 shadow-md shadow-orange-500/20">
+                  <article className="group h-full bg-white rounded-3xl p-8 border border-[#F2D3A8] hover:border-[#FF8C1A]/70 shadow-xs text-center transition-colors duration-300">
+                    <div className="w-15 h-15 rounded-2xl bg-gradient-to-br from-[#FF6B00] to-[#B45309] border border-[#FFD166]/60 text-white font-serif font-bold text-lg flex items-center justify-center mx-auto mb-5 shadow-md shadow-orange-500/20 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-lg group-hover:shadow-orange-500/35">
                       {founder.initials}
                     </div>
-                    <h3 className="font-serif text-xl font-bold text-[#240B03]">{founder.name}</h3>
+                    <h3 className="font-serif text-xl font-bold text-[#240B03] group-hover:text-[#C2410C] transition-colors">{founder.name}</h3>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#E85D04] mt-1.5 mb-3">
                       {founder.role}
                     </p>
                     <p className="text-sm text-[#5E3A22] leading-relaxed">{founder.summary}</p>
+                    <div
+                      aria-hidden="true"
+                      className="mt-5 mx-auto h-0.5 w-0 group-hover:w-16 rounded-full bg-gradient-to-r from-[#FF6B00] to-[#FFD166] transition-all duration-500"
+                    />
                   </article>
                 </TiltCard3D>
               </RevealOnScroll>

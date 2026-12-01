@@ -104,8 +104,8 @@ export function EcoNirmalayaSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-12">
           {/* Interactive 3D Three.js Sacred Kalash & Recycle Chakra Stage */}
-          <RevealOnScroll className="lg:col-span-6 flex flex-col">
-            <div className="relative flex-1 rounded-[2rem] bg-gradient-to-br from-[#1A0702] via-[#2B1004] to-[#0D2116] text-white border border-[#FFD166]/40 shadow-[0_24px_65px_rgba(36,11,3,0.22)] overflow-hidden flex flex-col justify-between p-5 sm:p-6">
+          <RevealOnScroll direction="left" className="lg:col-span-6 flex flex-col">
+            <div className="animate-temple-glow relative flex-1 rounded-[2rem] bg-gradient-to-br from-[#1A0702] via-[#2B1004] to-[#0D2116] text-white border border-[#FFD166]/40 overflow-hidden flex flex-col justify-between p-5 sm:p-6">
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 px-3 py-1 rounded-full">
                   <LeafIcon className="w-3.5 h-3.5 text-emerald-300" />
@@ -129,10 +129,10 @@ export function EcoNirmalayaSection() {
                       key={stage.id}
                       type="button"
                       onClick={() => setActiveStage(stage.id)}
-                      className={`text-left rounded-xl px-3.5 py-2.5 transition-all cursor-pointer border ${
+                      className={`text-left rounded-xl px-3.5 py-2.5 transition-all duration-300 cursor-pointer border ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#FF6B00]/30 to-emerald-500/25 border-[#FFD166] text-white shadow-sm'
-                          : 'bg-white/5 border-white/10 text-amber-100/75 hover:bg-white/10'
+                          ? 'bg-gradient-to-r from-[#FF6B00]/30 to-emerald-500/25 border-[#FFD166] text-white shadow-md -translate-y-0.5'
+                          : 'bg-white/5 border-white/10 text-amber-100/75 hover:bg-white/10 hover:-translate-y-0.5'
                       }`}
                     >
                       <span className="block text-xs font-bold text-[#FFD166]">{stage.label}</span>
@@ -145,7 +145,7 @@ export function EcoNirmalayaSection() {
           </RevealOnScroll>
 
           {/* Interactive 3D Pickup Planner & WhatsApp / App Booking Card */}
-          <RevealOnScroll delayMs={100} className="lg:col-span-6 flex">
+          <RevealOnScroll delayMs={100} direction="right" className="lg:col-span-6 flex">
             <TiltCard3D glowVariant="light" maxTilt={5} className="w-full rounded-[2rem] flex">
               <div className="w-full rounded-[2rem] bg-white border border-[#F2D3A8] shadow-xl shadow-orange-950/5 p-6 sm:p-8 flex flex-col justify-between">
                 <div>
@@ -176,13 +176,13 @@ export function EcoNirmalayaSection() {
                             key={item.id}
                             type="button"
                             onClick={() => toggleMaterial(item.label)}
-                            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border transition-all cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border transition-all duration-200 active:scale-95 cursor-pointer ${
                               selected
                                 ? 'bg-[#FFF3DE] border-[#FF6B00] text-[#9A3412] shadow-xs'
                                 : 'bg-white border-[#EED9BD] text-[#5E3A22] hover:border-[#FF8C1A]'
                             }`}
                           >
-                            {selected && <CheckCircleIcon className="w-3.5 h-3.5 text-[#E85D04]" />}
+                            {selected && <CheckCircleIcon className="animate-pop-in w-3.5 h-3.5 text-[#E85D04]" />}
                             <span>{item.label}</span>
                           </button>
                         );
@@ -254,20 +254,20 @@ export function EcoNirmalayaSection() {
                       href={PLAY_STORE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] hover:from-[#E85D04] hover:to-[#FF6B00] text-[#1A0702] px-5 py-3.5 rounded-2xl font-extrabold text-sm shadow-md shadow-orange-500/20 transition-all hover:-translate-y-0.5"
+                      className="btn-saffron-shine group flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] hover:from-[#E85D04] hover:to-[#FF6B00] text-[#1A0702] px-5 py-3.5 rounded-2xl font-extrabold text-sm shadow-md shadow-orange-500/20 transition-all duration-300 hover:-translate-y-0.5"
                     >
-                      <PlayStoreIcon className="w-4 h-4" />
+                      <PlayStoreIcon className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />
                       <span>Schedule in App</span>
-                      <ArrowRightIcon className="w-4 h-4" />
+                      <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </a>
 
                     <a
                       href={whatsappScheduleHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2 bg-[#240B03] hover:bg-[#3A1204] text-[#FFD166] px-5 py-3.5 rounded-2xl font-bold text-sm transition-all"
+                      className="group flex-1 inline-flex items-center justify-center gap-2 bg-[#240B03] hover:bg-[#3A1204] text-[#FFD166] px-5 py-3.5 rounded-2xl font-bold text-sm transition-all duration-300 hover:-translate-y-0.5"
                     >
-                      <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                      <WhatsAppIcon className="w-4 h-4 text-[#25D366] transition-transform duration-300 group-hover:scale-110" />
                       <span>Send via WhatsApp</span>
                     </a>
                   </div>
@@ -283,10 +283,10 @@ export function EcoNirmalayaSection() {
         {/* Karma Rewards Milestones */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {KARMA_MILESTONES.map((tier, idx) => (
-            <RevealOnScroll key={tier.title} delayMs={idx * 75}>
+            <RevealOnScroll key={tier.title} delayMs={idx * 85} direction="scale">
               <TiltCard3D glowVariant="light" maxTilt={7} className="h-full rounded-2xl">
-                <div className="h-full rounded-2xl p-5 bg-white border border-[#F2D3A8] flex items-start gap-3.5 shadow-xs">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF6B00]/15 to-amber-100 border border-[#FFD166]/60 text-[#D9480F] flex items-center justify-center shrink-0">
+                <div className="group h-full rounded-2xl p-5 bg-white border border-[#F2D3A8] hover:border-[#FF8C1A]/60 flex items-start gap-3.5 shadow-xs transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF6B00]/15 to-amber-100 border border-[#FFD166]/60 text-[#D9480F] flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                     <GiftIcon className="w-5 h-5" />
                   </div>
                   <div>

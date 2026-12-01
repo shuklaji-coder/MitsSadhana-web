@@ -229,8 +229,8 @@ export function PanditSevaSection() {
         {/* Upper Sanctuary Bento: 3D Agni Havan Canvas + Verified Acharya Lineages */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch mb-14">
           {/* Left: 3D Havan Kund & Living Agni Stage */}
-          <RevealOnScroll className="lg:col-span-5 flex">
-            <div className="relative w-full rounded-[2rem] bg-gradient-to-br from-[#190702] via-[#341003] to-[#240B03] text-white border border-[#FFD166]/40 shadow-[0_24px_65px_rgba(36,11,3,0.28)] overflow-hidden p-6 flex flex-col justify-between">
+          <RevealOnScroll direction="left" className="lg:col-span-5 flex">
+            <div className="animate-temple-glow relative w-full rounded-[2rem] bg-gradient-to-br from-[#190702] via-[#341003] to-[#240B03] text-white border border-[#FFD166]/40 overflow-hidden p-6 flex flex-col justify-between">
               <div className="flex items-center justify-between gap-2 relative z-10">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-[#FF6B00]/25 text-[#FFD166] border border-[#FFD166]/40 px-3 py-1 rounded-full">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -309,21 +309,20 @@ export function PanditSevaSection() {
 
             {/* 4-Pillar Trust Architecture */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {VERIFICATION_PILLARS.map((pillar) => {
+              {VERIFICATION_PILLARS.map((pillar, idx) => {
                 const Icon = pillar.icon;
                 return (
-                  <div
-                    key={pillar.title}
-                    className="rounded-2xl bg-white border border-[#F2D3A8] p-4 shadow-xs flex items-start gap-3"
-                  >
-                    <div className="w-9 h-9 rounded-xl bg-[#FFF3DE] border border-[#FFD166]/60 text-[#D9480F] flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4" />
+                  <RevealOnScroll key={pillar.title} delayMs={idx * 70} direction="up">
+                    <div className="group h-full rounded-2xl bg-white border border-[#F2D3A8] hover:border-[#FF8C1A]/60 p-4 shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex items-start gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-[#FFF3DE] border border-[#FFD166]/60 text-[#D9480F] flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="font-serif text-xs font-bold text-[#240B03]">{pillar.title}</p>
+                        <p className="text-[11px] text-[#6E492D] mt-0.5 leading-snug">{pillar.detail}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="font-serif text-xs font-bold text-[#240B03]">{pillar.title}</p>
-                      <p className="text-[11px] text-[#6E492D] mt-0.5 leading-snug">{pillar.detail}</p>
-                    </div>
-                  </div>
+                  </RevealOnScroll>
                 );
               })}
             </div>
@@ -420,13 +419,17 @@ export function PanditSevaSection() {
               );
 
               return (
-                <RevealOnScroll key={puja.id} delayMs={idx * 65} className="flex">
+                <div
+                  key={`${activeCategory}-${puja.id}`}
+                  style={{ animationDelay: `${idx * 65}ms` }}
+                  className="animate-card-enter flex"
+                >
                   <TiltCard3D glowVariant={puja.featured ? 'dark' : 'light'} maxTilt={6} className="w-full rounded-3xl flex">
                     <article
-                      className={`w-full rounded-3xl p-6 flex flex-col justify-between transition-all ${
+                      className={`group w-full rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 ${
                         puja.featured
-                          ? 'bg-gradient-to-b from-[#2B0E03] via-[#3A1204] to-[#1D0802] text-white border-2 border-[#FFD166] shadow-xl shadow-orange-950/20'
-                          : 'bg-[#FFFDF9] text-[#1F0E04] border border-[#F2D3A8] shadow-xs'
+                          ? 'animate-temple-glow bg-gradient-to-b from-[#2B0E03] via-[#3A1204] to-[#1D0802] text-white border-2 border-[#FFD166]'
+                          : 'bg-[#FFFDF9] text-[#1F0E04] border border-[#F2D3A8] hover:border-[#FF8C1A]/70 shadow-xs'
                       }`}
                     >
                       <div>
@@ -464,7 +467,7 @@ export function PanditSevaSection() {
 
                       <div className="mt-5 pt-4 border-t border-current/15">
                         <div className="flex items-baseline justify-between gap-2 mb-4">
-                          <div>
+                          <div key={`${puja.id}-${includeSamagri}`} className="animate-pop-in">
                             <span className={`text-2xl font-extrabold ${puja.featured ? 'text-[#FFD166]' : 'text-[#240B03]'}`}>
                               ₹{total.toLocaleString('en-IN')}
                             </span>
@@ -484,9 +487,9 @@ export function PanditSevaSection() {
                             href={PLAY_STORE_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all ${
+                            className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all duration-200 hover:-translate-y-0.5 ${
                               puja.featured
-                                ? 'bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] text-[#1A0702] hover:opacity-95'
+                                ? 'btn-saffron-shine bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] text-[#1A0702] hover:opacity-95'
                                 : 'bg-[#240B03] text-[#FFD166] hover:bg-[#3A1204]'
                             }`}
                           >
@@ -498,7 +501,7 @@ export function PanditSevaSection() {
                             href={muhuratHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all ${
+                            className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all duration-200 hover:-translate-y-0.5 ${
                               puja.featured
                                 ? 'bg-white/10 text-white border-[#FFD166]/40 hover:bg-white/20'
                                 : 'bg-[#FFF8EE] text-[#9A3412] border-[#F2D3A8] hover:border-[#FF6B00]'
@@ -511,7 +514,7 @@ export function PanditSevaSection() {
                       </div>
                     </article>
                   </TiltCard3D>
-                </RevealOnScroll>
+                </div>
               );
             })}
           </div>
@@ -549,10 +552,10 @@ export function PanditSevaSection() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#FF6B00] to-[#FFB703] hover:from-[#E85D04] hover:to-[#FF6B00] text-[#1A0702] px-6 py-3 rounded-2xl font-extrabold text-sm shrink-0 shadow-md transition-all hover:-translate-y-0.5"
+              className="btn-saffron-shine group inline-flex items-center gap-2 bg-gradient-to-r from-[#FF6B00] to-[#FFB703] hover:from-[#E85D04] hover:to-[#FF6B00] text-[#1A0702] px-6 py-3 rounded-2xl font-extrabold text-sm shrink-0 shadow-md transition-all duration-300 hover:-translate-y-0.5"
             >
               <span>Join as Verified Pandit</span>
-              <ArrowRightIcon className="w-4 h-4" />
+              <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
           </div>
         </RevealOnScroll>
