@@ -252,17 +252,17 @@ export default function Home() {
                   >
                     <div
                       className={`group relative w-full rounded-3xl p-7 flex flex-col justify-between transition-all duration-300 ${isFeatured
-                          ? 'animate-temple-glow bg-gradient-to-b from-[#2B0E03] via-[#3A1204] to-[#1D0802] text-white border-2 border-[#FFD166]'
-                          : plan.accent === 'value'
-                            ? 'bg-white text-[#1F0E04] border-2 border-[#FF8C1A]/75 hover:border-[#FF6B00] shadow-sm'
-                            : 'bg-white text-[#1F0E04] border border-[#F2D3A8] hover:border-[#FF8C1A]/70 shadow-sm'
+                        ? 'animate-temple-glow bg-gradient-to-b from-[#2B0E03] via-[#3A1204] to-[#1D0802] text-white border-2 border-[#FFD166]'
+                        : plan.accent === 'value'
+                          ? 'bg-white text-[#1F0E04] border-2 border-[#FF8C1A]/75 hover:border-[#FF6B00] shadow-sm'
+                          : 'bg-white text-[#1F0E04] border border-[#F2D3A8] hover:border-[#FF8C1A]/70 shadow-sm'
                         }`}
                     >
                       {plan.badge && (
                         <div
                           className={`animate-float-3d absolute -top-3.5 left-1/2 -translate-x-1/2 text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow-md whitespace-nowrap ${isFeatured
-                              ? 'bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFD166] text-[#1A0702]'
-                              : 'bg-[#240B03] text-[#FFD166]'
+                            ? 'bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFD166] text-[#1A0702]'
+                            : 'bg-[#240B03] text-[#FFD166]'
                             }`}
                         >
                           {plan.badge}
@@ -272,8 +272,8 @@ export default function Home() {
                       <div>
                         <span
                           className={`inline-block text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${isFeatured
-                              ? 'bg-[#FF6B00]/25 text-[#FFD166] border border-[#FFD166]/30'
-                              : 'bg-[#FFF4E0] text-[#9A4208]'
+                            ? 'bg-[#FF6B00]/25 text-[#FFD166] border border-[#FFD166]/30'
+                            : 'bg-[#FFF4E0] text-[#9A4208]'
                             }`}
                         >
                           {plan.tag}
@@ -317,10 +317,10 @@ export default function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`w-full text-center font-bold py-3.5 rounded-2xl text-sm transition-all duration-300 hover:-translate-y-0.5 ${isFeatured
-                            ? 'btn-saffron-shine bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] hover:from-[#DC2F02] hover:to-[#FF6B00] text-[#1A0702] shadow-lg shadow-orange-500/25'
-                            : plan.accent === 'value'
-                              ? 'bg-[#240B03] hover:bg-[#3A1204] text-[#FFD166]'
-                              : 'bg-[#FFF4E0] hover:bg-[#FFE4BD] text-[#9A3412] border border-[#F2D3A8]'
+                          ? 'btn-saffron-shine bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] hover:from-[#DC2F02] hover:to-[#FF6B00] text-[#1A0702] shadow-lg shadow-orange-500/25'
+                          : plan.accent === 'value'
+                            ? 'bg-[#240B03] hover:bg-[#3A1204] text-[#FFD166]'
+                            : 'bg-[#FFF4E0] hover:bg-[#FFE4BD] text-[#9A3412] border border-[#F2D3A8]'
                           }`}
                       >
                         {plan.ctaLabel}

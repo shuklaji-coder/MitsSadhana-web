@@ -33,7 +33,7 @@ export interface CoFounder {
 }
 
 export const FOUNDERS_IMAGE = {
-  src: '/images/mits-sadhana-founders.jpg',
+  src: '/images/mits-sadhana-founders-v2.jpg',
   width: 1024,
   height: 768,
   alt: 'Mits Sadhana Co-Founders — Vivek Diwedi (Left), Rohan Shukla (Center), and Subhash Dubey (Right)',
