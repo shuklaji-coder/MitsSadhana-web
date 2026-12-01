@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import {
-  CO_FOUNDERS,
   CO_FOUNDERS_LINE,
   REGISTERED_OFFICE,
   SUPPORT_EMAIL,
@@ -8,7 +7,7 @@ import {
   SUPPORT_PHONE_TEL,
   WHATSAPP_URL,
 } from '@/lib/company';
-import { FoundersPortrait } from '@/components/FoundersPortrait';
+import { CoFoundersGrid, FoundersPortrait } from '@/components/FoundersPortrait';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { TiltCard3D } from '@/components/TiltCard3D';
@@ -114,19 +113,7 @@ export default function ContactUs() {
             <div className="max-w-3xl mx-auto mb-8">
               <FoundersPortrait />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {CO_FOUNDERS.map((founder) => (
-                <div
-                  key={founder.name}
-                  className="bg-[#FFF8EE] hover:bg-[#FFF3DE] rounded-2xl p-5 border border-[#F2D3A8] text-center transition-all duration-300 hover:-translate-y-1"
-                >
-                  <p className="font-serif font-bold text-[#240B03] text-lg">{founder.name}</p>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#E85D04] mt-1">
-                    {founder.role}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <CoFoundersGrid />
           </section>
         </RevealOnScroll>
 

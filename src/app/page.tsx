@@ -1,12 +1,11 @@
 import {
-  CO_FOUNDERS,
   CO_FOUNDERS_LINE,
   FLOWER_PLANS,
   PLAY_STORE_URL,
   SUPPORT_PHONE_DISPLAY,
   WHATSAPP_URL,
 } from '@/lib/company';
-import { FoundersPortrait } from '@/components/FoundersPortrait';
+import { CoFoundersGrid, FoundersPortrait } from '@/components/FoundersPortrait';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SacredCanvas3D } from '@/components/SacredCanvas3D';
@@ -456,32 +455,7 @@ export default function Home() {
             <FoundersPortrait priority />
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {CO_FOUNDERS.map((founder, idx) => (
-              <RevealOnScroll
-                key={founder.name}
-                delayMs={idx * 100}
-                direction={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
-              >
-                <TiltCard3D glowVariant="light" maxTilt={8} className="h-full rounded-3xl">
-                  <article className="group h-full bg-white rounded-3xl p-8 border border-[#F2D3A8] hover:border-[#FF8C1A]/70 shadow-xs text-center transition-colors duration-300">
-                    <div className="w-15 h-15 rounded-2xl bg-gradient-to-br from-[#FF6B00] to-[#B45309] border border-[#FFD166]/60 text-white font-serif font-bold text-lg flex items-center justify-center mx-auto mb-5 shadow-md shadow-orange-500/20 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-lg group-hover:shadow-orange-500/35">
-                      {founder.initials}
-                    </div>
-                    <h3 className="font-serif text-xl font-bold text-[#240B03] group-hover:text-[#C2410C] transition-colors">{founder.name}</h3>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#E85D04] mt-1.5 mb-3">
-                      {founder.role}
-                    </p>
-                    <p className="text-sm text-[#5E3A22] leading-relaxed">{founder.summary}</p>
-                    <div
-                      aria-hidden="true"
-                      className="mt-5 mx-auto h-0.5 w-0 group-hover:w-16 rounded-full bg-gradient-to-r from-[#FF6B00] to-[#FFD166] transition-all duration-500"
-                    />
-                  </article>
-                </TiltCard3D>
-              </RevealOnScroll>
-            ))}
-          </div>
+          <CoFoundersGrid />
         </div>
       </section>
 

@@ -25,45 +25,57 @@ export interface CoFounder {
   name: string;
   alternateName?: string;
   initials: string;
+  positionLabel: string;
   role: string;
+  roleBadge: string;
   summary: string;
+  focusAreas: readonly string[];
 }
 
 export const FOUNDERS_IMAGE = {
   src: '/images/mits-sadhana-founders.jpg',
   width: 1024,
-  height: 682,
-  alt: 'Mits Sadhana Founders — Vivek Diwedi, Rohan Shukla, and Subhash Dubey (Subash Dubey)',
+  height: 768,
+  alt: 'Mits Sadhana Co-Founders — Vivek Diwedi (Left), Rohan Shukla (Center), and Subhash Dubey (Right)',
   caption:
-    'Co-Founders of Mits Sadhana (left to right): Vivek Diwedi, Rohan Shukla, and Subhash Dubey (Subash Dubey).',
+    'Co-Founders of Mits Sadhana — Left: Vivek Diwedi • Center: Rohan Shukla • Right: Subhash Dubey',
 } as const;
 
 export const CO_FOUNDERS: readonly CoFounder[] = [
   {
     name: 'Vivek Diwedi',
     initials: 'VD',
+    positionLabel: 'Seated Left',
     role: 'Co-Founder, Mits Sadhana',
+    roleBadge: 'Spiritual Operations & Vedic Trust',
     summary:
-      'Co-Founder guiding spiritual operations, partner trust, and authentic Vedic service standards across Mits Sadhana.',
+      'Guides spiritual operations, authentic Vedic ritual standards, and devotee trust across every Mits Sadhana puja and daily flower offering.',
+    focusAreas: ['Vedic Standards', 'Partner Trust', 'Devotee Care'],
   },
   {
     name: 'Rohan Shukla',
     initials: 'RS',
+    positionLabel: 'Standing Center',
     role: 'Co-Founder, Mits Sadhana',
+    roleBadge: 'Technology & Product Ecosystem',
     summary:
-      'Co-Founder leading platform technology, digital product experience, and the Mits Sadhana mobile and web ecosystem.',
+      'Leads platform architecture, the Mits Sadhana Android/iOS & web experience, AI Guru, and Razorpay PIN-escrow booking workflows.',
+    focusAreas: ['App & Web Tech', 'AI Guru & Cloud', 'PIN-Escrow Safety'],
   },
   {
-    name: 'Subash Dubey',
-    alternateName: 'Subhash Dubey',
+    name: 'Subhash Dubey',
+    alternateName: 'Subash Dubey',
     initials: 'SD',
+    positionLabel: 'Seated Right',
     role: 'Co-Founder, Mits Sadhana',
+    roleBadge: 'Field Operations & Fulfillment',
     summary:
-      'Co-Founder driving field operations, verified Pandit and Mali partner onboarding, and reliable morning fulfillment.',
+      'Drives ground logistics, verified Pandit and Mali partner onboarding, 6:00 AM dawn flower delivery, and Nirmalya eco-recycling drives.',
+    focusAreas: ['Pandit & Mali Ops', '6:00 AM Dawn SLA', 'Eco Nirmalya Pickup'],
   },
 ] as const;
 
-export const CO_FOUNDERS_LINE = 'Vivek Diwedi, Rohan Shukla, and Subash Dubey';
+export const CO_FOUNDERS_LINE = 'Vivek Diwedi, Rohan Shukla, and Subhash Dubey';
 
 export interface FlowerPlan {
   id: string;
