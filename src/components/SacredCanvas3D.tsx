@@ -59,18 +59,18 @@ export function SacredCanvas3D() {
     const materials: THREE.Material[] = [];
 
     const omFaceMat = new THREE.MeshStandardMaterial({
-      color: 0xfff3cc,
-      emissive: 0xd97706,
-      emissiveIntensity: 0.45,
-      metalness: 0.85,
-      roughness: 0.16,
+      color: 0xffffff,
+      emissive: 0xfff8eb,
+      emissiveIntensity: 0.68,
+      metalness: 0.25,
+      roughness: 0.18,
     });
     const omBevelMat = new THREE.MeshStandardMaterial({
-      color: 0xffd166,
-      emissive: 0xb45309,
-      emissiveIntensity: 0.52,
-      metalness: 0.78,
-      roughness: 0.22,
+      color: 0xfff0d1,
+      emissive: 0xffe4a8,
+      emissiveIntensity: 0.38,
+      metalness: 0.55,
+      roughness: 0.24,
     });
     const goldMat = new THREE.MeshStandardMaterial({
       color: 0xffe49e,
