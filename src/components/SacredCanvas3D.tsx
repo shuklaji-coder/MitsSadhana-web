@@ -59,39 +59,39 @@ export function SacredCanvas3D() {
     const materials: THREE.Material[] = [];
 
     const omFaceMat = new THREE.MeshStandardMaterial({
-      color: 0xffe49e,
-      emissive: 0xc2410c,
-      emissiveIntensity: 0.55,
-      metalness: 0.88,
+      color: 0xfff3cc,
+      emissive: 0xd97706,
+      emissiveIntensity: 0.45,
+      metalness: 0.85,
       roughness: 0.16,
     });
     const omBevelMat = new THREE.MeshStandardMaterial({
-      color: 0xff6b00,
-      emissive: 0xff5400,
-      emissiveIntensity: 0.72,
-      metalness: 0.72,
-      roughness: 0.24,
+      color: 0xffd166,
+      emissive: 0xb45309,
+      emissiveIntensity: 0.52,
+      metalness: 0.78,
+      roughness: 0.22,
     });
     const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xffd166,
-      emissive: 0x7c2d12,
-      emissiveIntensity: 0.42,
+      color: 0xffe49e,
+      emissive: 0x92400e,
+      emissiveIntensity: 0.4,
       metalness: 0.88,
-      roughness: 0.2,
+      roughness: 0.18,
     });
     const saffronMat = new THREE.MeshStandardMaterial({
-      color: 0xff6b00,
-      emissive: 0x9a3412,
-      emissiveIntensity: 0.38,
+      color: 0xffb703,
+      emissive: 0xb45309,
+      emissiveIntensity: 0.42,
       metalness: 0.74,
-      roughness: 0.26,
+      roughness: 0.24,
     });
     const amberWireMat = new THREE.MeshStandardMaterial({
-      color: 0xffb703,
-      emissive: 0x5c1d05,
-      emissiveIntensity: 0.46,
+      color: 0xffe8a3,
+      emissive: 0x78350f,
+      emissiveIntensity: 0.44,
       metalness: 0.85,
-      roughness: 0.22,
+      roughness: 0.2,
     });
     materials.push(omFaceMat, omBevelMat, goldMat, saffronMat, amberWireMat);
 

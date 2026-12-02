@@ -80,29 +80,29 @@ export default function Home() {
       <SiteHeader />
 
       {/* 3D Interactive WebGL Jersey Saffron Hero Sanctuary */}
-      <main className="relative min-h-[600px] lg:min-h-[680px] flex items-center overflow-hidden bg-gradient-to-br from-[#7A2503] via-[#C24707] to-[#DE590B] text-white border-b border-[#FFD166]/45">
+      <main className="relative min-h-[600px] lg:min-h-[680px] flex items-center overflow-hidden bg-gradient-to-br from-[#B53D04] via-[#D85208] to-[#E65F10] text-white border-b border-[#FFE8A3]/45">
         {/* Ambient 3D WebGL Scene (Three.js Mandala, Lotus Petals, Sri Chakra Rings, Diya Sparks) */}
         <SacredCanvas3D />
 
-        {/* Warm Jersey Saffron Vignette for Crisp Typography Contrast */}
+        {/* Subtle Saffron Depth Scrim (keeps pure jersey saffron vibrant on mobile & desktop) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#5A1902]/70 via-[#8F2E04]/30 to-transparent z-[1]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#8A2B03]/40 via-[#B53D04]/15 to-transparent z-[1]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none animate-diya-pulse absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-[#FFB703]/25 blur-3xl z-[1]"
+          className="pointer-events-none animate-diya-pulse absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-[#FFD166]/20 blur-3xl z-[1]"
         />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Hero Editorial Copy */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            <div className="animate-hero-enter inline-flex items-center gap-2 bg-[#5A1A02]/45 border border-[#FFD166]/55 text-[#FFEBB8] text-xs font-bold px-4 py-1.5 rounded-full mb-6 backdrop-blur-sm shadow-[0_0_24px_rgba(255,209,102,0.18)]">
+            <div className="animate-hero-enter inline-flex items-center gap-2 bg-[#7A2302]/55 border border-[#FFE8A3]/65 text-[#FFF9EC] text-xs font-bold px-4 py-1.5 rounded-full mb-6 backdrop-blur-md shadow-[0_0_24px_rgba(255,209,102,0.18)]">
               <SparkleIcon className="w-3.5 h-3.5 text-[#FFD166] animate-pulse" />
               <span>ॐ India&apos;s Sacred Devotional Sanctuary • Est. 2026</span>
             </div>
 
-            <h1 className="animate-hero-enter animate-hero-delay-1 font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-8 drop-shadow-[0_6px_28px_rgba(74,20,2,0.45)]">
+            <h1 className="animate-hero-enter animate-hero-delay-1 font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-8 drop-shadow-[0_4px_20px_rgba(92,24,2,0.38)]">
               <span className="text-white block">Your Daily Path</span>
               <span className="text-saffron-shimmer block mt-1">to the Divine.</span>
             </h1>
@@ -112,7 +112,7 @@ export default function Home() {
                 href={PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-saffron-shine group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#FFF9F0] via-[#FFE9B3] to-[#FFD166] hover:from-white hover:to-[#FFE294] text-[#5C1B02] px-7 py-4 rounded-2xl font-extrabold text-base shadow-[0_12px_36px_rgba(74,20,2,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_42px_rgba(74,20,2,0.44)]"
+                className="btn-saffron-shine group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#FFFFFF] via-[#FFF4D6] to-[#FFE199] hover:from-white hover:to-[#FFD166] text-[#6E2102] px-7 py-4 rounded-2xl font-extrabold text-base shadow-[0_12px_36px_rgba(92,24,2,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_42px_rgba(92,24,2,0.4)]"
               >
                 <PlayStoreIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
                 <span>Download on Google Play</span>
@@ -123,23 +123,23 @@ export default function Home() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#5A1A02]/35 hover:bg-[#5A1A02]/55 backdrop-blur-md text-white border border-[#FFD166]/55 hover:border-[#FFD166] px-6 py-4 rounded-2xl font-semibold text-base transition-all duration-300 hover:-translate-y-0.5"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#7A2302]/45 hover:bg-[#7A2302]/65 backdrop-blur-md text-white border border-[#FFE8A3]/65 hover:border-white px-6 py-4 rounded-2xl font-semibold text-base transition-all duration-300 hover:-translate-y-0.5"
               >
                 <WhatsAppIcon className="w-4 h-4 text-[#4ADE80] transition-transform duration-300 group-hover:scale-110" />
                 <span>WhatsApp Instant Seva</span>
               </a>
             </div>
 
-            <div className="animate-hero-enter animate-hero-delay-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-xs font-semibold text-[#FFF4D6]">
+            <div className="animate-hero-enter animate-hero-delay-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-xs font-semibold text-[#FFFDF7]">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheckIcon className="w-4 h-4 text-[#FFD166]" />
+                <ShieldCheckIcon className="w-4 h-4 text-[#FFE8A3]" />
                 Razorpay PIN Escrow
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ClockIcon className="w-4 h-4 text-[#FFD166]" />
+                <ClockIcon className="w-4 h-4 text-[#FFE8A3]" />
                 6:00 AM Dawn SLA
               </span>
-              <span className="inline-flex items-center gap-1.5 text-amber-100/85">
+              <span className="inline-flex items-center gap-1.5 text-[#FFF4D6]/90">
                 <AppleIcon className="w-3.5 h-3.5" />
                 iOS Coming Soon
               </span>
@@ -150,7 +150,7 @@ export default function Home() {
         <a
           href="#services"
           aria-label="Scroll to Sacred Services"
-          className="animate-scroll-cue hidden sm:inline-flex items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 z-10 rounded-full bg-[#5A1A02]/70 hover:bg-[#5A1A02]/90 backdrop-blur-md border border-[#FFD166]/45 px-4 py-1.5 text-[11px] font-semibold text-[#FFF4D6] transition-colors"
+          className="animate-scroll-cue hidden sm:inline-flex items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 z-10 rounded-full bg-[#7A2302]/65 hover:bg-[#7A2302]/85 backdrop-blur-md border border-[#FFE8A3]/55 px-4 py-1.5 text-[11px] font-semibold text-[#FFFDF7] transition-colors"
         >
           <span>Explore Sacred Services</span>
           <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -160,9 +160,9 @@ export default function Home() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none hidden lg:inline-flex items-center gap-2 absolute bottom-6 right-8 z-10 rounded-full bg-[#5A1A02]/70 backdrop-blur-md border border-[#FFD166]/45 px-4 py-1.5 text-[11px] font-semibold text-[#FFF4D6] shadow-lg"
+          className="pointer-events-none hidden lg:inline-flex items-center gap-2 absolute bottom-6 right-8 z-10 rounded-full bg-[#7A2302]/65 backdrop-blur-md border border-[#FFE8A3]/55 px-4 py-1.5 text-[11px] font-semibold text-[#FFFDF7] shadow-lg"
         >
-          <span className="font-serif text-sm text-[#FFD166] animate-pulse">ॐ</span>
+          <span className="font-serif text-sm text-[#FFE8A3] animate-pulse">ॐ</span>
           <span>Pranava Naad 3D • Move cursor or tap hero</span>
         </div>
       </main>
@@ -355,30 +355,30 @@ export default function Home() {
       <EcoNirmalayaSection />
 
       {/* Sacred Process & Trust Sanctuary (Jersey Saffron Section) */}
-      <section id="features" className="relative overflow-hidden py-20 px-5 sm:px-8 bg-gradient-to-br from-[#7D2703] via-[#BC4506] to-[#8F2E04] text-white border-y border-[#FFD166]/45">
+      <section id="features" className="relative overflow-hidden py-20 px-5 sm:px-8 bg-gradient-to-br from-[#B53D04] via-[#D85208] to-[#C24405] text-white border-y border-[#FFE8A3]/45">
         <SacredEmbers />
         <div
           aria-hidden="true"
-          className="pointer-events-none animate-orbit-slow absolute -right-40 -top-40 w-[440px] h-[440px] rounded-full border border-dashed border-[#FFD166]/25"
+          className="pointer-events-none animate-orbit-slow absolute -right-40 -top-40 w-[440px] h-[440px] rounded-full border border-dashed border-[#FFE8A3]/25"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none animate-orbit-reverse absolute -right-28 -top-28 w-[340px] h-[340px] rounded-full border border-[#FFE099]/25"
+          className="pointer-events-none animate-orbit-reverse absolute -right-28 -top-28 w-[340px] h-[340px] rounded-full border border-[#FFE8A3]/25"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none animate-diya-pulse absolute -left-24 bottom-0 w-80 h-80 rounded-full bg-[#FFB703]/20 blur-3xl"
+          className="pointer-events-none animate-diya-pulse absolute -left-24 bottom-0 w-80 h-80 rounded-full bg-[#FFD166]/20 blur-3xl"
         />
 
         <div className="relative z-10 max-w-7xl mx-auto">
           <RevealOnScroll className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFE8A3]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFF4D6]">
               Trusted Devotional Flow
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">
               How Mits Sadhana Serves You
             </h2>
-            <p className="text-amber-50/90 text-sm sm:text-base">
+            <p className="text-amber-50/95 text-sm sm:text-base">
               Verified Pandits, punctual Malis, and RBI-compliant 128-bit encrypted Razorpay escrow protection at every step.
             </p>
           </RevealOnScroll>
@@ -386,7 +386,7 @@ export default function Home() {
           <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div
               aria-hidden="true"
-              className="hidden md:block pointer-events-none absolute top-11 left-[16%] right-[16%] h-[2px] animate-dash-flow bg-gradient-to-r from-[#FFE099]/25 via-[#FFD166]/80 to-[#FFE099]/25"
+              className="hidden md:block pointer-events-none absolute top-11 left-[16%] right-[16%] h-[2px] animate-dash-flow bg-gradient-to-r from-[#FFE8A3]/25 via-[#FFF4D6]/85 to-[#FFE8A3]/25"
             />
             {WORKFLOW_STEPS.map((item, idx) => (
               <RevealOnScroll
@@ -395,13 +395,13 @@ export default function Home() {
                 direction={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
               >
                 <TiltCard3D glowVariant="dark" maxTilt={7} className="h-full rounded-3xl">
-                  <div className="group h-full rounded-3xl p-7 bg-[#5E1C02]/70 backdrop-blur-md border border-[#FFD166]/35 hover:border-[#FFD166]/80 transition-all duration-300 relative z-10">
-                    <span className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-[#FFE6A3] bg-[#FFF8EE]/10 border border-[#FFD166]/40 px-3 py-1 rounded-full mb-4 transition-transform duration-300 group-hover:scale-105">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFD166] animate-pulse" />
+                  <div className="group h-full rounded-3xl p-7 bg-[#8C2B03]/60 backdrop-blur-md border border-[#FFE8A3]/40 hover:border-white/75 transition-all duration-300 relative z-10">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-[#FFF4D6] bg-[#6E2102]/45 border border-[#FFE8A3]/45 px-3 py-1 rounded-full mb-4 transition-transform duration-300 group-hover:scale-105">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFE8A3] animate-pulse" />
                       STEP {item.step}
                     </span>
-                    <h3 className="font-serif text-lg font-bold text-[#FFF4D6] mb-2 group-hover:text-white transition-colors">{item.title}</h3>
-                    <p className="text-sm text-amber-50/85 leading-relaxed">{item.desc}</p>
+                    <h3 className="font-serif text-lg font-bold text-[#FFFDF7] mb-2 group-hover:text-white transition-colors">{item.title}</h3>
+                    <p className="text-sm text-amber-50/90 leading-relaxed">{item.desc}</p>
                   </div>
                 </TiltCard3D>
               </RevealOnScroll>
@@ -409,23 +409,23 @@ export default function Home() {
           </div>
 
           <RevealOnScroll delayMs={160} direction="scale" className="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-semibold">
-            <span className="inline-flex items-center gap-2 bg-[#5A1A02]/45 hover:bg-[#5A1A02]/65 px-4 py-2.5 rounded-xl border border-[#FFD166]/30 hover:border-[#FFD166]/60 text-[#FFF4D6] transition-all duration-200 hover:-translate-y-0.5">
-              <ShieldCheckIcon className="w-4 h-4 text-[#FFD166]" />
+            <span className="inline-flex items-center gap-2 bg-[#7A2302]/45 hover:bg-[#7A2302]/65 px-4 py-2.5 rounded-xl border border-[#FFE8A3]/40 hover:border-[#FFE8A3]/75 text-[#FFFDF7] transition-all duration-200 hover:-translate-y-0.5">
+              <ShieldCheckIcon className="w-4 h-4 text-[#FFE8A3]" />
               Razorpay Verified Escrow
             </span>
-            <span className="inline-flex items-center gap-2 bg-[#5A1A02]/45 hover:bg-[#5A1A02]/65 px-4 py-2.5 rounded-xl border border-[#FFD166]/30 hover:border-[#FFD166]/60 text-[#FFF4D6] transition-all duration-200 hover:-translate-y-0.5">
-              <ShieldCheckIcon className="w-4 h-4 text-[#FFD166]" />
+            <span className="inline-flex items-center gap-2 bg-[#7A2302]/45 hover:bg-[#7A2302]/65 px-4 py-2.5 rounded-xl border border-[#FFE8A3]/40 hover:border-[#FFE8A3]/75 text-[#FFFDF7] transition-all duration-200 hover:-translate-y-0.5">
+              <ShieldCheckIcon className="w-4 h-4 text-[#FFE8A3]" />
               128-Bit SSL Encrypted
             </span>
-            <span className="inline-flex items-center gap-2 bg-[#5A1A02]/45 hover:bg-[#5A1A02]/65 px-4 py-2.5 rounded-xl border border-[#FFD166]/30 hover:border-[#FFD166]/60 text-[#FFF4D6] transition-all duration-200 hover:-translate-y-0.5">
-              <ClockIcon className="w-4 h-4 text-[#FFD166]" />
+            <span className="inline-flex items-center gap-2 bg-[#7A2302]/45 hover:bg-[#7A2302]/65 px-4 py-2.5 rounded-xl border border-[#FFE8A3]/40 hover:border-[#FFE8A3]/75 text-[#FFFDF7] transition-all duration-200 hover:-translate-y-0.5">
+              <ClockIcon className="w-4 h-4 text-[#FFE8A3]" />
               6:00 AM Dawn Delivery SLA
             </span>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-saffron-shine inline-flex items-center gap-2 bg-[#FFF8EE]/15 hover:bg-[#FFF8EE]/25 text-[#FFF4D6] px-4 py-2.5 rounded-xl border border-[#FFD166]/55 transition-all duration-200 hover:-translate-y-0.5"
+              className="btn-saffron-shine inline-flex items-center gap-2 bg-[#FFF8EE]/20 hover:bg-[#FFF8EE]/30 text-[#FFFDF7] px-4 py-2.5 rounded-xl border border-[#FFE8A3]/65 transition-all duration-200 hover:-translate-y-0.5"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#4ADE80]" />
               <span>{SUPPORT_PHONE_DISPLAY} Support</span>

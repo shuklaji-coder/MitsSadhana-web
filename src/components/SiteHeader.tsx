@@ -48,7 +48,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="bg-gradient-to-r from-[#852A04] via-[#C84B07] to-[#852A04] text-[#FFF4D6] text-xs font-medium py-2 px-4 text-center border-b border-[#FFD166]/35">
+      <div className="bg-gradient-to-r from-[#B53D04] via-[#D85208] to-[#B53D04] text-[#FFFDF7] text-xs font-medium py-2 px-4 text-center border-b border-[#FFE8A3]/40">
         <span className="inline-flex items-center gap-2 animate-hero-enter">
           <span className="w-1.5 h-1.5 rounded-full bg-[#FFD166] shadow-[0_0_8px_#FFD166] animate-pulse" />
           <span>Fresh Puja Flowers Before 6:00 AM • 100% Verified Vedic Pandits</span>

@@ -13,15 +13,15 @@ export function ShlokaMarquee() {
   return (
     <div
       aria-label="Sacred Sanskrit Om Mantras"
-      className="relative overflow-hidden bg-gradient-to-r from-[#7D2703] via-[#B84205] to-[#7D2703] border-y border-[#FFD166]/45 py-3.5 select-none"
+      className="relative overflow-hidden bg-gradient-to-r from-[#B03B04] via-[#D85208] to-[#B03B04] border-y border-[#FFE8A3]/50 py-3.5 select-none"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#7D2703] to-transparent z-10"
+        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#B03B04] to-transparent z-10"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#7D2703] to-transparent z-10"
+        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#B03B04] to-transparent z-10"
       />
       <div className="animate-shloka-marquee">
         {items.map((mantra, idx) => (
