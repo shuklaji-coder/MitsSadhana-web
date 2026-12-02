@@ -1,10 +1,9 @@
 'use client';
 
 import type { KeyboardEvent } from 'react';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { buildWhatsAppUrl, PLAY_STORE_URL } from '@/lib/company';
-import { EcoNirmalayaCanvas3D, type EcoStage } from '@/components/EcoNirmalayaCanvas3D';
 import { TiltCard3D } from '@/components/TiltCard3D';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import {
@@ -16,6 +15,14 @@ import {
   RecycleIcon,
   WhatsAppIcon,
 } from '@/components/Icons';
+
+type EcoStage = 'collect' | 'transform' | 'karma';
+
+const STAGE_TIMESTAMPS: Record<EcoStage, number> = {
+  collect: 0,
+  transform: 5,
+  karma: 10,
+};
 
 const ECO_STAGES: readonly {
   id: EcoStage;
@@ -98,13 +105,56 @@ const KARMA_MILESTONES = [
 ] as const;
 
 export function EcoNirmalayaSection() {
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [activeStage, setActiveStage] = useState<EcoStage>('collect');
+  const [isMuted, setIsMuted] = useState<boolean>(true);
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([
     'Dried Flowers & Garlands',
     'Belpatra, Tulsi & Durva',
   ]);
   const [selectedQty, setSelectedQty] = useState<string>('1–2 Bags (1–2 kg)');
   const [selectedSlot, setSelectedSlot] = useState<string>(TIME_SLOTS[0]);
+
+  const jumpToStage = (stageId: EcoStage) => {
+    setActiveStage(stageId);
+    const video = videoRef.current;
+    if (video) {
+      video.currentTime = STAGE_TIMESTAMPS[stageId];
+      if (video.paused) {
+        void video.play();
+        setIsPlaying(true);
+      }
+    }
+  };
+
+  const togglePlayPause = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play();
+      setIsPlaying(true);
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+  };
+
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const t = video.currentTime;
+    const nextStage: EcoStage = t >= 10 ? 'karma' : t >= 5 ? 'transform' : 'collect';
+    setActiveStage((prev) => (prev === nextStage ? prev : nextStage));
+  };
 
   const toggleMaterial = (label: string) => {
     setSelectedMaterials((prev) => {
@@ -118,7 +168,7 @@ export function EcoNirmalayaSection() {
   const handleStageKeyDown = (e: KeyboardEvent<HTMLElement>, stageId: EcoStage) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      setActiveStage(stageId);
+      jumpToStage(stageId);
     }
   };
 
@@ -163,7 +213,7 @@ export function EcoNirmalayaSection() {
                 role="button"
                 tabIndex={0}
                 aria-pressed={activeStage === ECO_STAGES[0].id}
-                onClick={() => setActiveStage(ECO_STAGES[0].id)}
+                onClick={() => jumpToStage(ECO_STAGES[0].id)}
                 onKeyDown={(e) => handleStageKeyDown(e, ECO_STAGES[0].id)}
                 className={`group w-full text-left rounded-3xl overflow-hidden bg-[#8A2C04] text-white border transition-all duration-300 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFD166] ${
                   activeStage === ECO_STAGES[0].id
@@ -206,7 +256,7 @@ export function EcoNirmalayaSection() {
                     </p>
                   </div>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#FFE099]">
-                    <span>{activeStage === ECO_STAGES[0].id ? 'Active in 3D Preview' : 'Preview Step in 3D'}</span>
+                    <span>{activeStage === ECO_STAGES[0].id ? 'Now Playing in Film' : 'Jump to Scene'}</span>
                     <ArrowRightIcon className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </div>
@@ -225,7 +275,7 @@ export function EcoNirmalayaSection() {
                       role="button"
                       tabIndex={0}
                       aria-pressed={isActive}
-                      onClick={() => setActiveStage(stage.id)}
+                      onClick={() => jumpToStage(stage.id)}
                       onKeyDown={(e) => handleStageKeyDown(e, stage.id)}
                       className={`group w-full text-left rounded-3xl overflow-hidden bg-white border transition-all duration-300 grid grid-cols-1 sm:grid-cols-12 items-stretch cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FF6B00] ${
                         isActive
@@ -270,7 +320,7 @@ export function EcoNirmalayaSection() {
 
                         <div className="mt-5 pt-3.5 border-t border-[#F2D3A8]/70 flex items-center justify-between gap-2 text-xs font-bold">
                           <span className={isActive ? 'text-[#D9480F]' : 'text-[#9A3412]'}>
-                            {isActive ? 'Active in 3D Stage' : 'View in 3D Stage'}
+                            {isActive ? 'Now Playing in Film' : 'Jump to Scene'}
                           </span>
                           <span className="inline-flex items-center gap-1 text-[#E85D04]">
                             <span>{stage.sublabel}</span>
@@ -287,7 +337,7 @@ export function EcoNirmalayaSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-12">
-          {/* Interactive 3D Three.js Sacred Kalash & Recycle Chakra Stage */}
+          {/* Eco-Seva Brand Film Stage (Replaces 3D Model) */}
           <RevealOnScroll direction="left" className="lg:col-span-6 flex flex-col">
             <div className="animate-temple-glow relative flex-1 rounded-[2rem] bg-gradient-to-br from-[#7D2703] via-[#9E3605] to-[#0E3A24] text-white border border-[#FFD166]/45 overflow-hidden flex flex-col justify-between p-5 sm:p-6">
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
@@ -300,11 +350,45 @@ export function EcoNirmalayaSection() {
                 </span>
               </div>
 
-              <div className="relative flex-1 min-h-[340px] sm:min-h-[410px] my-2">
-                <EcoNirmalayaCanvas3D stage={activeStage} />
+              <div className="relative my-4 flex items-center justify-center">
+                <div className="relative w-full max-w-[300px] sm:max-w-[320px] aspect-[9/16] rounded-2xl overflow-hidden border-2 border-[#FFD166]/55 bg-[#240B03] shadow-2xl shadow-black/40">
+                  <video
+                    ref={videoRef}
+                    src="/videos/eco-seva-film.mp4"
+                    poster="/images/eco/step-1-pickup.jpg"
+                    autoPlay
+                    loop
+                    muted={isMuted}
+                    playsInline
+                    preload="metadata"
+                    onTimeUpdate={handleTimeUpdate}
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                    aria-label="Mits Sadhana Eco-Seva Nirmalaya Pickup and Upcycling Film"
+                    className="w-full h-full object-cover"
+                  />
+
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={togglePlayPause}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-[#FFD166]/45 px-3 py-1.5 text-[11px] font-bold text-[#FFF4D6] transition-colors cursor-pointer"
+                    >
+                      <span>{isPlaying ? '❚❚ Pause' : '▶ Play'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={toggleMute}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-[#FFD166]/45 px-3 py-1.5 text-[11px] font-bold text-[#FFF4D6] transition-colors cursor-pointer"
+                    >
+                      <span>{isMuted ? '🔇 Sound Off' : '🔊 Sound On'}</span>
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              {/* 3-Stage Interactive Mode Switcher with Photo Thumbnails */}
+              {/* 3-Stage Video Chapter Switcher with Photo Thumbnails */}
               <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-[#FFD166]/20">
                 {ECO_STAGES.map((stage) => {
                   const isActive = activeStage === stage.id;
@@ -312,7 +396,7 @@ export function EcoNirmalayaSection() {
                     <button
                       key={stage.id}
                       type="button"
-                      onClick={() => setActiveStage(stage.id)}
+                      onClick={() => jumpToStage(stage.id)}
                       className={`text-left rounded-xl px-3 py-2.5 transition-all duration-300 cursor-pointer border flex items-center gap-2.5 ${
                         isActive
                           ? 'bg-gradient-to-r from-[#FF6B00]/30 to-emerald-500/25 border-[#FFD166] text-white shadow-md -translate-y-0.5'
