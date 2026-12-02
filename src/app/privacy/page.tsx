@@ -1,4 +1,15 @@
+import type { Metadata } from 'next';
 import { LegalPageShell } from '@/components/LegalPageShell';
+import { SUPPORT_EMAIL } from '@/lib/company';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description:
+    'Read how Mits Sadhana collects, secures, and uses only essential delivery, Pandit booking, and Razorpay payment details.',
+  alternates: {
+    canonical: '/privacy',
+  },
+};
 
 export default function PrivacyPolicy() {
   return (
@@ -49,7 +60,7 @@ export default function PrivacyPolicy() {
           <h2 className="font-serif text-xl font-bold text-[#240B03] mb-2">5. Contact Us</h2>
           <p className="text-sm sm:text-base">
             If you have any questions or concerns about this Privacy Policy, please contact us at:{' '}
-            <strong className="text-[#E85D04]">support@mitsadhana.com</strong>.
+            <strong className="text-[#E85D04]">{SUPPORT_EMAIL}</strong>.
           </p>
         </section>
       </div>

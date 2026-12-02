@@ -1,4 +1,15 @@
+import type { Metadata } from 'next';
 import { LegalPageShell } from '@/components/LegalPageShell';
+import { SUPPORT_EMAIL } from '@/lib/company';
+
+export const metadata: Metadata = {
+  title: 'Cancellation and Refund Policy',
+  description:
+    'Transparent cancellation windows, subscription pause rules, and 5–7 business day Razorpay refund policy for Mits Sadhana.',
+  alternates: {
+    canonical: '/refund',
+  },
+};
 
 export default function RefundPolicy() {
   return (
@@ -49,7 +60,7 @@ export default function RefundPolicy() {
         <section className="p-6 rounded-2xl bg-[#FFF8EE] border border-[#F2D3A8]">
           <h2 className="font-serif text-xl font-bold text-[#240B03] mb-2">5. How to Request a Refund</h2>
           <p className="text-sm sm:text-base">
-            Email us at <strong className="text-[#E85D04]">refunds@mitsadhana.com</strong> with your Order ID, or use the Help &amp; Support section within the mobile app.
+            Email us at <strong className="text-[#E85D04]">{SUPPORT_EMAIL}</strong> with your Order ID, or use the Help &amp; Support section within the mobile app.
           </p>
         </section>
       </div>

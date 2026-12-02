@@ -16,8 +16,17 @@ export const WHATSAPP_URL = buildWhatsAppUrl(
 
 export const SUPPORT_PHONE_DISPLAY = '+91 95808 49709';
 export const SUPPORT_PHONE_TEL = 'tel:+919580849709';
-export const CONTACT_EMAIL = 'contact@mitsadhana.com';
-export const SUPPORT_EMAIL = 'support@mitsadhana.com';
+export const BRAND_NAME = 'Mits Sadhana';
+export const LEGAL_NAME = 'MitSadhana Spiritual Services';
+export const CONTACT_EMAIL = 'support@mitssadhana.in';
+export const SUPPORT_EMAIL = 'support@mitssadhana.in';
+export const SERVICE_AREAS = [
+  'Vasai-Virar',
+  'Palghar',
+  'Mumbai Metropolitan Region',
+  'Maharashtra',
+  'India',
+] as const;
 export const REGISTERED_OFFICE =
   'MitSadhana Spiritual Services, Vasai East, Palghar, Maharashtra - 401208, India.';
 

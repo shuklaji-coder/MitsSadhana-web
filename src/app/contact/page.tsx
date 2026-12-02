@@ -16,8 +16,16 @@ import { SacredEmbers } from '@/components/SacredEmbers';
 import { MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
-  title: 'Contact & Leadership | Mits Sadhana',
-  description: `Get in touch with Mits Sadhana (co-founded by ${CO_FOUNDERS_LINE}) in Vasai East, Palghar, Maharashtra.`,
+  title: 'Contact & Leadership',
+  description: `Contact Mits Sadhana (${CO_FOUNDERS_LINE}) in Vasai East, Palghar, Maharashtra for verified Pandit bookings, daily 6:00 AM flower subscriptions, and WhatsApp support.`,
+  alternates: {
+    canonical: '/contact',
+  },
+  openGraph: {
+    title: 'Contact & Leadership | Mits Sadhana',
+    description: `Call ${SUPPORT_PHONE_DISPLAY}, message on WhatsApp, or email ${SUPPORT_EMAIL} for Mits Sadhana support.`,
+    url: '/contact',
+  },
 };
 
 export default function ContactUs() {

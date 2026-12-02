@@ -2,6 +2,7 @@ import {
   CO_FOUNDERS_LINE,
   FLOWER_PLANS,
   PLAY_STORE_URL,
+  SITE_URL,
   SUPPORT_PHONE_DISPLAY,
   WHATSAPP_URL,
 } from '@/lib/company';
@@ -74,9 +75,93 @@ const WORKFLOW_STEPS = [
   },
 ] as const;
 
+const FAQS = [
+  {
+    question: 'What time does Mits Sadhana deliver daily puja flowers?',
+    answer:
+      'Daily Puja Basic and Daily + Nimbu Mirchi subscriptions arrive before 6:00 AM every morning. Premium Devotion and Premium + Nimbu subscribers get a priority 5:30 AM Brahmamuhurta doorstep delivery slot with photo proof.',
+  },
+  {
+    question: 'Can I pause my daily flower subscription when travelling?',
+    answer:
+      'Yes. You can pause or resume your monthly flower subscription anytime directly inside the Mits Sadhana app. Every unused pause day automatically extends your subscription validity.',
+  },
+  {
+    question: 'How are Mits Sadhana Vedic Pandits verified, and how does PIN Escrow work?',
+    answer:
+      'Every Acharya completes Gurukul lineage and identity verification before onboarding. All Dakshina payments are processed via 128-bit encrypted Razorpay escrow and released only after you confirm ritual completion with your 4-digit PIN.',
+  },
+  {
+    question: 'How does the free Eco Nirmalaya Pickup & Karma reward program work?',
+    answer:
+      'You can schedule a 100% free doorstep pickup for dried garlands, belpatra, tulsi, and clay diyas from the app or WhatsApp. Offerings are upcycled into natural temple dhoop and organic compost while you earn +10 Karma Points on every pickup.',
+  },
+  {
+    question: 'Which areas does Mits Sadhana currently serve?',
+    answer:
+      'Mits Sadhana actively serves households and residential societies across Vasai-Virar, Palghar, and the Mumbai Metropolitan Region, with new pincodes added regularly inside the app.',
+  },
+] as const;
+
+const homeStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+    {
+      '@type': 'VideoObject',
+      '@id': `${SITE_URL}/#eco-seva-film`,
+      name: 'Mits Sadhana Eco-Seva — Sacred Nirmalaya Pickup & Upcycling',
+      description:
+        'See how Mits Sadhana Eco-Seva partners collect dried puja flowers in woven jute bags and transform them into pure temple dhoop, compost, and cleaner sacred rivers.',
+      thumbnailUrl: `${SITE_URL}/images/eco/step-1-pickup.jpg`,
+      contentUrl: `${SITE_URL}/videos/eco-seva-film.mp4`,
+      uploadDate: '2026-12-02T00:00:00+05:30',
+      duration: 'PT15S',
+    },
+    {
+      '@type': 'Service',
+      '@id': `${SITE_URL}/#puja-flower-service`,
+      name: 'Verified Vedic Pandit Booking & 6:00 AM Daily Puja Flower Subscription',
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: ['Vasai-Virar', 'Palghar', 'Mumbai Metropolitan Region'],
+      serviceType: 'Vedic Puja Services & Daily Flower Delivery',
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Daily Puja Flower Subscription Plans',
+        itemListElement: FLOWER_PLANS.map((plan) => ({
+          '@type': 'Offer',
+          name: plan.name,
+          description: plan.subtitle,
+          price: plan.price,
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+          url: `${SITE_URL}/#plans`,
+        })),
+      },
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF8EE] text-[#1F0E04]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
       <SiteHeader />
 
       {/* 3D Interactive WebGL Jersey Saffron Hero Sanctuary */}
@@ -456,6 +541,44 @@ export default function Home() {
           </RevealOnScroll>
 
           <CoFoundersGrid />
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions (Matches FAQPage Schema for Google Rich Snippets) */}
+      <section id="faq" aria-labelledby="faq-heading" className="py-16 px-5 sm:px-8 bg-white border-t border-[#F2D3A8]">
+        <div className="max-w-4xl mx-auto">
+          <RevealOnScroll className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#9A3412] bg-orange-100 border border-orange-200 px-4 py-1.5 rounded-full mb-3">
+              Devotee Guide &amp; Answers
+            </span>
+            <h2 id="faq-heading" className="font-serif text-3xl sm:text-4xl font-bold text-[#240B03] mb-3">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-[#5E3A22] text-sm sm:text-base">
+              Everything you need to know about 6:00 AM flower deliveries, verified Pandits, and Eco Nirmalaya pickup.
+            </p>
+          </RevealOnScroll>
+
+          <div className="space-y-3.5">
+            {FAQS.map((item, idx) => (
+              <RevealOnScroll key={item.question} delayMs={idx * 50} direction="up">
+                <details className="group rounded-2xl border border-[#F2D3A8] bg-[#FFFDF9] open:border-[#C84B07]/60 open:bg-[#FFF8EE] transition-colors">
+                  <summary className="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-serif text-base sm:text-lg font-bold text-[#240B03] select-none">
+                    <span>{item.question}</span>
+                    <span
+                      aria-hidden="true"
+                      className="w-7 h-7 rounded-full bg-[#FFF4E0] border border-[#F2D3A8] text-[#9A3412] flex items-center justify-center text-sm font-bold shrink-0 transition-transform duration-200 group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="px-6 pb-5 pt-1 text-sm text-[#5E3A22] leading-relaxed border-t border-[#F2D3A8]/50">
+                    {item.answer}
+                  </p>
+                </details>
+              </RevealOnScroll>
+            ))}
+          </div>
         </div>
       </section>
 

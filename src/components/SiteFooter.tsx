@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {
   CO_FOUNDERS_LINE,
   CONTACT_EMAIL,
+  LEGAL_NAME,
   PLAY_STORE_URL,
   REGISTERED_OFFICE,
   SUPPORT_PHONE_DISPLAY,
@@ -69,6 +70,7 @@ export function SiteFooter() {
           <h4 className="font-serif text-base font-bold text-[#FFD166] mb-4">Company &amp; App</h4>
           <ul className="space-y-3 text-sm text-amber-100/75">
             <li><Link href="/#founders" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Co-Founders &amp; Leadership</Link></li>
+            <li><Link href="/#faq" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">FAQs &amp; Coverage</Link></li>
             <li><Link href="/contact" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Contact Us</Link></li>
             <li>
               <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">
@@ -95,7 +97,7 @@ export function SiteFooter() {
       </div>
 
       <div className="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-amber-100/55">
-        <p>&copy; {new Date().getFullYear()} Mits Sadhana Services Pvt. Ltd. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} {LEGAL_NAME}. All rights reserved.</p>
         <p>Sanatana Tradition • Trusted Digital Seva</p>
       </div>
     </footer>

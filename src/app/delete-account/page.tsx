@@ -1,4 +1,15 @@
+import type { Metadata } from 'next';
 import { LegalPageShell } from '@/components/LegalPageShell';
+import { SUPPORT_EMAIL } from '@/lib/company';
+
+export const metadata: Metadata = {
+  title: 'Account Deletion & Data Privacy',
+  description:
+    'Delete your Mits Sadhana account and personal data instantaneously inside the app or via direct support request.',
+  alternates: {
+    canonical: '/delete-account',
+  },
+};
 
 export default function DeleteAccountPage() {
   return (
@@ -35,7 +46,7 @@ export default function DeleteAccountPage() {
             If you have uninstalled the app or cannot access your account, request full data removal from your registered email address or mention your registered phone number:
           </p>
           <div className="bg-white p-4 rounded-xl border border-[#F2D3A8] text-sm font-mono text-[#240B03]">
-            To: <strong className="text-[#E85D04]">support@mitsadhana.com</strong>
+            To: <strong className="text-[#E85D04]">{SUPPORT_EMAIL}</strong>
             <br />
             Subject: <strong>Account &amp; Data Deletion Request - Mits Sadhana</strong>
             <br />

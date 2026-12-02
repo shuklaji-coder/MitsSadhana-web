@@ -1,4 +1,14 @@
+import type { Metadata } from 'next';
 import { LegalPageShell } from '@/components/LegalPageShell';
+
+export const metadata: Metadata = {
+  title: 'Terms and Conditions',
+  description:
+    'Platform terms governing verified Vedic Pandit bookings, daily 6:00 AM flower subscriptions, and consecrated Samagri delivery on Mits Sadhana.',
+  alternates: {
+    canonical: '/terms',
+  },
+};
 
 export default function TermsConditions() {
   return (
@@ -44,7 +54,7 @@ export default function TermsConditions() {
         <section>
           <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#240B03] mb-3">5. Governing Law</h2>
           <p>
-            These terms shall be governed by and construed in accordance with the laws of India. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts in India.
+            These terms shall be governed by and construed in accordance with the laws of India. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts in Palghar, Maharashtra, India.
           </p>
         </section>
       </div>

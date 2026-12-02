@@ -1,7 +1,17 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Noto_Serif, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { CO_FOUNDERS, CO_FOUNDERS_LINE, FOUNDERS_IMAGE, SITE_URL } from "@/lib/company";
+import {
+  BRAND_NAME,
+  CO_FOUNDERS,
+  CO_FOUNDERS_LINE,
+  CONTACT_EMAIL,
+  FOUNDERS_IMAGE,
+  LEGAL_NAME,
+  PLAY_STORE_URL,
+  SERVICE_AREAS,
+  SITE_URL,
+} from "@/lib/company";
 
 const jakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -22,13 +32,19 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: BRAND_NAME,
+  category: "Lifestyle & Spiritual Services",
   alternates: {
     canonical: "/",
   },
-  title: "Mits Sadhana — Verified Pandits, Fresh Daily Flowers & Pooja Samagri",
-  description: `India's trusted spiritual companion co-founded by ${CO_FOUNDERS_LINE}. Book 100% verified Vedic Pandits, subscribe for fresh puja flowers delivered before 7:30 AM, and get authentic pooja samagri.`,
+  title: {
+    default: "Mits Sadhana — Verified Pandits, 6:00 AM Fresh Flowers & Pooja Samagri",
+    template: "%s | Mits Sadhana",
+  },
+  description: `India's trusted spiritual companion co-founded by ${CO_FOUNDERS_LINE}. Book 100% verified Vedic Pandits with PIN escrow, subscribe for fresh daily puja flowers delivered before 6:00 AM across Vasai-Virar, Palghar & Mumbai, and schedule free Eco Nirmalaya pickup.`,
   keywords: [
     "Mits Sadhana",
+    "MitSadhana",
     "Mits Sadhana Founders",
     "Mits Sadhana Co-Founders",
     "Vivek Diwedi",
@@ -36,19 +52,39 @@ export const metadata: Metadata = {
     "Subash Dubey",
     "Subhash Dubey",
     "Vedic Pandit booking",
+    "Pandit ji booking Vasai Virar",
+    "Pandit booking Palghar Mumbai",
     "daily puja flower subscription",
+    "morning puja flowers 6 AM delivery",
     "pooja samagri delivery",
+    "Eco Nirmalaya pickup",
+    "puja flower recycling",
+    "Griha Pravesh Pandit booking",
+    "Satyanarayan Katha Pandit",
   ],
   authors: CO_FOUNDERS.map((founder) => ({ name: founder.name, url: SITE_URL })),
+  creator: CO_FOUNDERS_LINE,
+  publisher: LEGAL_NAME,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: "/icon.png",
     apple: "/icon.png",
   },
   openGraph: {
-    title: "Mits Sadhana — Verified Pandits, Fresh Daily Flowers & Pooja Samagri",
-    description: `Doorstep Vedic Pandits & fresh flower subscription before 7:30 AM every morning. Co-founded by ${CO_FOUNDERS_LINE}.`,
+    title: "Mits Sadhana — Verified Pandits, 6:00 AM Fresh Flowers & Pooja Samagri",
+    description: `Doorstep verified Vedic Pandits, 6:00 AM fresh daily puja flower subscriptions, and free Eco Nirmalaya recycling. Co-founded by ${CO_FOUNDERS_LINE}.`,
     url: SITE_URL,
-    siteName: "Mits Sadhana",
+    siteName: BRAND_NAME,
     images: [
       {
         url: FOUNDERS_IMAGE.src,
@@ -60,7 +96,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 512,
         height: 512,
-        alt: "Mits Sadhana",
+        alt: "Mits Sadhana Logo",
       },
     ],
     locale: "en_IN",
@@ -68,8 +104,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mits Sadhana — Verified Pandits, Fresh Daily Flowers & Pooja Samagri",
-    description: `Doorstep Vedic Pandits & fresh flower subscription before 7:30 AM. Co-founded by ${CO_FOUNDERS_LINE}.`,
+    title: "Mits Sadhana — Verified Pandits, 6:00 AM Fresh Flowers & Pooja Samagri",
+    description: `Doorstep Vedic Pandits & fresh flower subscription before 6:00 AM across Vasai-Virar, Palghar & Mumbai. Co-founded by ${CO_FOUNDERS_LINE}.`,
     images: [FOUNDERS_IMAGE.src, "/og-image.png"],
   },
 };
@@ -94,15 +130,24 @@ const organizationSchema = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "Mits Sadhana",
-      legalName: "Mits Sadhana Services Pvt. Ltd.",
+      name: BRAND_NAME,
+      legalName: LEGAL_NAME,
       alternateName: ["MitSadhana", "MitSadhana Spiritual Services"],
       url: SITE_URL,
       logo: `${SITE_URL}/icon.png`,
       image: { "@id": `${SITE_URL}/#founders-photo` },
-      description: `Mits Sadhana is India's trusted spiritual services platform offering verified Vedic Pandit bookings, fresh daily puja flower subscriptions, and authentic pooja samagri, co-founded by ${CO_FOUNDERS_LINE}.`,
-      email: "contact@mitsadhana.com",
+      description: `Mits Sadhana is India's trusted spiritual services platform offering verified Vedic Pandit bookings, fresh daily puja flower subscriptions delivered before 6:00 AM, authentic pooja samagri, and free Eco Nirmalaya recycling, co-founded by ${CO_FOUNDERS_LINE}.`,
+      email: CONTACT_EMAIL,
       telephone: "+91-9580849709",
+      areaServed: [...SERVICE_AREAS],
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+91-9580849709",
+        contactType: "customer support",
+        email: CONTACT_EMAIL,
+        areaServed: "IN",
+        availableLanguage: ["English", "Hindi", "Marathi"],
+      },
       address: {
         "@type": "PostalAddress",
         streetAddress: "Vasai East",
@@ -122,17 +167,53 @@ const organizationSchema = {
       })),
     },
     {
+      "@type": "LocalBusiness",
+      "@id": `${SITE_URL}/#localbusiness`,
+      name: BRAND_NAME,
+      url: SITE_URL,
+      image: `${SITE_URL}/icon.png`,
+      telephone: "+91-9580849709",
+      email: CONTACT_EMAIL,
+      priceRange: "₹₹",
+      areaServed: ["Vasai-Virar", "Palghar", "Mumbai Metropolitan Region"],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Vasai East",
+        addressLocality: "Palghar",
+        addressRegion: "Maharashtra",
+        postalCode: "401208",
+        addressCountry: "IN",
+      },
+      parentOrganization: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": `${SITE_URL}/#mobile-app`,
+      name: BRAND_NAME,
+      operatingSystem: "ANDROID",
+      applicationCategory: "LifestyleApplication",
+      downloadUrl: PLAY_STORE_URL,
+      installUrl: PLAY_STORE_URL,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "INR",
+      },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      name: "Mits Sadhana",
+      name: BRAND_NAME,
       url: SITE_URL,
+      inLanguage: "en-IN",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
       "@type": "WebPage",
       "@id": `${SITE_URL}/#webpage`,
       url: SITE_URL,
-      name: "Mits Sadhana — Founders & Spiritual Services",
+      name: "Mits Sadhana — Verified Pandits, Fresh Daily Flowers & Co-Founders",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#organization` },
       primaryImageOfPage: { "@id": `${SITE_URL}/#founders-photo` },
