@@ -13,25 +13,25 @@ export function ShlokaMarquee() {
   return (
     <div
       aria-label="Sacred Sanskrit Om Mantras"
-      className="relative overflow-hidden bg-gradient-to-r from-[#1D0902] via-[#311104] to-[#1D0902] border-y border-[#FFD166]/35 py-3.5 select-none"
+      className="relative overflow-hidden bg-gradient-to-r from-[#7D2703] via-[#B84205] to-[#7D2703] border-y border-[#FFD166]/45 py-3.5 select-none"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#1D0902] to-transparent z-10"
+        className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#7D2703] to-transparent z-10"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#1D0902] to-transparent z-10"
+        className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#7D2703] to-transparent z-10"
       />
       <div className="animate-shloka-marquee">
         {items.map((mantra, idx) => (
           <div key={`${mantra}-${idx}`} className="inline-flex items-center gap-6 px-4 whitespace-nowrap">
-            <span className="font-serif text-xs sm:text-sm font-semibold tracking-wide text-[#FFD166]">
+            <span className="font-serif text-xs sm:text-sm font-semibold tracking-wide text-[#FFF4D6]">
               {mantra}
             </span>
             <span
               aria-hidden="true"
-              className="animate-diya-pulse font-serif text-sm font-bold text-[#FF8C1A] drop-shadow-[0_0_8px_#FF6B00]"
+              className="animate-diya-pulse font-serif text-sm font-bold text-[#FFD166] drop-shadow-[0_0_8px_#FFD166]"
             >
               ॐ
             </span>

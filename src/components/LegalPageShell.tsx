@@ -23,7 +23,7 @@ export function LegalPageShell({
     <div className="min-h-screen flex flex-col bg-[#FFF8EE] text-[#1F0E04]">
       <SiteHeader />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#240B03] via-[#3A1204] to-[#5E1E04] text-white py-14 px-6 border-b border-[#FFD166]/35">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#7D2703] via-[#B84205] to-[#D95409] text-white py-14 px-6 border-b border-[#FFD166]/45">
         <SacredEmbers />
         <div
           aria-hidden="true"

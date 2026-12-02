@@ -3,8 +3,8 @@
 :root {
   --background: #fff8ee;
   --foreground: #1f0e04;
-  --saffron-core: #ff6b00;
-  --saffron-deep: #240b03;
+  --saffron-core: #c84b07;
+  --saffron-deep: #7d2703;
   --saffron-amber: #f59e0b;
   --temple-gold: #ffd166;
 }
@@ -188,7 +188,7 @@ body {
 }
 
 .text-saffron-shimmer {
-  background: linear-gradient(120deg, #ffd166 0%, #ff8c1a 32%, #fff3d1 50%, #ff6b00 72%, #ffd166 100%);
+  background: linear-gradient(120deg, #ffffff 0%, #ffe8a3 32%, #ffffff 50%, #ffd166 72%, #fff8e6 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;

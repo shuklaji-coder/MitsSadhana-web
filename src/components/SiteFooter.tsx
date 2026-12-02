@@ -13,11 +13,11 @@ import { RevealOnScroll } from '@/components/RevealOnScroll';
 
 export function SiteFooter() {
   return (
-    <footer className="bg-gradient-to-b from-[#240B03] via-[#1A0702] to-[#110401] text-white border-t border-[#FFD166]/35 pt-16 pb-10 px-6 md:px-8">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#FFD166]/15">
+    <footer className="bg-gradient-to-b from-[#8A2C04] via-[#661E02] to-[#421201] text-white border-t border-[#FFD166]/45 pt-16 pb-10 px-6 md:px-8">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#FFD166]/20">
         <RevealOnScroll delayMs={0}>
           <div className="flex items-center gap-3 mb-4 group">
-            <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#FFD166]/55 bg-[#3B1304] shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
+            <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#FFD166]/65 bg-[#9E3505] shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
               <Image src="/icon.png" alt="Mits Sadhana" width={40} height={40} className="w-full h-full object-cover" />
             </div>
             <div>

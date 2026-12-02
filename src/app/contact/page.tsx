@@ -25,7 +25,7 @@ export default function ContactUs() {
     <div className="min-h-screen flex flex-col bg-[#FFF8EE] text-[#1F0E04]">
       <SiteHeader />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#240B03] via-[#3A1204] to-[#5E1E04] text-white py-16 px-6 border-b border-[#FFD166]/35 text-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#7D2703] via-[#B84205] to-[#D95409] text-white py-16 px-6 border-b border-[#FFD166]/45 text-center">
         <SacredEmbers />
         <div
           aria-hidden="true"
@@ -118,7 +118,7 @@ export default function ContactUs() {
         </RevealOnScroll>
 
         <RevealOnScroll direction="up">
-          <div className="animate-temple-glow p-9 sm:p-10 rounded-3xl bg-gradient-to-br from-[#240B03] to-[#3A1204] text-white border border-[#FFD166]/40 flex flex-col items-center text-center">
+          <div className="animate-temple-glow p-9 sm:p-10 rounded-3xl bg-gradient-to-br from-[#8A2C04] via-[#B84205] to-[#7D2703] text-white border border-[#FFD166]/45 flex flex-col items-center text-center">
             <div className="animate-float-3d w-14 h-14 bg-[#FF6B00]/20 border border-[#FFD166]/45 text-[#FFD166] rounded-2xl flex items-center justify-center mb-4">
               <MapPinIcon className="w-6 h-6" />
             </div>

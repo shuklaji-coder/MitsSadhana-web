@@ -13,10 +13,10 @@ export function FoundersPortrait({ priority = false, className = '' }: FoundersP
   return (
     <TiltCard3D glowVariant="dark" maxTilt={4} className="rounded-[2rem]">
       <figure
-        className={`group animate-temple-glow overflow-hidden rounded-[2rem] border border-[#FFD166]/55 bg-[#240B03] shadow-2xl shadow-[#FF6B00]/15 ${className}`.trim()}
+        className={`group animate-temple-glow overflow-hidden rounded-[2rem] border border-[#FFD166]/60 bg-[#8A2C04] shadow-2xl shadow-[#FF6B00]/20 ${className}`.trim()}
       >
-        <div className="p-2 sm:p-3 bg-gradient-to-br from-[#FFD166]/35 via-[#3B1304] to-[#FF6B00]/35">
-          <div className="relative overflow-hidden rounded-2xl border border-[#FFD166]/25">
+        <div className="p-2 sm:p-3 bg-gradient-to-br from-[#FFD166]/45 via-[#B84205] to-[#FFD166]/40">
+          <div className="relative overflow-hidden rounded-2xl border border-[#FFD166]/35">
             <Image
               src={FOUNDERS_IMAGE.src}
               alt={FOUNDERS_IMAGE.alt}
@@ -33,7 +33,7 @@ export function FoundersPortrait({ priority = false, className = '' }: FoundersP
             />
           </div>
         </div>
-        <figcaption className="px-6 py-4 text-center text-xs sm:text-sm font-medium text-[#FFD166] bg-[#1E0802] border-t border-[#FFD166]/25">
+        <figcaption className="px-6 py-4 text-center text-xs sm:text-sm font-medium text-[#FFF4D6] bg-[#732303] border-t border-[#FFD166]/30">
           {FOUNDERS_IMAGE.caption}
         </figcaption>
       </figure>

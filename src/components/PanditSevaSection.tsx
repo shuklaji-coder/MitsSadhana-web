@@ -230,9 +230,9 @@ export function PanditSevaSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch mb-14">
           {/* Left: 3D Havan Kund & Living Agni Stage */}
           <RevealOnScroll direction="left" className="lg:col-span-5 flex">
-            <div className="animate-temple-glow relative w-full rounded-[2rem] bg-gradient-to-br from-[#190702] via-[#341003] to-[#240B03] text-white border border-[#FFD166]/40 overflow-hidden p-6 flex flex-col justify-between">
+            <div className="animate-temple-glow relative w-full rounded-[2rem] bg-gradient-to-br from-[#7D2703] via-[#B84205] to-[#8C2D05] text-white border border-[#FFD166]/45 overflow-hidden p-6 flex flex-col justify-between">
               <div className="flex items-center justify-between gap-2 relative z-10">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-[#FF6B00]/25 text-[#FFD166] border border-[#FFD166]/40 px-3 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-[#5A1A02]/45 text-[#FFEBB8] border border-[#FFD166]/45 px-3 py-1 rounded-full">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   Acharyas Available
                 </span>
@@ -264,8 +264,8 @@ export function PanditSevaSection() {
               {ACHARYA_LINEAGES.map((acharya, idx) => (
                 <RevealOnScroll key={acharya.id} delayMs={idx * 80} className="flex">
                   <TiltCard3D glowVariant="dark" maxTilt={7} className="w-full rounded-3xl flex">
-                    <article className="w-full rounded-3xl bg-[#240B03] border border-[#FFD166]/35 overflow-hidden shadow-lg flex flex-col justify-between group">
-                      <div className="relative aspect-[4/3.6] overflow-hidden bg-[#1A0702]">
+                    <article className="w-full rounded-3xl bg-[#8A2C04] border border-[#FFD166]/45 overflow-hidden shadow-lg flex flex-col justify-between group">
+                      <div className="relative aspect-[4/3.6] overflow-hidden bg-[#6E2102]">
                         <Image
                           src={acharya.image}
                           alt={acharya.alt}
@@ -275,7 +275,7 @@ export function PanditSevaSection() {
                         />
                         <div
                           aria-hidden="true"
-                          className="absolute inset-0 bg-gradient-to-t from-[#240B03] via-transparent to-[#160602]/40"
+                          className="absolute inset-0 bg-gradient-to-t from-[#8A2C04] via-transparent to-[#5A1A02]/35"
                         />
                         <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-emerald-950/85 backdrop-blur-sm text-emerald-300 border border-emerald-400/40 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
                           <CheckCircleIcon className="w-3 h-3 text-emerald-400" />
@@ -285,18 +285,18 @@ export function PanditSevaSection() {
 
                       <div className="p-4 text-white flex-1 flex flex-col justify-between">
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-[#FF8C1A]">
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-[#FFE099]">
                             {acharya.badge}
                           </span>
-                          <h3 className="font-serif text-base font-bold text-[#FFD166] mt-0.5 leading-snug">
+                          <h3 className="font-serif text-base font-bold text-[#FFF4D6] mt-0.5 leading-snug">
                             {acharya.title}
                           </h3>
-                          <p className="text-[11px] text-amber-100/80 mt-1.5 leading-relaxed">
+                          <p className="text-[11px] text-amber-50/85 mt-1.5 leading-relaxed">
                             {acharya.specialties}
                           </p>
                         </div>
 
-                        <div className="mt-3 pt-2.5 border-t border-[#FFD166]/15 flex items-center justify-between gap-2 text-[10px] text-amber-100/70">
+                        <div className="mt-3 pt-2.5 border-t border-[#FFD166]/20 flex items-center justify-between gap-2 text-[10px] text-amber-50/80">
                           <span>{acharya.languages}</span>
                           <span className="font-semibold text-[#FFD166]">{acharya.experience}</span>
                         </div>
@@ -351,7 +351,7 @@ export function PanditSevaSection() {
                     onClick={() => setSelectedLang(lang)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                       selectedLang === lang
-                        ? 'bg-[#240B03] text-[#FFD166] shadow-xs'
+                        ? 'bg-[#9A3405] text-[#FFF4D6] shadow-xs'
                         : 'text-[#5E3A22] hover:text-[#240B03]'
                     }`}
                   >
@@ -428,8 +428,8 @@ export function PanditSevaSection() {
                     <article
                       className={`group w-full rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 ${
                         puja.featured
-                          ? 'animate-temple-glow bg-gradient-to-b from-[#2B0E03] via-[#3A1204] to-[#1D0802] text-white border-2 border-[#FFD166]'
-                          : 'bg-[#FFFDF9] text-[#1F0E04] border border-[#F2D3A8] hover:border-[#FF8C1A]/70 shadow-xs'
+                          ? 'animate-temple-glow bg-gradient-to-b from-[#8A2C04] via-[#C44907] to-[#983204] text-white border-2 border-[#FFD166]'
+                          : 'bg-[#FFFDF9] text-[#1F0E04] border border-[#F2D3A8] hover:border-[#C84B07]/70 shadow-xs'
                       }`}
                     >
                       <div>
@@ -437,7 +437,7 @@ export function PanditSevaSection() {
                           <span
                             className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
                               puja.featured
-                                ? 'bg-[#FF6B00]/25 text-[#FFD166] border border-[#FFD166]/35'
+                                ? 'bg-[#5A1A02]/45 text-[#FFEBB8] border border-[#FFD166]/45'
                                 : 'bg-[#FFF3DE] text-[#9A3412]'
                             }`}
                           >
@@ -445,10 +445,10 @@ export function PanditSevaSection() {
                           </span>
                           <span
                             className={`inline-flex items-center gap-1 text-[11px] font-semibold ${
-                              puja.featured ? 'text-amber-100/80' : 'text-[#7C5638]'
+                              puja.featured ? 'text-amber-50/90' : 'text-[#7C5638]'
                             }`}
                           >
-                            <ClockIcon className="w-3.5 h-3.5 text-[#FF8C1A]" />
+                            <ClockIcon className={`w-3.5 h-3.5 ${puja.featured ? 'text-[#FFD166]' : 'text-[#FF8C1A]'}`} />
                             {puja.duration}
                           </span>
                         </div>
@@ -456,11 +456,11 @@ export function PanditSevaSection() {
                         <h4 className={`font-serif text-xl font-bold ${puja.featured ? 'text-white' : 'text-[#240B03]'}`}>
                           {puja.title}
                         </h4>
-                        <p className={`text-xs font-medium mt-0.5 ${puja.featured ? 'text-[#FFD166]/90' : 'text-[#C2410C]'}`}>
+                        <p className={`text-xs font-medium mt-0.5 ${puja.featured ? 'text-[#FFE099]' : 'text-[#C2410C]'}`}>
                           {puja.sanskritSub}
                         </p>
 
-                        <p className={`text-xs leading-relaxed mt-3 ${puja.featured ? 'text-amber-100/80' : 'text-[#5E3A22]'}`}>
+                        <p className={`text-xs leading-relaxed mt-3 ${puja.featured ? 'text-amber-50/90' : 'text-[#5E3A22]'}`}>
                           {puja.description}
                         </p>
                       </div>
@@ -468,14 +468,14 @@ export function PanditSevaSection() {
                       <div className="mt-5 pt-4 border-t border-current/15">
                         <div className="flex items-baseline justify-between gap-2 mb-4">
                           <div key={`${puja.id}-${includeSamagri}`} className="animate-pop-in">
-                            <span className={`text-2xl font-extrabold ${puja.featured ? 'text-[#FFD166]' : 'text-[#240B03]'}`}>
+                            <span className={`text-2xl font-extrabold ${puja.featured ? 'text-[#FFF4D6]' : 'text-[#240B03]'}`}>
                               ₹{total.toLocaleString('en-IN')}
                             </span>
-                            <span className={`text-[11px] ml-1.5 ${puja.featured ? 'text-amber-100/70' : 'text-[#6E492D]'}`}>
+                            <span className={`text-[11px] ml-1.5 ${puja.featured ? 'text-amber-50/80' : 'text-[#6E492D]'}`}>
                               {includeSamagri ? 'w/ Samagri' : 'Dakshina only'}
                             </span>
                           </div>
-                          <span className={`text-[10px] font-semibold ${puja.featured ? 'text-amber-200/75' : 'text-[#8B5E3C]'}`}>
+                          <span className={`text-[10px] font-semibold ${puja.featured ? 'text-amber-100/85' : 'text-[#8B5E3C]'}`}>
                             {includeSamagri
                               ? `₹${puja.dakshina.toLocaleString('en-IN')} + ₹${puja.samagriAddOn} Kit`
                               : 'Samagri optional'}
@@ -489,8 +489,8 @@ export function PanditSevaSection() {
                             rel="noopener noreferrer"
                             className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all duration-200 hover:-translate-y-0.5 ${
                               puja.featured
-                                ? 'btn-saffron-shine bg-gradient-to-r from-[#FF6B00] via-[#FF8C1A] to-[#FFB703] text-[#1A0702] hover:opacity-95'
-                                : 'bg-[#240B03] text-[#FFD166] hover:bg-[#3A1204]'
+                                ? 'btn-saffron-shine bg-gradient-to-r from-[#FFF9F0] via-[#FFE9B3] to-[#FFD166] text-[#5C1B02] hover:opacity-95'
+                                : 'bg-[#9A3405] text-[#FFF4D6] hover:bg-[#7D2703]'
                             }`}
                           >
                             <PlayStoreIcon className="w-3.5 h-3.5" />
@@ -503,11 +503,11 @@ export function PanditSevaSection() {
                             rel="noopener noreferrer"
                             className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all duration-200 hover:-translate-y-0.5 ${
                               puja.featured
-                                ? 'bg-white/10 text-white border-[#FFD166]/40 hover:bg-white/20'
-                                : 'bg-[#FFF8EE] text-[#9A3412] border-[#F2D3A8] hover:border-[#FF6B00]'
+                                ? 'bg-[#5A1A02]/35 text-white border-[#FFD166]/50 hover:bg-[#5A1A02]/55'
+                                : 'bg-[#FFF8EE] text-[#9A3412] border-[#F2D3A8] hover:border-[#C84B07]'
                             }`}
                           >
-                            <WhatsAppIcon className="w-3.5 h-3.5 text-[#16A34A]" />
+                            <WhatsAppIcon className={`w-3.5 h-3.5 ${puja.featured ? 'text-[#4ADE80]' : 'text-[#16A34A]'}`} />
                             <span>Muhurat</span>
                           </a>
                         </div>
@@ -522,7 +522,7 @@ export function PanditSevaSection() {
 
         {/* Pandit Partner Onboarding Banner */}
         <RevealOnScroll delayMs={120} className="mt-8">
-          <div className="rounded-3xl bg-gradient-to-r from-[#240B03] via-[#3D1405] to-[#240B03] border border-[#FFD166]/35 p-6 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-6 text-white shadow-lg">
+          <div className="rounded-3xl bg-gradient-to-r from-[#7D2703] via-[#BA4406] to-[#7D2703] border border-[#FFD166]/45 p-6 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-6 text-white shadow-lg">
             <div className="flex items-center gap-4 text-center md:text-left">
               <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-[#FFD166]/60 shrink-0 hidden sm:block">
                 <Image
@@ -534,13 +534,13 @@ export function PanditSevaSection() {
                 />
               </div>
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#FF8C1A]">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#FFE099]">
                   Pandit Ji Partner Portal
                 </span>
-                <h4 className="font-serif text-lg sm:text-xl font-bold text-[#FFD166]">
+                <h4 className="font-serif text-lg sm:text-xl font-bold text-[#FFF4D6]">
                   Are you a Vedic Scholar or Karmakand Purohit?
                 </h4>
-                <p className="text-xs text-amber-100/80 mt-0.5">
+                <p className="text-xs text-amber-50/90 mt-0.5">
                   Set your own Puja Dakshina, manage your Muhurat calendar, and receive direct Razorpay escrow payouts.
                 </p>
               </div>
@@ -552,7 +552,7 @@ export function PanditSevaSection() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-saffron-shine group inline-flex items-center gap-2 bg-gradient-to-r from-[#FF6B00] to-[#FFB703] hover:from-[#E85D04] hover:to-[#FF6B00] text-[#1A0702] px-6 py-3 rounded-2xl font-extrabold text-sm shrink-0 shadow-md transition-all duration-300 hover:-translate-y-0.5"
+              className="btn-saffron-shine group inline-flex items-center gap-2 bg-gradient-to-r from-[#FFF9F0] via-[#FFE9B3] to-[#FFD166] hover:from-white hover:to-[#FFE294] text-[#5C1B02] px-6 py-3 rounded-2xl font-extrabold text-sm shrink-0 shadow-md transition-all duration-300 hover:-translate-y-0.5"
             >
               <span>Join as Verified Pandit</span>
               <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
