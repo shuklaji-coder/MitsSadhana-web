@@ -3,6 +3,7 @@
 import type { KeyboardEvent } from 'react';
 import { useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
+import { AnimatePresence, motion } from 'framer-motion';
 import { buildWhatsAppUrl, PLAY_STORE_URL } from '@/lib/company';
 import { TiltCard3D } from '@/components/TiltCard3D';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
@@ -393,17 +394,26 @@ export function EcoNirmalayaSection() {
                 {ECO_STAGES.map((stage) => {
                   const isActive = activeStage === stage.id;
                   return (
-                    <button
+                    <motion.button
                       key={stage.id}
                       type="button"
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.97 }}
                       onClick={() => jumpToStage(stage.id)}
-                      className={`text-left rounded-xl px-3 py-2.5 transition-all duration-300 cursor-pointer border flex items-center gap-2.5 ${
+                      className={`relative text-left rounded-xl px-3 py-2.5 transition-colors duration-200 cursor-pointer border flex items-center gap-2.5 overflow-hidden ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#FF6B00]/30 to-emerald-500/25 border-[#FFD166] text-white shadow-md -translate-y-0.5'
-                          : 'bg-white/5 border-white/10 text-amber-100/75 hover:bg-white/10 hover:-translate-y-0.5'
+                          ? 'border-[#FFD166] text-white shadow-md'
+                          : 'bg-white/5 border-white/10 text-amber-100/75 hover:bg-white/10'
                       }`}
                     >
-                      <div className="relative w-9 h-9 rounded-lg overflow-hidden border border-[#FFD166]/45 shrink-0 bg-[#6E2102]">
+                      {isActive && (
+                        <motion.span
+                          layoutId="eco-stage-pill"
+                          transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                          className="absolute inset-0 bg-gradient-to-r from-[#FF6B00]/35 to-emerald-500/30"
+                        />
+                      )}
+                      <div className="relative z-10 w-9 h-9 rounded-lg overflow-hidden border border-[#FFD166]/45 shrink-0 bg-[#6E2102]">
                         <Image
                           src={stage.image}
                           alt={stage.title}
@@ -413,11 +423,11 @@ export function EcoNirmalayaSection() {
                           className="object-cover"
                         />
                       </div>
-                      <div className="min-w-0">
+                      <div className="relative z-10 min-w-0">
                         <span className="block text-xs font-bold text-[#FFD166] truncate">{stage.label}</span>
                         <span className="block text-[10px] text-amber-100/75 mt-0.5 truncate">{stage.sublabel}</span>
                       </div>
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -452,19 +462,33 @@ export function EcoNirmalayaSection() {
                       {SACRED_MATERIALS.map((item) => {
                         const selected = selectedMaterials.includes(item.label);
                         return (
-                          <button
+                          <motion.button
                             key={item.id}
                             type="button"
+                            whileTap={{ scale: 0.94 }}
+                            whileHover={{ y: -1 }}
                             onClick={() => toggleMaterial(item.label)}
-                            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border transition-all duration-200 active:scale-95 cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border transition-colors duration-200 cursor-pointer ${
                               selected
                                 ? 'bg-[#FFF3DE] border-[#FF6B00] text-[#9A3412] shadow-xs'
                                 : 'bg-white border-[#EED9BD] text-[#5E3A22] hover:border-[#FF8C1A]'
                             }`}
                           >
-                            {selected && <CheckCircleIcon className="animate-pop-in w-3.5 h-3.5 text-[#E85D04]" />}
+                            <AnimatePresence initial={false}>
+                              {selected && (
+                                <motion.span
+                                  initial={{ scale: 0, width: 0, opacity: 0 }}
+                                  animate={{ scale: 1, width: 'auto', opacity: 1 }}
+                                  exit={{ scale: 0, width: 0, opacity: 0 }}
+                                  transition={{ type: 'spring', stiffness: 450, damping: 24 }}
+                                  className="inline-flex overflow-hidden"
+                                >
+                                  <CheckCircleIcon className="w-3.5 h-3.5 text-[#E85D04]" />
+                                </motion.span>
+                              )}
+                            </AnimatePresence>
                             <span>{item.label}</span>
-                          </button>
+                          </motion.button>
                         );
                       })}
                     </div>
@@ -480,21 +504,29 @@ export function EcoNirmalayaSection() {
                         const value = `${q.label} (${q.note})`;
                         const selected = selectedQty === value;
                         return (
-                          <button
+                          <motion.button
                             key={q.id}
                             type="button"
+                            whileTap={{ scale: 0.96 }}
                             onClick={() => setSelectedQty(value)}
-                            className={`rounded-xl border px-3 py-2.5 text-center transition-all cursor-pointer ${
+                            className={`relative rounded-xl border px-3 py-2.5 text-center transition-colors cursor-pointer overflow-hidden ${
                               selected
-                                ? 'bg-[#9A3405] border-[#9A3405] text-[#FFF4D6] shadow-sm'
+                                ? 'border-[#9A3405] text-[#FFF4D6] shadow-sm'
                                 : 'bg-[#FFFBF4] border-[#F2D3A8] text-[#4A2511] hover:border-[#C84B07]'
                             }`}
                           >
-                            <span className="block text-xs font-bold">{q.label}</span>
-                            <span className={`block text-[10px] mt-0.5 ${selected ? 'text-amber-100/80' : 'text-[#7C5638]'}`}>
+                            {selected && (
+                              <motion.span
+                                layoutId="eco-qty-pill"
+                                transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                                className="absolute inset-0 bg-[#9A3405]"
+                              />
+                            )}
+                            <span className="relative z-10 block text-xs font-bold">{q.label}</span>
+                            <span className={`relative z-10 block text-[10px] mt-0.5 ${selected ? 'text-amber-100/80' : 'text-[#7C5638]'}`}>
                               {q.note}
                             </span>
-                          </button>
+                          </motion.button>
                         );
                       })}
                     </div>
@@ -509,18 +541,26 @@ export function EcoNirmalayaSection() {
                       {TIME_SLOTS.map((slot) => {
                         const selected = selectedSlot === slot;
                         return (
-                          <button
+                          <motion.button
                             key={slot}
                             type="button"
+                            whileTap={{ scale: 0.96 }}
                             onClick={() => setSelectedSlot(slot)}
-                            className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                            className={`relative rounded-xl border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer overflow-hidden ${
                               selected
-                                ? 'bg-[#FFF3DE] border-[#FF6B00] text-[#9A3412]'
+                                ? 'border-[#FF6B00] text-[#9A3412]'
                                 : 'bg-white border-[#EED9BD] text-[#5E3A22] hover:border-[#FF8C1A]'
                             }`}
                           >
-                            {slot}
-                          </button>
+                            {selected && (
+                              <motion.span
+                                layoutId="eco-slot-pill"
+                                transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                                className="absolute inset-0 bg-[#FFF3DE]"
+                              />
+                            )}
+                            <span className="relative z-10">{slot}</span>
+                          </motion.button>
                         );
                       })}
                     </div>

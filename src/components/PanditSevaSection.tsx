@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { AnimatePresence, motion } from 'framer-motion';
 import { buildWhatsAppUrl, PLAY_STORE_URL } from '@/lib/company';
 import { PanditHavanCanvas3D } from '@/components/PanditHavanCanvas3D';
 import { TiltCard3D } from '@/components/TiltCard3D';
@@ -343,47 +344,56 @@ export function PanditSevaSection() {
 
             {/* Controls: Language Pills + Samagri Toggle */}
             <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-1.5 bg-[#FFF8EE] border border-[#F2D3A8] rounded-xl p-1">
-                {LANGUAGES.map((lang) => (
-                  <button
-                    key={lang}
-                    type="button"
-                    onClick={() => setSelectedLang(lang)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                      selectedLang === lang
-                        ? 'bg-[#9A3405] text-[#FFF4D6] shadow-xs'
-                        : 'text-[#5E3A22] hover:text-[#240B03]'
-                    }`}
-                  >
-                    {lang}
-                  </button>
-                ))}
+              <div className="flex items-center gap-1 bg-[#FFF8EE] border border-[#F2D3A8] rounded-xl p-1">
+                {LANGUAGES.map((lang) => {
+                  const isLangActive = selectedLang === lang;
+                  return (
+                    <button
+                      key={lang}
+                      type="button"
+                      onClick={() => setSelectedLang(lang)}
+                      className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                        isLangActive ? 'text-[#FFF4D6]' : 'text-[#5E3A22] hover:text-[#240B03]'
+                      }`}
+                    >
+                      {isLangActive && (
+                        <motion.span
+                          layoutId="pandit-lang-pill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                          className="absolute inset-0 rounded-lg bg-[#9A3405] shadow-xs"
+                        />
+                      )}
+                      <span className="relative z-10">{lang}</span>
+                    </button>
+                  );
+                })}
               </div>
 
-              <button
+              <motion.button
                 type="button"
                 role="switch"
                 aria-checked={includeSamagri}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => setIncludeSamagri((prev) => !prev)}
-                className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
                   includeSamagri
                     ? 'bg-[#FFF3DE] border-[#FF6B00] text-[#9A3412]'
                     : 'bg-white border-[#E5D3BC] text-[#5E3A22]'
                 }`}
               >
                 <span
-                  className={`relative inline-flex w-9 h-5 rounded-full transition-colors ${
-                    includeSamagri ? 'bg-[#FF6B00]' : 'bg-[#D6C2AA]'
+                  className={`relative inline-flex w-9 h-5 rounded-full transition-colors items-center px-[3px] ${
+                    includeSamagri ? 'bg-[#FF6B00] justify-end' : 'bg-[#D6C2AA] justify-start'
                   }`}
                 >
-                  <span
-                    className={`inline-block w-3.5 h-3.5 rounded-full bg-white shadow-xs transform transition-transform mt-[3px] ${
-                      includeSamagri ? 'translate-x-[18px]' : 'translate-x-[3px]'
-                    }`}
+                  <motion.span
+                    layout
+                    transition={{ type: 'spring', stiffness: 520, damping: 32 }}
+                    className="inline-block w-3.5 h-3.5 rounded-full bg-white shadow-xs"
                   />
                 </span>
                 <span>Include Pure Puja Samagri</span>
-              </button>
+              </motion.button>
             </div>
           </div>
 
@@ -392,24 +402,33 @@ export function PanditSevaSection() {
             {CATEGORY_TABS.map((tab) => {
               const active = activeCategory === tab.id;
               return (
-                <button
+                <motion.button
                   key={tab.id}
                   type="button"
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => setActiveCategory(tab.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                  className={`relative px-4 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-gradient-to-r from-[#FF6B00] to-[#E85D04] text-white border-[#E85D04] shadow-sm shadow-orange-500/20'
+                      ? 'text-white border-[#E85D04]'
                       : 'bg-[#FFFBF4] text-[#5E3A22] border-[#F2D3A8] hover:border-[#FF8C1A]'
                   }`}
                 >
-                  {tab.label}
-                </button>
+                  {active && (
+                    <motion.span
+                      layoutId="pandit-category-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#FF6B00] to-[#E85D04] shadow-sm shadow-orange-500/20"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </motion.button>
               );
             })}
           </div>
 
           {/* 3D Interactive Ritual Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <AnimatePresence mode="popLayout">
             {visiblePujas.map((puja, idx) => {
               const total = includeSamagri ? puja.dakshina + puja.samagriAddOn : puja.dakshina;
               const muhuratHref = buildWhatsAppUrl(
@@ -419,10 +438,18 @@ export function PanditSevaSection() {
               );
 
               return (
-                <div
-                  key={`${activeCategory}-${puja.id}`}
-                  style={{ animationDelay: `${idx * 65}ms` }}
-                  className="animate-card-enter flex"
+                <motion.div
+                  key={puja.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, y: -12 }}
+                  transition={{
+                    duration: 0.34,
+                    delay: idx * 0.04,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="flex"
                 >
                   <TiltCard3D glowVariant={puja.featured ? 'dark' : 'light'} maxTilt={6} className="w-full rounded-3xl flex">
                     <article
@@ -467,14 +494,19 @@ export function PanditSevaSection() {
 
                       <div className="mt-5 pt-4 border-t border-current/15">
                         <div className="flex items-baseline justify-between gap-2 mb-4">
-                          <div key={`${puja.id}-${includeSamagri}`} className="animate-pop-in">
+                          <motion.div
+                            key={`${puja.id}-${total}`}
+                            initial={{ opacity: 0.4, scale: 0.9, y: 4 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                          >
                             <span className={`text-2xl font-extrabold ${puja.featured ? 'text-[#FFF4D6]' : 'text-[#240B03]'}`}>
                               ₹{total.toLocaleString('en-IN')}
                             </span>
                             <span className={`text-[11px] ml-1.5 ${puja.featured ? 'text-amber-50/80' : 'text-[#6E492D]'}`}>
                               {includeSamagri ? 'w/ Samagri' : 'Dakshina only'}
                             </span>
-                          </div>
+                          </motion.div>
                           <span className={`text-[10px] font-semibold ${puja.featured ? 'text-amber-100/85' : 'text-[#8B5E3C]'}`}>
                             {includeSamagri
                               ? `₹${puja.dakshina.toLocaleString('en-IN')} + ₹${puja.samagriAddOn} Kit`
@@ -514,10 +546,11 @@ export function PanditSevaSection() {
                       </div>
                     </article>
                   </TiltCard3D>
-                </div>
+                </motion.div>
               );
             })}
-          </div>
+            </AnimatePresence>
+          </motion.div>
         </RevealOnScroll>
 
         {/* Pandit Partner Onboarding Banner */}

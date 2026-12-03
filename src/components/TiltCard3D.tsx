@@ -1,6 +1,13 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'framer-motion';
 
 interface TiltCard3DProps {
   children: React.ReactNode;
@@ -9,7 +16,9 @@ interface TiltCard3DProps {
   glowVariant?: 'light' | 'saffron' | 'dark';
 }
 
-/** Hardware-accelerated 3D cursor-perspective card with dynamic saffron specular light sheen. */
+const TILT_SPRING = { stiffness: 260, damping: 22, mass: 0.6 };
+
+/** Framer Motion spring-physics 3D perspective card with cursor-tracked saffron specular sheen. */
 export function TiltCard3D({
   children,
   className = '',
@@ -17,71 +26,72 @@ export function TiltCard3D({
   glowVariant = 'light',
 }: TiltCard3DProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [transform, setTransform] = useState('perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)');
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, opacity: 0 });
-  const [isInteracting, setIsInteracting] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rawScale = useMotionValue(1);
+  const mouseX = useMotionValue(50);
+  const mouseY = useMotionValue(50);
+  const sheenOpacity = useMotionValue(0);
+
+  const rotateX = useSpring(rawRotateX, TILT_SPRING);
+  const rotateY = useSpring(rawRotateY, TILT_SPRING);
+  const scale = useSpring(rawScale, { stiffness: 320, damping: 24 });
+  const opacity = useSpring(sheenOpacity, { stiffness: 240, damping: 26 });
+
+  const sheenGradient = useMotionTemplate`radial-gradient(430px circle at ${mouseX}% ${mouseY}%, ${
+    glowVariant === 'dark'
+      ? 'rgba(255, 209, 102, 0.24), rgba(255, 107, 0, 0.14)'
+      : glowVariant === 'saffron'
+        ? 'rgba(255, 255, 255, 0.30), rgba(255, 209, 102, 0.16)'
+        : 'rgba(255, 140, 26, 0.20), rgba(255, 209, 102, 0.12)'
+  }, transparent 65%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = cardRef.current;
-    if (!el) return;
-    if (
-      typeof window !== 'undefined' &&
-      (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        !window.matchMedia('(pointer: fine)').matches)
-    ) {
-      return;
-    }
+    if (!el || prefersReducedMotion) return;
+    if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) return;
 
     const rect = el.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    const rotateY = (px - 0.5) * (maxTilt * 2);
-    const rotateX = -(py - 0.5) * (maxTilt * 2);
 
-    setIsInteracting(true);
-    setTransform(
-      `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`
-    );
-    setSpotlight({ x: px * 100, y: py * 100, opacity: 1 });
+    rawRotateY.set((px - 0.5) * (maxTilt * 2));
+    rawRotateX.set(-(py - 0.5) * (maxTilt * 2));
+    rawScale.set(1.018);
+    mouseX.set(px * 100);
+    mouseY.set(py * 100);
+    sheenOpacity.set(1);
   };
 
   const handleMouseLeave = () => {
-    setIsInteracting(false);
-    setTransform('perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)');
-    setSpotlight((prev) => ({ ...prev, opacity: 0 }));
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+    rawScale.set(1);
+    sheenOpacity.set(0);
   };
 
-  const sheenGradient =
-    glowVariant === 'dark'
-      ? `radial-gradient(460px circle at ${spotlight.x}% ${spotlight.y}%, rgba(255, 209, 102, 0.22), rgba(255, 107, 0, 0.12), transparent 65%)`
-      : glowVariant === 'saffron'
-      ? `radial-gradient(440px circle at ${spotlight.x}% ${spotlight.y}%, rgba(255, 255, 255, 0.28), rgba(255, 209, 102, 0.14), transparent 65%)`
-      : `radial-gradient(420px circle at ${spotlight.x}% ${spotlight.y}%, rgba(255, 140, 26, 0.18), rgba(255, 209, 102, 0.12), transparent 65%)`;
-
   return (
-    <div
+    <motion.div
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
-        transform,
-        transition: isInteracting
-          ? 'transform 90ms ease-out'
-          : 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1)',
+        transformPerspective: 1100,
+        rotateX,
+        rotateY,
+        scale,
         transformStyle: 'preserve-3d',
       }}
-      className={`relative will-change-transform transition-shadow duration-300 hover:shadow-[0_20px_50px_rgba(255,107,0,0.14)] ${className}`.trim()}
+      className={`relative will-change-transform transition-shadow duration-300 hover:shadow-[0_22px_54px_rgba(255,107,0,0.16)] ${className}`.trim()}
     >
-      <div
+      <motion.div
         aria-hidden="true"
-        style={{
-          background: sheenGradient,
-          opacity: spotlight.opacity,
-          transition: 'opacity 300ms ease',
-        }}
+        style={{ background: sheenGradient, opacity }}
         className="pointer-events-none absolute inset-0 rounded-[inherit] z-10"
       />
       {children}
-    </div>
+    </motion.div>
   );
 }

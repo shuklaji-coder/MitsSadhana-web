@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
+import { motion, type TargetAndTransition } from 'framer-motion';
 
 type RevealDirection = 'up' | 'down' | 'left' | 'right' | 'scale';
 
@@ -12,74 +13,42 @@ interface RevealOnScrollProps {
   className?: string;
 }
 
-const HIDDEN_TRANSFORMS: Record<RevealDirection, string> = {
-  up: 'perspective(1100px) translate3d(0, 28px, -24px) rotateX(4deg) scale(0.985)',
-  down: 'perspective(1100px) translate3d(0, -24px, -20px) rotateX(-3deg) scale(0.985)',
-  left: 'perspective(1100px) translate3d(-28px, 12px, -20px) rotateY(4deg) scale(0.985)',
-  right: 'perspective(1100px) translate3d(28px, 12px, -20px) rotateY(-4deg) scale(0.985)',
-  scale: 'perspective(1100px) translate3d(0, 14px, -30px) scale(0.94)',
+const INITIAL_STATES: Record<RevealDirection, TargetAndTransition> = {
+  up: { opacity: 0, y: 28, scale: 0.98 },
+  down: { opacity: 0, y: -24, scale: 0.98 },
+  left: { opacity: 0, x: -32, y: 10, scale: 0.98 },
+  right: { opacity: 0, x: 32, y: 10, scale: 0.98 },
+  scale: { opacity: 0, y: 16, scale: 0.93 },
 };
 
-/** Choreographed 3D entrance transition triggered once as each element enters the viewport. */
+const VISIBLE_STATE: TargetAndTransition = {
+  opacity: 1,
+  x: 0,
+  y: 0,
+  scale: 1,
+};
+
+/** Choreographed Framer Motion entrance triggered once as each element enters the viewport. */
 export function RevealOnScroll({
   children,
   delayMs = 0,
-  durationMs = 750,
+  durationMs = 700,
   direction = 'up',
   className = '',
 }: RevealOnScrollProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    if (
-      typeof IntersectionObserver === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      const id = requestAnimationFrame(() => setVisible(true));
-      return () => cancelAnimationFrame(id);
-    }
-
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
-      const id = requestAnimationFrame(() => setVisible(true));
-      return () => cancelAnimationFrame(id);
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.05, rootMargin: '0px 0px -16px 0px' }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div
-      ref={ref}
-      style={{
-        transitionDelay: `${delayMs}ms`,
-        transform: visible
-          ? 'perspective(1100px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1)'
-          : HIDDEN_TRANSFORMS[direction],
-        opacity: visible ? 1 : 0,
-        filter: visible ? 'blur(0px)' : 'blur(2px)',
-        transitionProperty: 'transform, opacity, filter',
-        transitionDuration: `${durationMs}ms`,
-        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    <motion.div
+      initial={INITIAL_STATES[direction]}
+      whileInView={VISIBLE_STATE}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: durationMs / 1000,
+        delay: delayMs / 1000,
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

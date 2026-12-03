@@ -16,17 +16,15 @@ import { ShlokaMarquee } from '@/components/ShlokaMarquee';
 import { EcoNirmalayaSection } from '@/components/EcoNirmalayaSection';
 import { PanditSevaSection } from '@/components/PanditSevaSection';
 import { SacredEmbers } from '@/components/SacredEmbers';
+import { HeroContent } from '@/components/HeroContent';
+import { AnimatedFaq } from '@/components/AnimatedFaq';
 import {
-  AppleIcon,
-  ArrowRightIcon,
   BookOpenIcon,
   CheckCircleIcon,
   ClockIcon,
   FlameIcon,
   FlowerIcon,
-  PlayStoreIcon,
   ShieldCheckIcon,
-  SparkleIcon,
   WhatsAppIcon,
 } from '@/components/Icons';
 
@@ -179,77 +177,7 @@ export default function Home() {
           className="pointer-events-none animate-diya-pulse absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-[#FFD166]/20 blur-3xl z-[1]"
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Hero Editorial Copy */}
-          <div className="lg:col-span-7 text-center lg:text-left">
-            <div className="animate-hero-enter inline-flex items-center gap-2 bg-[#7A2302]/55 border border-[#FFE8A3]/65 text-[#FFF9EC] text-xs font-bold px-4 py-1.5 rounded-full mb-6 backdrop-blur-md shadow-[0_0_24px_rgba(255,209,102,0.18)]">
-              <SparkleIcon className="w-3.5 h-3.5 text-[#FFD166] animate-pulse" />
-              <span>ॐ India&apos;s Sacred Devotional Sanctuary • Est. 2026</span>
-            </div>
-
-            <h1 className="animate-hero-enter animate-hero-delay-1 font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-8 drop-shadow-[0_4px_20px_rgba(92,24,2,0.38)]">
-              <span className="text-white block">Your Daily Path</span>
-              <span className="text-saffron-shimmer block mt-1">to the Divine.</span>
-            </h1>
-
-            <div className="animate-hero-enter animate-hero-delay-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
-              <a
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-saffron-shine group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#FFFFFF] via-[#FFF4D6] to-[#FFE199] hover:from-white hover:to-[#FFD166] text-[#6E2102] px-7 py-4 rounded-2xl font-extrabold text-base shadow-[0_12px_36px_rgba(92,24,2,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_42px_rgba(92,24,2,0.4)]"
-              >
-                <PlayStoreIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
-                <span>Download on Google Play</span>
-                <ArrowRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
-
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#7A2302]/45 hover:bg-[#7A2302]/65 backdrop-blur-md text-white border border-[#FFE8A3]/65 hover:border-white px-6 py-4 rounded-2xl font-semibold text-base transition-all duration-300 hover:-translate-y-0.5"
-              >
-                <WhatsAppIcon className="w-4 h-4 text-[#4ADE80] transition-transform duration-300 group-hover:scale-110" />
-                <span>WhatsApp Instant Seva</span>
-              </a>
-            </div>
-
-            <div className="animate-hero-enter animate-hero-delay-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-xs font-semibold text-[#FFFDF7]">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheckIcon className="w-4 h-4 text-[#FFE8A3]" />
-                Razorpay PIN Escrow
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ClockIcon className="w-4 h-4 text-[#FFE8A3]" />
-                6:00 AM Dawn SLA
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[#FFF4D6]/90">
-                <AppleIcon className="w-3.5 h-3.5" />
-                iOS Coming Soon
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <a
-          href="#services"
-          aria-label="Scroll to Sacred Services"
-          className="animate-scroll-cue hidden sm:inline-flex items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 z-10 rounded-full bg-[#7A2302]/65 hover:bg-[#7A2302]/85 backdrop-blur-md border border-[#FFE8A3]/55 px-4 py-1.5 text-[11px] font-semibold text-[#FFFDF7] transition-colors"
-        >
-          <span>Explore Sacred Services</span>
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </a>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden lg:inline-flex items-center gap-2 absolute bottom-6 right-8 z-10 rounded-full bg-[#7A2302]/65 backdrop-blur-md border border-[#FFE8A3]/55 px-4 py-1.5 text-[11px] font-semibold text-[#FFFDF7] shadow-lg"
-        >
-          <span className="font-serif text-sm text-[#FFE8A3] animate-pulse">ॐ</span>
-          <span>Pranava Naad 3D • Move cursor or tap hero</span>
-        </div>
+        <HeroContent />
       </main>
 
       {/* Scrolling Sacred Sanskrit Shloka Ribbon */}
@@ -559,26 +487,7 @@ export default function Home() {
             </p>
           </RevealOnScroll>
 
-          <div className="space-y-3.5">
-            {FAQS.map((item, idx) => (
-              <RevealOnScroll key={item.question} delayMs={idx * 50} direction="up">
-                <details className="group rounded-2xl border border-[#F2D3A8] bg-[#FFFDF9] open:border-[#C84B07]/60 open:bg-[#FFF8EE] transition-colors">
-                  <summary className="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-serif text-base sm:text-lg font-bold text-[#240B03] select-none">
-                    <span>{item.question}</span>
-                    <span
-                      aria-hidden="true"
-                      className="w-7 h-7 rounded-full bg-[#FFF4E0] border border-[#F2D3A8] text-[#9A3412] flex items-center justify-center text-sm font-bold shrink-0 transition-transform duration-200 group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="px-6 pb-5 pt-1 text-sm text-[#5E3A22] leading-relaxed border-t border-[#F2D3A8]/50">
-                    {item.answer}
-                  </p>
-                </details>
-              </RevealOnScroll>
-            ))}
-          </div>
+          <AnimatedFaq items={FAQS} />
         </div>
       </section>
 
