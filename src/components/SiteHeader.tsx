@@ -53,7 +53,7 @@ export function SiteHeader() {
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
             className="w-1.5 h-1.5 rounded-full bg-[#FFD166] shadow-[0_0_8px_#FFD166]"
           />
-          <span>Fresh Puja Flowers Before 6:00 AM • 100% Verified Vedic Pandits</span>
+          <span>Fresh Puja Flowers (6:00 AM – 8:00 AM) • 100% Verified Vedic Pandits</span>
         </motion.span>
       </div>
 

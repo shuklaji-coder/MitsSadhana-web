@@ -17,7 +17,7 @@ import { MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from '@/components/Icon
 
 export const metadata: Metadata = {
   title: 'Contact & Leadership',
-  description: `Contact Mits Sadhana (${CO_FOUNDERS_LINE}) in Vasai East, Palghar, Maharashtra for verified Pandit bookings, daily 6:00 AM flower subscriptions, and WhatsApp support.`,
+  description: `Contact Mits Sadhana (${CO_FOUNDERS_LINE}) in Vasai East, Palghar, Maharashtra for verified Pandit bookings, daily 6:00 AM – 8:00 AM flower subscriptions, and WhatsApp support.`,
   alternates: {
     canonical: '/contact',
   },

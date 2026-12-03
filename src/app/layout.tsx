@@ -39,10 +39,10 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: {
-    default: "Mits Sadhana — Verified Pandits, 6:00 AM Fresh Flowers & Pooja Samagri",
+    default: "Mits Sadhana — Verified Pandits, 6–8 AM Fresh Flowers & Pooja Samagri",
     template: "%s | Mits Sadhana",
   },
-  description: `India's trusted spiritual companion co-founded by ${CO_FOUNDERS_LINE}. Book 100% verified Vedic Pandits with PIN escrow, subscribe for fresh daily puja flowers delivered before 6:00 AM across Vasai-Virar, Palghar & Mumbai, and schedule free Eco Nirmalaya pickup.`,
+  description: `India's trusted spiritual companion co-founded by ${CO_FOUNDERS_LINE}. Book 100% verified Vedic Pandits with PIN escrow, subscribe for fresh daily puja flowers delivered between 6:00 AM and 8:00 AM across Vasai-Virar, Palghar & Mumbai, and schedule free Eco Nirmalaya pickup.`,
   keywords: [
     "Mits Sadhana",
     "MitSadhana",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     "Pandit ji booking Vasai Virar",
     "Pandit booking Palghar Mumbai",
     "daily puja flower subscription",
-    "morning puja flowers 6 AM delivery",
+    "morning puja flowers 6 to 8 AM delivery",
     "pooja samagri delivery",
     "Eco Nirmalaya pickup",
     "puja flower recycling",
@@ -88,8 +88,8 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "Mits Sadhana — Verified Pandits, 6:00 AM Fresh Flowers & Pooja Samagri",
-    description: `Doorstep verified Vedic Pandits, 6:00 AM fresh daily puja flower subscriptions, and free Eco Nirmalaya recycling. Co-founded by ${CO_FOUNDERS_LINE}.`,
+    title: "Mits Sadhana — Verified Pandits, 6–8 AM Fresh Flowers & Pooja Samagri",
+    description: `Doorstep verified Vedic Pandits, 6:00 AM – 8:00 AM fresh daily puja flower subscriptions, and free Eco Nirmalaya recycling. Co-founded by ${CO_FOUNDERS_LINE}.`,
     url: SITE_URL,
     siteName: BRAND_NAME,
     images: [
@@ -111,8 +111,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mits Sadhana — Verified Pandits, 6:00 AM Fresh Flowers & Pooja Samagri",
-    description: `Doorstep Vedic Pandits & fresh flower subscription before 6:00 AM across Vasai-Virar, Palghar & Mumbai. Co-founded by ${CO_FOUNDERS_LINE}.`,
+    title: "Mits Sadhana — Verified Pandits, 6–8 AM Fresh Flowers & Pooja Samagri",
+    description: `Doorstep Vedic Pandits & fresh flower subscription between 6:00 AM and 8:00 AM across Vasai-Virar, Palghar & Mumbai. Co-founded by ${CO_FOUNDERS_LINE}.`,
     images: [FOUNDERS_IMAGE.src, "/og-image.png"],
   },
 };
@@ -151,7 +151,7 @@ const organizationSchema = {
         caption: `${BRAND_NAME} Logo`,
       },
       image: { "@id": `${SITE_URL}/#founders-photo` },
-      description: `Mits Sadhana is India's trusted spiritual services platform offering verified Vedic Pandit bookings, fresh daily puja flower subscriptions delivered before 6:00 AM, authentic pooja samagri, and free Eco Nirmalaya recycling, co-founded by ${CO_FOUNDERS_LINE}.`,
+      description: `Mits Sadhana is India's trusted spiritual services platform offering verified Vedic Pandit bookings, fresh daily puja flower subscriptions delivered between 6:00 AM and 8:00 AM, authentic pooja samagri, and free Eco Nirmalaya recycling, co-founded by ${CO_FOUNDERS_LINE}.`,
       email: CONTACT_EMAIL,
       telephone: "+91-9580849709",
       areaServed: [...SERVICE_AREAS],

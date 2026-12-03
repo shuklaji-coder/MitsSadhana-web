@@ -38,10 +38,10 @@ const SERVICES = [
     accentClass: 'bg-orange-100/80 text-[#D9480F] border-orange-300/60',
   },
   {
-    title: 'Fresh Flowers Before 6:00 AM',
+    title: 'Fresh Flowers (6:00 AM – 8:00 AM)',
     description:
-      'Daily marigold, rose, lotus, belpatra, and durva plucked at dawn and delivered straight by your local verified Mali with photo proof.',
-    tag: 'Brahmamuhurta SLA',
+      'Daily marigold, rose, lotus, belpatra, and durva plucked at dawn and delivered between 6:00 AM and 8:00 AM by your local verified Mali with photo proof.',
+    tag: 'Morning Seva Window',
     icon: FlowerIcon,
     accentClass: 'bg-amber-100/80 text-[#B45309] border-amber-300/60',
   },
@@ -69,7 +69,7 @@ const WORKFLOW_STEPS = [
   {
     step: '03',
     title: 'Dawn Arrival & PIN Escrow Release',
-    desc: 'Receive fresh offerings before 6:00 AM with doorstep photo proof, or confirm Pandit Puja completion via 4-digit PIN.',
+    desc: 'Receive fresh offerings between 6:00 AM and 8:00 AM with doorstep photo proof, or confirm Pandit Puja completion via 4-digit PIN.',
   },
 ] as const;
 
@@ -77,7 +77,7 @@ const FAQS = [
   {
     question: 'What time does Mits Sadhana deliver daily puja flowers?',
     answer:
-      'Daily Puja Basic and Daily + Nimbu Mirchi subscriptions arrive before 6:00 AM every morning. Premium Devotion and Premium + Nimbu subscribers get a priority 5:30 AM Brahmamuhurta doorstep delivery slot with photo proof.',
+      'Daily Puja Basic and Daily + Nimbu Mirchi subscriptions arrive between 6:00 AM and 8:00 AM every morning. Premium Devotion and Premium + Nimbu subscribers get a priority 5:30 AM Brahmamuhurta doorstep delivery slot with photo proof.',
   },
   {
     question: 'Can I pause my daily flower subscription when travelling?',
@@ -130,7 +130,7 @@ const homeStructuredData = {
     {
       '@type': 'Service',
       '@id': `${SITE_URL}/#puja-flower-service`,
-      name: 'Verified Vedic Pandit Booking & 6:00 AM Daily Puja Flower Subscription',
+      name: 'Verified Vedic Pandit Booking & 6:00 AM – 8:00 AM Daily Puja Flower Subscription',
       provider: { '@id': `${SITE_URL}/#organization` },
       areaServed: ['Vasai-Virar', 'Palghar', 'Mumbai Metropolitan Region'],
       serviceType: 'Vedic Puja Services & Daily Flower Delivery',
@@ -249,7 +249,7 @@ export default function Home() {
               Daily Flower Subscription Plans
             </h2>
             <p className="text-[#5E3A22] text-sm sm:text-base leading-relaxed">
-              Fresh blooms plucked at dawn and delivered before 6:00 AM — pause anytime during travel without losing days.
+              Fresh blooms plucked at dawn and delivered between 6:00 AM and 8:00 AM — pause anytime during travel without losing days.
             </p>
           </RevealOnScroll>
 
@@ -432,7 +432,7 @@ export default function Home() {
             </span>
             <span className="inline-flex items-center gap-2 bg-[#7A2302]/45 hover:bg-[#7A2302]/65 px-4 py-2.5 rounded-xl border border-[#FFE8A3]/40 hover:border-[#FFE8A3]/75 text-[#FFFDF7] transition-all duration-200 hover:-translate-y-0.5">
               <ClockIcon className="w-4 h-4 text-[#FFE8A3]" />
-              6:00 AM Dawn Delivery SLA
+              6:00 AM – 8:00 AM Delivery Window
             </span>
             <a
               href={WHATSAPP_URL}
@@ -483,7 +483,7 @@ export default function Home() {
               Frequently Asked Questions
             </h2>
             <p className="text-[#5E3A22] text-sm sm:text-base">
-              Everything you need to know about 6:00 AM flower deliveries, verified Pandits, and Eco Nirmalaya pickup.
+              Everything you need to know about 6:00 AM – 8:00 AM flower deliveries, verified Pandits, and Eco Nirmalaya pickup.
             </p>
           </RevealOnScroll>
 

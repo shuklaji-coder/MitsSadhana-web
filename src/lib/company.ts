@@ -79,8 +79,8 @@ export const CO_FOUNDERS: readonly CoFounder[] = [
     role: 'Co-Founder, Mits Sadhana',
     roleBadge: 'Field Operations & Fulfillment',
     summary:
-      'Drives ground logistics, verified Pandit and Mali partner onboarding, 6:00 AM dawn flower delivery, and Nirmalya eco-recycling drives.',
-    focusAreas: ['Pandit & Mali Ops', '6:00 AM Dawn SLA', 'Eco Nirmalya Pickup'],
+      'Drives ground logistics, verified Pandit and Mali partner onboarding, 6:00 AM – 8:00 AM morning flower delivery, and Nirmalya eco-recycling drives.',
+    focusAreas: ['Pandit & Mali Ops', '6–8 AM Morning Delivery', 'Eco Nirmalya Pickup'],
   },
 ] as const;
 
@@ -113,7 +113,7 @@ export const FLOWER_PLANS: readonly FlowerPlan[] = [
       '1 Fresh Flower Mala (Daily Garland)',
       'Sacred Belpatra & Durva Grass',
       '3–4 Fresh Daily Puja Flowers',
-      'Punctual 6:00 AM Doorstep Delivery',
+      'Punctual 6:00 AM – 8:00 AM Delivery',
       'Vacation Pause Anytime via App',
     ],
     ctaLabel: 'Subscribe on App',
@@ -132,7 +132,7 @@ export const FLOWER_PLANS: readonly FlowerPlan[] = [
       'Everything in Daily Puja Basic',
       'Saturday Fresh Nimbu-Mirchi Included',
       '1 Fresh Flower Mala + Belpatra + Durva',
-      'Punctual 6:00 AM Doorstep Delivery',
+      'Punctual 6:00 AM – 8:00 AM Delivery',
       'Dedicated Local Verified Mali',
     ],
     ctaLabel: 'Get Most Popular',

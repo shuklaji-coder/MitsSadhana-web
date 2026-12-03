@@ -112,7 +112,7 @@ export function HeroContent() {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <ClockIcon className="w-4 h-4 text-[#FFE8A3]" />
-              6:00 AM Dawn SLA
+              6:00 AM – 8:00 AM Delivery
             </span>
             <span className="inline-flex items-center gap-1.5 text-[#FFF4D6]/90">
               <AppleIcon className="w-3.5 h-3.5" />

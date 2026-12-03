@@ -4,7 +4,7 @@ import { LegalPageShell } from '@/components/LegalPageShell';
 export const metadata: Metadata = {
   title: 'Terms and Conditions',
   description:
-    'Platform terms governing verified Vedic Pandit bookings, daily 6:00 AM flower subscriptions, and consecrated Samagri delivery on Mits Sadhana.',
+    'Platform terms governing verified Vedic Pandit bookings, daily 6:00 AM – 8:00 AM flower subscriptions, and consecrated Samagri delivery on Mits Sadhana.',
   alternates: {
     canonical: '/terms',
   },

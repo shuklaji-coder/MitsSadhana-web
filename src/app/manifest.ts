@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${BRAND_NAME} — Verified Pandits & Daily Puja Flowers`,
     short_name: BRAND_NAME,
     description:
-      'Book 100% verified Vedic Pandits with Razorpay PIN escrow, subscribe to 6:00 AM daily puja flowers, and schedule free Eco Nirmalaya pickup.',
+      'Book 100% verified Vedic Pandits with Razorpay PIN escrow, subscribe to 6:00 AM – 8:00 AM daily puja flowers, and schedule free Eco Nirmalaya pickup.',
     start_url: '/',
     display: 'standalone',
     background_color: '#FFF8EE',
