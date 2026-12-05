@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { href: '/#pandits', label: 'Pandit Ji' },
   { href: '/#plans', label: 'Flower Plans' },
   { href: '/#eco-pickup', label: 'Eco Pickup' },
+  { href: '/#coverage', label: 'Service Areas' },
   { href: '/#founders', label: 'Co-Founders' },
   { href: '/contact', label: 'Contact' },
 ] as const;

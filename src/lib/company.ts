@@ -3,7 +3,7 @@ export const SITE_URL = 'https://mitssadhana.in';
 export const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.rohan2342.MitSadhana';
 
-export const SUPPORT_WHATSAPP_NUMBER = '919580849709';
+export const SUPPORT_WHATSAPP_NUMBER = '918655618944';
 
 /** Builds a pre-filled WhatsApp click-to-chat URL pointing to official Mits Sadhana support. */
 export function buildWhatsAppUrl(message: string): string {
@@ -14,19 +14,87 @@ export const WHATSAPP_URL = buildWhatsAppUrl(
   'Namaste Mits Sadhana team, I want to know more about your services'
 );
 
-export const SUPPORT_PHONE_DISPLAY = '+91 95808 49709';
-export const SUPPORT_PHONE_TEL = 'tel:+919580849709';
+export const SOCIETY_BULK_WHATSAPP_URL = buildWhatsAppUrl(
+  'Namaste Mits Sadhana! We want to inquire about daily flower garlands or verified Pandits for our Housing Society or Mandir.'
+);
+
+export const buildPincodeWaitlistWhatsAppUrl = (pincode: string) =>
+  buildWhatsAppUrl(
+    `Namaste Mits Sadhana! Please notify us when 6:00 AM - 8:00 AM puja flowers & Pandit service start in pincode ${pincode}.`
+  );
+
+export const SUPPORT_PHONE_DISPLAY = '+91 86556 18944';
+export const SUPPORT_PHONE_TEL = 'tel:+918655618944';
+export const SUPPORT_PHONE_SCHEMA = '+91-8655618944';
 export const BRAND_NAME = 'Mits Sadhana';
 export const LEGAL_NAME = 'MitSadhana Spiritual Services';
 export const CONTACT_EMAIL = 'support@mitssadhana.in';
 export const SUPPORT_EMAIL = 'support@mitssadhana.in';
 export const SERVICE_AREAS = [
+  'Vasai East',
+  'Vasai West',
+  'Nalasopara East',
+  'Nalasopara West',
   'Vasai-Virar',
   'Palghar',
+  'South Mumbai',
   'Mumbai Metropolitan Region',
   'Maharashtra',
   'India',
 ] as const;
+
+export interface ServiceZone {
+  region: string;
+  pincodes: readonly string[];
+  areas: string;
+  slotNote: string;
+  highlights: readonly string[];
+}
+
+/** Active serviceable pincodes synced with MitSadhanaNew/constants/service-areas.ts */
+export const SERVICEABLE_PINCODE_ZONES: readonly ServiceZone[] = [
+  {
+    region: 'Vasai (East & West)',
+    pincodes: ['401201', '401202', '401207', '401208'],
+    areas: 'Vasai East, Vasai West, Vasai Road, Evershine City, Vasant Nagari',
+    slotNote: '6:00 AM – 8:00 AM Standard • 5:30 AM Priority Slot',
+    highlights: [
+      'Daily Puja Flower Subscriptions',
+      'Verified Vedic Pandits',
+      'Free Eco Nirmalaya Pickup',
+    ],
+  },
+  {
+    region: 'Nalasopara (East & West)',
+    pincodes: ['401203', '401209'],
+    areas: 'Nalasopara West, Nalasopara East, Achole Road, Yashwant Gaurav, Tulinj',
+    slotNote: '6:00 AM – 8:00 AM Standard • 5:30 AM Priority Slot',
+    highlights: [
+      'Saturday Nimbu-Mirchi Add-on',
+      'Satyanarayan & Griha Pravesh',
+      'Free Eco Nirmalaya Pickup',
+    ],
+  },
+  {
+    region: 'South Mumbai',
+    pincodes: ['400001', '400002', '400003', '400004', '400005'],
+    areas: 'Fort, Kalbadevi, Masjid Bunder, Girgaon & Colaba',
+    slotNote: 'Morning Slot & Advance Vedic Pandit Scheduling',
+    highlights: [
+      'Consecrated Samagri & Mala',
+      'Verified Vedic Acharyas',
+      'Society & Mandir Bulk Supply',
+    ],
+  },
+] as const;
+
+export const UPCOMING_CORRIDORS = [
+  { name: 'Virar East & West', pincodeHint: '401303 / 401305', status: 'Expansion Queue' },
+  { name: 'Mira-Bhayandar', pincodeHint: '401105 / 401107', status: 'Expansion Queue' },
+  { name: 'Borivali & Kandivali', pincodeHint: '400066 / 400067 / 400092', status: 'Expansion Queue' },
+  { name: 'Thane & Palghar HQ', pincodeHint: '400601 / 401404', status: 'Expansion Queue' },
+] as const;
+
 export const REGISTERED_OFFICE =
   'MitSadhana Spiritual Services, Vasai East, Palghar, Maharashtra - 401208, India.';
 

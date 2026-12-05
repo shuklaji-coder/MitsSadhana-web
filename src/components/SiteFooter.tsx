@@ -70,7 +70,9 @@ export function SiteFooter() {
           <h4 className="font-serif text-base font-bold text-[#FFD166] mb-4">Company &amp; App</h4>
           <ul className="space-y-3 text-sm text-amber-100/75">
             <li><Link href="/#founders" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Co-Founders &amp; Leadership</Link></li>
-            <li><Link href="/#faq" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">FAQs &amp; Coverage</Link></li>
+            <li><Link href="/vasai-virar-mumbai" className="inline-block text-amber-200 font-semibold hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Vasai-Virar &amp; Mumbai Guide</Link></li>
+            <li><Link href="/#coverage" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Check Pincode Availability</Link></li>
+            <li><Link href="/#faq" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">FAQs &amp; Support</Link></li>
             <li><Link href="/contact" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">Contact Us</Link></li>
             <li>
               <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="inline-block hover:text-[#FFD166] hover:translate-x-1 transition-all duration-200">

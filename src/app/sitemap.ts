@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images?: string[];
   }> = [
     { path: '', changeFrequency: 'weekly', priority: 1.0, images: homeImages },
+    { path: '/vasai-virar-mumbai', changeFrequency: 'weekly', priority: 0.9, images: homeImages.slice(0, 5) },
     { path: '/contact', changeFrequency: 'monthly', priority: 0.85, images: [foundersImageUrl] },
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.5 },
     { path: '/terms', changeFrequency: 'yearly', priority: 0.5 },

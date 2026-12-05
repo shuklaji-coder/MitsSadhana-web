@@ -18,6 +18,7 @@ import { PanditSevaSection } from '@/components/PanditSevaSection';
 import { SacredEmbers } from '@/components/SacredEmbers';
 import { HeroContent } from '@/components/HeroContent';
 import { AnimatedFaq } from '@/components/AnimatedFaq';
+import { LocalCoverageSection } from '@/components/LocalCoverageSection';
 import {
   BookOpenIcon,
   CheckCircleIcon,
@@ -95,9 +96,19 @@ const FAQS = [
       'You can schedule a 100% free doorstep pickup for dried garlands, belpatra, tulsi, and clay diyas from the app or WhatsApp. Offerings are upcycled into natural temple dhoop and organic compost while you earn +10 Karma Points on every pickup.',
   },
   {
-    question: 'Which areas does Mits Sadhana currently serve?',
+    question: 'Which areas and pincodes does Mits Sadhana currently serve?',
     answer:
-      'Mits Sadhana actively serves households and residential societies across Vasai-Virar, Palghar, and the Mumbai Metropolitan Region, with new pincodes added regularly inside the app.',
+      'Mits Sadhana is currently live across Vasai West & East (401201, 401202, 401207, 401208), Nalasopara West & East (401203, 401209), and South Mumbai (400001–400005), with expansion corridors opening across Virar, Mira-Bhayandar, Borivali, Thane, and Palghar.',
+  },
+  {
+    question: 'Can I book verified Pandits for Griha Pravesh or Satyanarayan Katha in Vasai-Virar and Mumbai?',
+    answer:
+      'Yes. You can choose an auspicious Muhurat slot inside the Mits Sadhana app for Griha Pravesh, Vastu Shanti, Satyanarayan Katha, Rudrabhishek, or Havan, backed by verified Vedic Acharyas and 4-digit PIN escrow protection.',
+  },
+  {
+    question: 'How do I contact Mits Sadhana customer care or book bulk flowers for a Society or Mandir?',
+    answer:
+      'You can call or message our official support desk at +91 86556 18944 or email support@mitssadhana.in for daily mandir garlands, festival Havan samagri, housing society bulk plans, or order assistance.',
   },
 ] as const;
 
@@ -446,6 +457,9 @@ export default function Home() {
           </RevealOnScroll>
         </div>
       </section>
+
+      {/* Hyperlocal Pincode Checker & Area Coverage */}
+      <LocalCoverageSection />
 
       {/* Co-Founders & Leadership 3D Showcase */}
       <section id="founders" aria-labelledby="founders-heading" className="py-20 px-5 sm:px-8 bg-[#FFF8EE]">
