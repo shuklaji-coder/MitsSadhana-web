@@ -160,7 +160,11 @@ export interface FlowerPlan {
   name: string;
   subtitle: string;
   price: number;
+  yearlyPrice: number;
+  yearlySavings: number;
+  image: string;
   highlightNote: string;
+  yearlyHighlightNote: string;
   badge?: string;
   featured?: boolean;
   accent?: 'default' | 'popular' | 'vip' | 'value';
@@ -175,12 +179,16 @@ export const FLOWER_PLANS: readonly FlowerPlan[] = [
     name: 'Daily Puja Basic',
     subtitle: 'Ideal for daily home mandir worship',
     price: 299,
+    yearlyPrice: 2990,
+    yearlySavings: 598,
+    image: '/images/plans/plan-299-basic.jpg',
     highlightNote: 'Only ₹10 / day • 30 Days',
+    yearlyHighlightNote: '2 Months Free • Saves ₹598/yr',
     accent: 'default',
     features: [
-      '1 Fresh Flower Mala (Daily Garland)',
-      'Sacred Belpatra & Durva Grass',
-      '3–4 Fresh Daily Puja Flowers',
+      '1 Fresh Genda Mala (Daily Garland)',
+      'Fresh 3-Leaf Belpatra & Thin Durva',
+      '3–4 Loose Fresh Puja Flowers',
       'Punctual 6:00 AM – 8:00 AM Delivery',
       'Vacation Pause Anytime via App',
     ],
@@ -192,14 +200,18 @@ export const FLOWER_PLANS: readonly FlowerPlan[] = [
     name: 'Daily + Nimbu Mirchi',
     subtitle: 'Daily flowers with Saturday Nazar Suraksha',
     price: 329,
+    yearlyPrice: 3348,
+    yearlySavings: 600,
+    image: '/images/plans/plan-329-nimbu.jpg',
     highlightNote: '₹11 / day • Saturday Nimbu-Mirchi',
+    yearlyHighlightNote: 'Priority Yearly Lock • Saves ₹600/yr',
     badge: 'Most Popular',
     featured: true,
     accent: 'popular',
     features: [
-      'Everything in Daily Puja Basic',
+      '1 Fresh Genda Mala + Belpatra & Durva',
+      '3–4 Loose Fresh Puja Flowers',
       'Saturday Fresh Nimbu-Mirchi Included',
-      '1 Fresh Flower Mala + Belpatra + Durva',
       'Punctual 6:00 AM – 8:00 AM Delivery',
       'Dedicated Local Verified Mali',
     ],
@@ -209,14 +221,18 @@ export const FLOWER_PLANS: readonly FlowerPlan[] = [
     id: 'premium',
     tag: 'Premium Rituals',
     name: 'Premium Devotion',
-    subtitle: 'Handpicked blooms for grand home altars',
+    subtitle: 'Rich blooms for grand home altars',
     price: 599,
+    yearlyPrice: 5990,
+    yearlySavings: 1198,
+    image: '/images/plans/plan-599-premium.jpg',
     highlightNote: 'Priority 5:30 AM Brahmamuhurta Slot',
+    yearlyHighlightNote: '2 Months Free • Saves ₹1,198/yr',
     accent: 'vip',
     features: [
-      '8–10 Handpicked Flowers (Lotus & Rose)',
-      'Handcrafted Double-Strand Mala',
-      'Generous Belpatra, Durva & Tulsi',
+      '1 Large Premium Mala (Genda, Rose & Mogra)',
+      '8–10 Loose Fresh Flowers (Lotus, Rose & Hibiscus)',
+      'Generous Belpatra & Durva Grass',
       'Priority 5:30 AM Morning Slot',
       'Vacation Pause & Flexible Dates',
     ],
@@ -228,14 +244,18 @@ export const FLOWER_PLANS: readonly FlowerPlan[] = [
     name: 'Premium + Nimbu',
     subtitle: 'Complete devotion & protection bundle',
     price: 629,
+    yearlyPrice: 6348,
+    yearlySavings: 1200,
+    image: '/images/plans/plan-629-premium-nimbu.jpg',
     highlightNote: 'Priority Slot + Saturday Protection',
+    yearlyHighlightNote: 'Best Annual Saver • Saves ₹1,200/yr',
     badge: 'Best Value',
     accent: 'value',
     features: [
-      'Everything in Premium Devotion',
+      '1 Large Premium Mala + 8–10 Loose Flowers',
+      'Generous Belpatra & Durva Grass',
       'Saturday Fresh Nimbu-Mirchi Included',
       'Priority 5:30 AM Morning Slot',
-      'Handcrafted Double-Strand Mala',
       'VIP Priority Mali Support',
     ],
     ctaLabel: 'Get Best Value',

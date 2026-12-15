@@ -70,7 +70,7 @@ export function SiteHeader() {
           className="absolute top-0 left-0 right-0 h-[3px] bg-[#F2D3A8]/35 overflow-hidden pointer-events-none"
         >
           <motion.div
-            className="h-full w-full origin-left bg-gradient-to-r from-[#FF6B00] via-[#FFB703] to-[#FFD166]"
+            className="h-full w-full origin-left bg-gradient-to-r from-[#FF6B00] via-[#FFB703] to-[#FFD166] shadow-[0_0_12px_rgba(255,107,0,0.75)]"
             style={{ scaleX: smoothProgress }}
           />
         </div>

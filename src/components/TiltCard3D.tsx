@@ -42,11 +42,17 @@ export function TiltCard3D({
 
   const sheenGradient = useMotionTemplate`radial-gradient(430px circle at ${mouseX}% ${mouseY}%, ${
     glowVariant === 'dark'
-      ? 'rgba(255, 209, 102, 0.24), rgba(255, 107, 0, 0.14)'
+      ? 'rgba(255, 209, 102, 0.26), rgba(255, 107, 0, 0.16)'
       : glowVariant === 'saffron'
-        ? 'rgba(255, 255, 255, 0.30), rgba(255, 209, 102, 0.16)'
-        : 'rgba(255, 140, 26, 0.20), rgba(255, 209, 102, 0.12)'
+        ? 'rgba(255, 255, 255, 0.30), rgba(255, 209, 102, 0.18)'
+        : 'rgba(255, 140, 26, 0.22), rgba(255, 209, 102, 0.14)'
   }, transparent 65%)`;
+
+  const outerAuraGradient = useMotionTemplate`radial-gradient(520px circle at ${mouseX}% ${mouseY}%, ${
+    glowVariant === 'dark'
+      ? 'rgba(255, 209, 102, 0.34)'
+      : 'rgba(255, 138, 0, 0.24)'
+  }, transparent 60%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = cardRef.current;
@@ -86,6 +92,11 @@ export function TiltCard3D({
       }}
       className={`relative will-change-transform transition-shadow duration-300 hover:shadow-[0_22px_54px_rgba(255,107,0,0.16)] ${className}`.trim()}
     >
+      <motion.div
+        aria-hidden="true"
+        style={{ background: outerAuraGradient, opacity }}
+        className="pointer-events-none -inset-1.5 absolute rounded-[inherit] blur-xl -z-10"
+      />
       <motion.div
         aria-hidden="true"
         style={{ background: sheenGradient, opacity }}

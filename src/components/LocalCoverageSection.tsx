@@ -16,7 +16,6 @@ import {
 } from '@/lib/company';
 import {
   ArrowRightIcon,
-  CheckCircleIcon,
   ClockIcon,
   MapPinIcon,
   PhoneIcon,
@@ -172,9 +171,14 @@ export function LocalCoverageSection({ showGuideLink = true }: LocalCoverageSect
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                            <CheckCircleIcon className="w-3.5 h-3.5 text-emerald-700" />
-                            <span>Live &amp; Serviceable ({result.pincode})</span>
+                          <span className="inline-flex items-center gap-2 text-xs font-bold text-emerald-900 bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-full shadow-xs">
+                            <span className="relative flex h-2.5 w-2.5 shrink-0">
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600" />
+                            </span>
+                            <span>
+                              Active in {result.pincode} • 6:00 AM Dawn Delivery &amp; Verified Pandits Available!
+                            </span>
                           </span>
                           <span className="text-xs font-bold text-[#9A3412]">
                             {result.zone.region}

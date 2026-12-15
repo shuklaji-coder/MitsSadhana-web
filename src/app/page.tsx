@@ -1,7 +1,6 @@
 import {
   CO_FOUNDERS_LINE,
   FLOWER_PLANS,
-  PLAY_STORE_URL,
   SITE_URL,
   SUPPORT_PHONE_DISPLAY,
   WHATSAPP_URL,
@@ -19,9 +18,12 @@ import { SacredEmbers } from '@/components/SacredEmbers';
 import { HeroContent } from '@/components/HeroContent';
 import { AnimatedFaq } from '@/components/AnimatedFaq';
 import { LocalCoverageSection } from '@/components/LocalCoverageSection';
+import { FlowerPlansSection } from '@/components/FlowerPlansSection';
+import { AnimatedTrustMetrics } from '@/components/AnimatedTrustMetrics';
+import { AnimatedWorkflowSteps } from '@/components/AnimatedWorkflowSteps';
+import { FloatingStickyCta } from '@/components/FloatingStickyCta';
 import {
   BookOpenIcon,
-  CheckCircleIcon,
   ClockIcon,
   FlameIcon,
   FlowerIcon,
@@ -194,6 +196,9 @@ export default function Home() {
       {/* Scrolling Sacred Sanskrit Shloka Ribbon */}
       <ShlokaMarquee />
 
+      {/* Live Animated Trust Metrics Counter */}
+      <AnimatedTrustMetrics />
+
       {/* 3D Interactive Services Section */}
       <section id="services" className="py-20 px-5 sm:px-8 bg-[#FFF8EE]">
         <div className="max-w-7xl mx-auto">
@@ -249,131 +254,8 @@ export default function Home() {
       {/* Verified Vedic Pandits & Interactive Dakshina Configurator */}
       <PanditSevaSection />
 
-      {/* 3D Daily Flower Subscription Plans */}
-      <section id="plans" className="py-20 px-5 sm:px-8 bg-gradient-to-b from-[#FFF1DC]/70 via-[#FFF8EE] to-white border-t border-[#F2D3A8]">
-        <div className="max-w-7xl mx-auto">
-          <RevealOnScroll className="text-center max-w-2xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#C2410C] bg-orange-100 border border-orange-200 px-4 py-1 rounded-full mb-3">
-              Morning Doorstep Puja Flowers
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#240B03] mb-4">
-              Daily Flower Subscription Plans
-            </h2>
-            <p className="text-[#5E3A22] text-sm sm:text-base leading-relaxed">
-              Fresh blooms plucked at dawn and delivered between 6:00 AM and 8:00 AM — pause anytime during travel without losing days.
-            </p>
-          </RevealOnScroll>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
-            {FLOWER_PLANS.map((plan, idx) => {
-              const isFeatured = plan.featured;
-              return (
-                <RevealOnScroll key={plan.id} delayMs={idx * 90} direction="scale" className="flex">
-                  <TiltCard3D
-                    glowVariant={isFeatured ? 'dark' : 'light'}
-                    maxTilt={7}
-                    className={`w-full rounded-3xl flex ${isFeatured ? 'xl:-translate-y-2' : ''}`}
-                  >
-                    <div
-                      className={`group relative w-full rounded-3xl p-7 flex flex-col justify-between transition-all duration-300 ${isFeatured
-                        ? 'animate-temple-glow bg-gradient-to-b from-[#8A2C04] via-[#C44907] to-[#983204] text-white border-2 border-[#FFD166]'
-                        : plan.accent === 'value'
-                          ? 'bg-white text-[#1F0E04] border-2 border-[#C84B07]/75 hover:border-[#B84205] shadow-sm'
-                          : 'bg-white text-[#1F0E04] border border-[#F2D3A8] hover:border-[#C84B07]/70 shadow-sm'
-                        }`}
-                    >
-                      {plan.badge && (
-                        <div
-                          className={`animate-float-3d absolute -top-3.5 left-1/2 -translate-x-1/2 text-[11px] font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow-md whitespace-nowrap ${isFeatured
-                            ? 'bg-gradient-to-r from-[#FFF9F0] via-[#FFE9B3] to-[#FFD166] text-[#5C1B02] border border-[#FFD166]'
-                            : 'bg-[#9A3405] text-[#FFF4D6]'
-                            }`}
-                        >
-                          {plan.badge}
-                        </div>
-                      )}
-
-                      <div>
-                        <span
-                          className={`inline-block text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${isFeatured
-                            ? 'bg-[#5A1A02]/45 text-[#FFEBB8] border border-[#FFD166]/45'
-                            : 'bg-[#FFF4E0] text-[#9A4208]'
-                            }`}
-                        >
-                          {plan.tag}
-                        </span>
-
-                        <h3 className={`font-serif text-xl font-bold mt-4 ${isFeatured ? 'text-white' : 'text-[#240B03]'}`}>
-                          {plan.name}
-                        </h3>
-                        <p className={`text-xs mt-1 ${isFeatured ? 'text-amber-50/90' : 'text-[#6E492D]'}`}>
-                          {plan.subtitle}
-                        </p>
-
-                        <div className="my-6 pb-5 border-b border-current/15">
-                          <div className="flex items-baseline gap-1">
-                            <span className={`text-4xl font-extrabold transition-transform duration-300 group-hover:scale-105 inline-block origin-left ${isFeatured ? 'text-[#FFF4D6]' : 'text-[#240B03]'}`}>
-                              ₹{plan.price}
-                            </span>
-                            <span className={`text-xs font-medium ${isFeatured ? 'text-amber-100/80' : 'text-[#6E492D]'}`}>
-                              / month
-                            </span>
-                          </div>
-                          <p className={`text-xs font-semibold mt-1.5 ${isFeatured ? 'text-[#FFE099]' : 'text-[#C84B07]'}`}>
-                            {plan.highlightNote}
-                          </p>
-                        </div>
-
-                        <ul className={`space-y-3 text-xs mb-8 ${isFeatured ? 'text-amber-50/95' : 'text-[#3D2210]'}`}>
-                          {plan.features.map((feat) => (
-                            <li key={feat} className="flex items-start gap-2.5 transition-transform duration-200 group-hover:translate-x-0.5">
-                              <CheckCircleIcon
-                                className={`w-4 h-4 shrink-0 mt-0.5 ${isFeatured ? 'text-[#FFD166]' : 'text-[#E85D04]'}`}
-                              />
-                              <span>{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <a
-                        href={PLAY_STORE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`w-full text-center font-bold py-3.5 rounded-2xl text-sm transition-all duration-300 hover:-translate-y-0.5 ${isFeatured
-                          ? 'btn-saffron-shine bg-gradient-to-r from-[#FFF9F0] via-[#FFE9B3] to-[#FFD166] hover:from-white hover:to-[#FFE294] text-[#5C1B02] shadow-lg shadow-orange-950/25'
-                          : plan.accent === 'value'
-                            ? 'bg-[#9A3405] hover:bg-[#7D2703] text-[#FFF4D6]'
-                            : 'bg-[#FFF4E0] hover:bg-[#FFE4BD] text-[#9A3412] border border-[#F2D3A8]'
-                          }`}
-                      >
-                        {plan.ctaLabel}
-                      </a>
-                    </div>
-                  </TiltCard3D>
-                </RevealOnScroll>
-              );
-            })}
-          </div>
-
-          <RevealOnScroll delayMs={180} className="mt-12 text-center">
-            <div className="inline-flex flex-col sm:flex-row items-center gap-3 bg-white border border-[#F2D3A8] rounded-2xl px-6 py-4 shadow-xs">
-              <span className="text-sm text-[#4A2511]">
-                Need a custom temple or residential society flower supply?
-              </span>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#C2410C] hover:text-[#7C2D12] underline underline-offset-4"
-              >
-                <WhatsAppIcon className="w-4 h-4 text-[#16A34A]" />
-                <span>Chat with our team</span>
-              </a>
-            </div>
-          </RevealOnScroll>
-        </div>
-      </section>
+      {/* 3D Daily Flower Subscription Plans + Monthly/Yearly Flip Toggle + Real Photos */}
+      <FlowerPlansSection />
 
       {/* 3D Interactive Pavitra Prawah Eco Nirmalaya Pickup Sanctuary */}
       <EcoNirmalayaSection />
@@ -407,30 +289,7 @@ export default function Home() {
             </p>
           </RevealOnScroll>
 
-          <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <div
-              aria-hidden="true"
-              className="hidden md:block pointer-events-none absolute top-11 left-[16%] right-[16%] h-[2px] animate-dash-flow bg-gradient-to-r from-[#FFE8A3]/25 via-[#FFF4D6]/85 to-[#FFE8A3]/25"
-            />
-            {WORKFLOW_STEPS.map((item, idx) => (
-              <RevealOnScroll
-                key={item.step}
-                delayMs={idx * 110}
-                direction={idx === 0 ? 'left' : idx === 2 ? 'right' : 'up'}
-              >
-                <TiltCard3D glowVariant="dark" maxTilt={7} className="h-full rounded-3xl">
-                  <div className="group h-full rounded-3xl p-7 bg-[#8C2B03]/60 backdrop-blur-md border border-[#FFE8A3]/40 hover:border-white/75 transition-all duration-300 relative z-10">
-                    <span className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-[#FFF4D6] bg-[#6E2102]/45 border border-[#FFE8A3]/45 px-3 py-1 rounded-full mb-4 transition-transform duration-300 group-hover:scale-105">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FFE8A3] animate-pulse" />
-                      STEP {item.step}
-                    </span>
-                    <h3 className="font-serif text-lg font-bold text-[#FFFDF7] mb-2 group-hover:text-white transition-colors">{item.title}</h3>
-                    <p className="text-sm text-amber-50/90 leading-relaxed">{item.desc}</p>
-                  </div>
-                </TiltCard3D>
-              </RevealOnScroll>
-            ))}
-          </div>
+          <AnimatedWorkflowSteps steps={WORKFLOW_STEPS} />
 
           <RevealOnScroll delayMs={160} direction="scale" className="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-semibold">
             <span className="inline-flex items-center gap-2 bg-[#7A2302]/45 hover:bg-[#7A2302]/65 px-4 py-2.5 rounded-xl border border-[#FFE8A3]/40 hover:border-[#FFE8A3]/75 text-[#FFFDF7] transition-all duration-200 hover:-translate-y-0.5">
@@ -506,6 +365,7 @@ export default function Home() {
       </section>
 
       <SiteFooter />
+      <FloatingStickyCta />
     </div>
   );
 }
