@@ -14,12 +14,6 @@ interface MetricItem {
 
 const METRICS: readonly MetricItem[] = [
   {
-    target: 10000,
-    suffix: '+',
-    label: 'Morning Deliveries',
-    sublabel: 'Fresh 6 AM – 8 AM doorstep rituals',
-  },
-  {
     target: 4.9,
     decimals: 1,
     suffix: '★',
@@ -88,7 +82,7 @@ export function AnimatedTrustMetrics() {
     <section aria-label="Mits Sadhana live trust metrics" className="py-10 px-5 sm:px-8 bg-[#FFFDF8] border-b border-[#F2D3A8]">
       <div
         ref={containerRef}
-        className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+        className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6"
       >
         {METRICS.map((item) => (
           <div
