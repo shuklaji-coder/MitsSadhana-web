@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { buildWhatsAppUrl, PLAY_STORE_URL } from '@/lib/company';
-import { PanditHavanCanvas3D } from '@/components/PanditHavanCanvas3D';
 import { TiltCard3D } from '@/components/TiltCard3D';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import {
@@ -227,106 +226,73 @@ export function PanditSevaSection() {
           </p>
         </RevealOnScroll>
 
-        {/* Upper Sanctuary Bento: 3D Agni Havan Canvas + Verified Acharya Lineages */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch mb-14">
-          {/* Left: 3D Havan Kund & Living Agni Stage */}
-          <RevealOnScroll direction="left" className="lg:col-span-5 flex">
-            <div className="animate-temple-glow relative w-full rounded-[2rem] bg-gradient-to-br from-[#7D2703] via-[#B84205] to-[#8C2D05] text-white border border-[#FFD166]/45 overflow-hidden p-6 flex flex-col justify-between">
-              <div className="flex items-center justify-between gap-2 relative z-10">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-[#5A1A02]/45 text-[#FFEBB8] border border-[#FFD166]/45 px-3 py-1 rounded-full">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Acharyas Available
-                </span>
-                <span className="text-[11px] font-semibold text-amber-100/80">
-                  Interactive 3D Havan
-                </span>
-              </div>
+        {/* Verified Acharya Lineages + 4-Pillar Trust Strip */}
+        <div className="mb-14 space-y-7">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {ACHARYA_LINEAGES.map((acharya, idx) => (
+              <RevealOnScroll key={acharya.id} delayMs={idx * 80} className="flex">
+                <TiltCard3D glowVariant="dark" maxTilt={7} className="w-full rounded-3xl flex">
+                  <article className="w-full rounded-3xl bg-[#8A2C04] border border-[#FFD166]/45 overflow-hidden shadow-lg flex flex-col justify-between group">
+                    <div className="relative aspect-[4/3.2] overflow-hidden bg-[#6E2102]">
+                      <Image
+                        src={acharya.image}
+                        alt={acharya.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 380px"
+                        className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#8A2C04] via-transparent to-[#5A1A02]/35"
+                      />
+                      <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-emerald-950/85 backdrop-blur-sm text-emerald-300 border border-emerald-400/40 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                        <CheckCircleIcon className="w-3 h-3 text-emerald-400" />
+                        Verified
+                      </span>
+                    </div>
 
-              <div className="relative flex-1 min-h-[290px] sm:min-h-[340px] my-1">
-                <PanditHavanCanvas3D />
-              </div>
-
-              <div className="relative z-10 pt-4 border-t border-[#FFD166]/20 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div>
-                  <p className="font-serif font-bold text-[#FFD166]">Sanatan Vidwat Sampradaya</p>
-                  <p className="text-amber-100/70 text-[11px]">Shukla Yajurveda &amp; Karmakand Vidhi</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 bg-white/10 border border-[#FFD166]/30 px-3 py-1.5 rounded-xl text-[11px] font-semibold text-[#FFD166]">
-                  <LockKeyIcon className="w-3.5 h-3.5 text-[#FF8C1A]" />
-                  PIN Escrow Safe
-                </span>
-              </div>
-            </div>
-          </RevealOnScroll>
-
-          {/* Right: 3 Verified Lineage Portrait Cards + 4-Pillar Security Bar */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-6">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
-              {ACHARYA_LINEAGES.map((acharya, idx) => (
-                <RevealOnScroll key={acharya.id} delayMs={idx * 80} className="flex">
-                  <TiltCard3D glowVariant="dark" maxTilt={7} className="w-full rounded-3xl flex">
-                    <article className="w-full rounded-3xl bg-[#8A2C04] border border-[#FFD166]/45 overflow-hidden shadow-lg flex flex-col justify-between group">
-                      <div className="relative aspect-[4/3.6] overflow-hidden bg-[#6E2102]">
-                        <Image
-                          src={acharya.image}
-                          alt={acharya.alt}
-                          fill
-                          sizes="(max-width: 640px) 100vw, 240px"
-                          className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-gradient-to-t from-[#8A2C04] via-transparent to-[#5A1A02]/35"
-                        />
-                        <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-emerald-950/85 backdrop-blur-sm text-emerald-300 border border-emerald-400/40 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
-                          <CheckCircleIcon className="w-3 h-3 text-emerald-400" />
-                          Verified
-                        </span>
-                      </div>
-
-                      <div className="p-4 text-white flex-1 flex flex-col justify-between">
-                        <div>
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-[#FFE099]">
-                            {acharya.badge}
-                          </span>
-                          <h3 className="font-serif text-base font-bold text-[#FFF4D6] mt-0.5 leading-snug">
-                            {acharya.title}
-                          </h3>
-                          <p className="text-[11px] text-amber-50/85 mt-1.5 leading-relaxed">
-                            {acharya.specialties}
-                          </p>
-                        </div>
-
-                        <div className="mt-3 pt-2.5 border-t border-[#FFD166]/20 flex items-center justify-between gap-2 text-[10px] text-amber-50/80">
-                          <span>{acharya.languages}</span>
-                          <span className="font-semibold text-[#FFD166]">{acharya.experience}</span>
-                        </div>
-                      </div>
-                    </article>
-                  </TiltCard3D>
-                </RevealOnScroll>
-              ))}
-            </div>
-
-            {/* 4-Pillar Trust Architecture */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {VERIFICATION_PILLARS.map((pillar, idx) => {
-                const Icon = pillar.icon;
-                return (
-                  <RevealOnScroll key={pillar.title} delayMs={idx * 70} direction="up">
-                    <div className="group h-full rounded-2xl bg-white border border-[#F2D3A8] hover:border-[#FF8C1A]/60 p-4 shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex items-start gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-[#FFF3DE] border border-[#FFD166]/60 text-[#D9480F] flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                        <Icon className="w-4 h-4" />
-                      </div>
+                    <div className="p-5 text-white flex-1 flex flex-col justify-between">
                       <div>
-                        <p className="font-serif text-xs font-bold text-[#240B03]">{pillar.title}</p>
-                        <p className="text-[11px] text-[#6E492D] mt-0.5 leading-snug">{pillar.detail}</p>
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#FFE099]">
+                          {acharya.badge}
+                        </span>
+                        <h3 className="font-serif text-lg font-bold text-[#FFF4D6] mt-0.5 leading-snug">
+                          {acharya.title}
+                        </h3>
+                        <p className="text-xs text-amber-50/85 mt-1.5 leading-relaxed">
+                          {acharya.specialties}
+                        </p>
+                      </div>
+
+                      <div className="mt-4 pt-3 border-t border-[#FFD166]/20 flex items-center justify-between gap-2 text-[11px] text-amber-50/80">
+                        <span>{acharya.languages}</span>
+                        <span className="font-semibold text-[#FFD166]">{acharya.experience}</span>
                       </div>
                     </div>
-                  </RevealOnScroll>
-                );
-              })}
-            </div>
+                  </article>
+                </TiltCard3D>
+              </RevealOnScroll>
+            ))}
+          </div>
+
+          {/* 4-Pillar Trust Architecture */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {VERIFICATION_PILLARS.map((pillar, idx) => {
+              const Icon = pillar.icon;
+              return (
+                <RevealOnScroll key={pillar.title} delayMs={idx * 70} direction="up">
+                  <div className="group h-full rounded-2xl bg-white border border-[#F2D3A8] hover:border-[#FF8C1A]/60 p-4 shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex items-start gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-[#FFF3DE] border border-[#FFD166]/60 text-[#D9480F] flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="font-serif text-xs font-bold text-[#240B03]">{pillar.title}</p>
+                      <p className="text-[11px] text-[#6E492D] mt-0.5 leading-snug">{pillar.detail}</p>
+                    </div>
+                  </div>
+                </RevealOnScroll>
+              );
+            })}
           </div>
         </div>
 
